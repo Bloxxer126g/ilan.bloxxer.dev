@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B11HJYVGYN"></script>
+  <script src="/gtag.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Key-Smith: pick Windows tweaks and download a .reg file">
+<title>Key-Smith</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06110c;--card:#0d1e16;--card2:#12281d;--ink:#e7f4ea;--ink2:#c9e3d3;--mut:#8aa596;--line:#1c3528;
+  --acc:#7cc8ff;--accHi:#a9d9ff;--acc-soft:#102b40;--onacc:#04121c;--amber:#f5b94a;--coral:#ff7075;
+  --disp:'Sora','Public Sans',system-ui,sans-serif;--body:'Public Sans',system-ui,sans-serif;--r:28px;
+}
+html{background:var(--bg)}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);min-height:100vh;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){*{cursor:none!important}}
+
+/* cursor */
+#cursor-outer{position:fixed;pointer-events:none;z-index:99999;width:8px;height:8px;border-radius:50%;background:var(--acc);transform:translate(-50%,-50%);transition:width .2s,height .2s,border-radius .2s,background .15s}
+body.cg #cursor-outer{background:var(--onacc)}
+body.ct #cursor-outer{width:3px;height:26px;border-radius:2px}
+body.cd #cursor-outer{width:5px;height:5px}
+.ripple{position:fixed;pointer-events:none;z-index:99998;width:14px;height:14px;border:1.5px solid var(--acc);border-radius:50%;margin:-7px 0 0 -7px;animation:rip .75s ease-out forwards}
+@keyframes rip{from{transform:scale(1);opacity:.9}to{transform:scale(6);opacity:0}}
+@media(hover:none){#cursor-outer{display:none}input{font-size:16px!important}}
+
+/* nav */
+nav{position:sticky;top:14px;z-index:100;max-width:1120px;margin:14px auto 0;padding:8px 8px 8px 24px;display:flex;align-items:center;justify-content:space-between;background:rgba(13,30,22,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;width:calc(100% - 32px)}
+.logo{font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:-.3px}
+.logo span{color:var(--acc)}
+.nav-right{display:flex;align-items:center;gap:6px}
+.nav-right a{font-size:14px;font-weight:500;color:var(--mut);padding:10px 18px;border-radius:999px;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
+.nav-right a:hover{color:var(--ink);background:var(--card2)}
+.nav-right a:not(.cta):hover{transform:translateY(-2px)}
+.nav-right a.cta{background:var(--acc);color:var(--onacc);display:flex;align-items:center;gap:10px;padding:10px 10px 10px 20px}
+.nav-right a.cta:hover{background:var(--accHi);color:var(--onacc)}
+.arr{width:26px;height:26px;border-radius:50%;background:var(--onacc);color:var(--acc);display:grid;place-items:center;font-size:13px;flex:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nav-right a.cta,.btn{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .2s,color .2s,opacity .2s}
+.nav-right a.cta:hover,.btn:not(:disabled):hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(124,200,255,.4)}
+.nav-right a.cta:active,.btn:not(:disabled):active{transform:translateY(0) scale(.97);box-shadow:none}
+.cta:hover .arr,.btn:not(:disabled):hover .arr{transform:scale(1.12)}
+
+/* hero */
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.hero{max-width:1120px;margin:0 auto;padding:72px 24px 36px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;font-size:13px;font-weight:500;color:var(--mut);margin-bottom:26px}
+.badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(124,200,255,.22)}
+.hero h1{font-family:var(--disp);font-weight:700;font-size:clamp(44px,8vw,96px);line-height:1;letter-spacing:-.045em;max-width:12ch;text-wrap:balance}
+.hero p{margin-top:24px;max-width:56ch;color:var(--mut);font-size:17px;line-height:1.6}
+.hero>*{animation:appear .6s both}.hero>*:nth-child(2){animation-delay:.08s}.hero>*:nth-child(3){animation-delay:.16s}
+@keyframes appear{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+/* note + toolbar */
+.note{background:#2a2410;border:1px solid #4a3d14;border-radius:20px;padding:16px 22px;color:var(--mut);font-size:14px;line-height:1.6}
+.note b{color:#f5c36b;font-weight:600}
+.toolbar{display:grid;grid-template-columns:1fr auto;gap:14px;margin-top:20px;align-items:center}
+input[type=text]{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:16px;color:var(--ink);font:500 16px var(--body);padding:14px 18px;outline:none;transition:border-color .15s,background .15s}
+input[type=text]:focus{border-color:var(--acc);background:#0a1a12}
+input::placeholder{color:#6f8a7b}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:13px;font-weight:600;padding:10px 18px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--ink2);transition:transform .3s cubic-bezier(.2,.8,.2,1),background .2s,color .2s,border-color .2s}
+.pill:hover{transform:translateY(-2px);background:var(--acc-soft);border-color:var(--acc);color:var(--accHi)}
+.pill:active{transform:scale(.95)}
+.pill.active{background:var(--acc-soft);border-color:var(--acc);color:var(--accHi)}
+.pill:disabled{opacity:.4;pointer-events:none}
+.cats{margin-top:16px}
+
+/* tweak cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.grid.animate .tw{animation:ProjectAppear .6s both;animation-delay:calc(var(--i)*30ms)}
+@keyframes ProjectAppear{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.tw{display:grid;grid-template-columns:1fr auto;gap:8px 18px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 24px;transition:transform .25s,border-color .25s,background .25s}
+.tw:hover{transform:translateY(-4px);border-color:var(--acc)}
+.tw.on{background:var(--acc-soft);border-color:#2f6a99}
+.tw h3{font-family:var(--disp);font-size:16.5px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.tw p{grid-column:1;color:var(--mut);font-size:14px;line-height:1.5}
+.tags{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--bg);color:var(--mut)}
+.tag.adm{color:#f5c36b;background:#3a2a0a}
+.tag.w11{color:var(--accHi);background:#123a57}
+.sw{position:relative;width:46px;height:28px;border-radius:999px;background:#1b3a2b;flex:none;transition:background .2s;grid-row:1/3;grid-column:2}
+.sw::after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--ink2);transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s}
+.tw.on .sw{background:var(--acc)}
+.tw.on .sw::after{transform:translateX(18px);background:var(--onacc)}
+.tw input{position:absolute;opacity:0;pointer-events:none}
+label.tw{position:relative}
+.empty{grid-column:1/-1;color:var(--mut);padding:24px 4px}
+
+/* preview */
+.section-title{font-family:var(--disp);font-size:24px;font-weight:600;letter-spacing:-.03em;margin:56px 0 12px}
+.after{color:var(--mut);font-size:14px;margin-bottom:14px;max-width:70ch}
+pre{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 24px;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink2);overflow:auto;max-height:420px;white-space:pre}
+
+/* action bar */
+.bar{position:sticky;bottom:16px;z-index:90;width:fit-content;min-width:700px;max-width:calc(100% - 32px);margin:36px auto 0;padding:8px 8px 8px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;background:rgba(13,30,22,.9);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px}
+.count{font-family:var(--disp);font-weight:600;letter-spacing:-.02em}
+.count small{display:block;font:400 13px var(--body);color:var(--mut);letter-spacing:0}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;background:var(--acc);color:var(--onacc);font:600 15px var(--disp);border-radius:999px;padding:0 8px 0 26px;height:54px}
+.btn .arr{width:38px;height:38px;font-size:16px}
+.btn:hover{background:var(--accHi)}
+.btn:disabled{opacity:.4}
+
+footer{max-width:1120px;margin:40px auto 0;padding:28px 24px 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);line-height:1.8}
+.blink{animation:blink 1.2s infinite;display:inline-block}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+
+/* discord */
+.discord-fab{position:fixed;bottom:24px;right:12px;width:54px;height:54px;flex:none;display:grid;place-items:center;background:var(--acc);color:var(--onacc);border-radius:50%;z-index:500;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .2s}
+.discord-fab:hover{background:var(--accHi);transform:translateY(-6px) scale(1.12) rotate(-8deg);box-shadow:0 14px 30px rgba(124,200,255,.45)}
+.discord-fab:active{transform:scale(.95)}
+
+
+@media(max-width:900px){.bar{min-width:0;max-width:calc(100% - 96px);margin-left:16px;margin-right:auto}}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr}}
+@media(max-width:520px){
+  .hero{padding-top:48px}.nav-right a:not(.cta){display:none}
+  .bar{border-radius:28px;padding:16px}
+  .tw{padding:18px}
+}
+@media print{body{background:#fff}#cursor-outer,nav,.bar{display:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="https://ilan.bloxxer.dev">Key-<span>Smith</span></a>
+  <div class="nav-right"><a href="#preview">Preview</a><a class="cta" href="https://ilan.bloxxer.dev">All projects <span class="arr">→</span></a></div>
+</nav>
+
+<header class="hero">
+  <div class="badge">Runs in your browser, nothing is uploaded</div>
+  <h1>Pick your tweaks.</h1>
+  <p>Switch on the Windows changes you want and download a .reg file to apply them, plus a matching file that puts everything back.</p>
+</header>
+
+<main class="wrap">
+  <div class="note"><b>Before you start.</b> Create a restore point, read the preview at the bottom, and keep the undo file somewhere safe. Most tweaks target Windows 11. Settings marked Admin write to the whole machine, so Windows asks for permission when you open the file.</div>
+
+  <div class="toolbar">
+    <input type="text" id="q" placeholder="Search tweaks" autocomplete="off" aria-label="Search tweaks">
+    <div class="row"><button class="pill" id="rec">Recommended</button><button class="pill" id="all">Select all</button><button class="pill" id="none">Clear</button></div>
+  </div>
+  <div class="row cats" id="cats"></div>
+
+  <div class="grid" id="grid"></div>
+
+  <h2 class="section-title" id="preview">Preview</h2>
+  <p class="after" id="after"></p>
+  <pre id="pre"></pre>
+</main>
+
+<div class="bar">
+  <div class="count"><span id="n">0 selected</span><small id="adm"></small></div>
+  <div class="row" style="align-items:center">
+    <button class="pill" id="dl-undo" disabled>Download undo file</button>
+    <button class="btn" id="dl" disabled>Download .reg <span class="arr">→</span></button>
+  </div>
+</div>
+
+<footer>
+  ilan.bloxxer.dev &nbsp;|&nbsp; Created with the use of AI &nbsp;|&nbsp; <span class="blink">_</span>
+</footer>
+
+<a href="https://discord.gg/vfW7kdccHK" target="_blank" rel="noopener" class="discord-fab" title="Join the Discord" aria-label="Join the Discord">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+    <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.07.07 0 0 0-.073.035c-.211.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.07.07 0 0 0-.073-.035A19.74 19.74 0 0 0 3.68 4.37a.064.064 0 0 0-.03.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 0 0 .031.055 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.927 1.793 8.18 1.793 12.061 0a.073.073 0 0 1 .078.01c.12.099.246.197.373.291a.077.077 0 0 1-.006.128 12.3 12.3 0 0 1-1.873.892.076.076 0 0 0-.04.106c.36.698.772 1.364 1.225 1.994a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.673-3.549-13.66a.061.061 0 0 0-.03-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.334-.955 2.419-2.157 2.419Zm7.974 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.334-.946 2.419-2.157 2.419Z"/>
+  </svg>
+</a>
+
+<script>
+/* ---------- tweak data (paths use / and become \ in the file) ---------- */
+const EXP='HKCU/Software/Microsoft/Windows/CurrentVersion/Explorer';
+const ADV=EXP+'/Advanced';
+const CDM='HKCU/Software/Microsoft/Windows/CurrentVersion/ContentDeliveryManager';
+const PERS='HKCU/Software/Microsoft/Windows/CurrentVersion/Themes/Personalize';
+const POLW='HKLM/SOFTWARE/Policies/Microsoft/Windows';
+const D=(k,n,v,u=null)=>({k,n,t:'d',v,u});   // dword; u = value to restore, null = delete the value
+const S=(k,n,v,u=null)=>({k,n,t:'s',v,u});   // string
+const CATS=['Explorer','Taskbar and Start','Privacy','Performance','Input','Appearance','Updates and apps'];
+
+const TWEAKS=[
+/* Explorer */
+{id:'classic-menu',cat:'Explorer',title:'Classic right-click menu',desc:'Skip "Show more options" and get the full context menu straight away.',win:11,after:'explorer',rec:1,
+ ops:[{k:'HKCU/Software/Classes/CLSID/{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}/InprocServer32',n:'@',t:'s',v:'',undoKey:'HKCU/Software/Classes/CLSID/{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}'}]},
+{id:'file-ext',cat:'Explorer',title:'Show file extensions',desc:'See .txt, .exe and the rest on every file name.',after:'explorer',rec:1,ops:[D(ADV,'HideFileExt',0,1)]},
+{id:'hidden',cat:'Explorer',title:'Show hidden files and folders',desc:'Hidden items appear in Explorer, slightly faded.',after:'explorer',rec:1,ops:[D(ADV,'Hidden',1,2)]},
+{id:'this-pc',cat:'Explorer',title:'Open Explorer on This PC',desc:'Start in your drives instead of Home or Quick access.',after:'explorer',rec:1,ops:[D(ADV,'LaunchTo',1)]},
+{id:'full-path',cat:'Explorer',title:'Full path in the title bar',desc:'Shows the whole folder path in the Explorer window title.',after:'explorer',ops:[D(EXP+'/CabinetState','FullPath',1,0)]},
+{id:'compact',cat:'Explorer',title:'Compact spacing in Explorer',desc:'Tighter rows, so more files fit on screen.',win:11,after:'explorer',ops:[D(ADV,'UseCompactMode',1,0)]},
+{id:'gallery',cat:'Explorer',title:'Hide Gallery in the sidebar',desc:'Removes the Gallery entry from the Explorer navigation pane.',win:11,after:'explorer',ops:[D('HKCU/Software/Classes/CLSID/{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}','System.IsPinnedToNameSpaceTree',0,1)]},
+{id:'shortcut-suffix',cat:'Explorer',title:'No "- Shortcut" on new shortcuts',desc:'New shortcuts keep the name of what they point to.',after:'signout',ops:[S(EXP+'/NamingTemplates','ShortcutNameTemplate','%s.lnk')]},
+{id:'sync-ads',cat:'Explorer',title:'Stop sync provider ads in Explorer',desc:'Hides the OneDrive and Microsoft 365 banners at the top of folders.',after:'explorer',rec:1,ops:[D(ADV,'ShowSyncProviderNotifications',0,1)]},
+{id:'shake',cat:'Explorer',title:'Turn off shake to minimise',desc:'Shaking a window no longer minimises every other window.',after:'explorer',ops:[D(ADV,'DisallowShaking',1,0)]},
+/* Taskbar and Start */
+{id:'tb-left',cat:'Taskbar and Start',title:'Taskbar icons on the left',desc:'Aligns the taskbar and Start button to the left like Windows 10.',win:11,after:'explorer',ops:[D(ADV,'TaskbarAl',0,1)]},
+{id:'tb-search',cat:'Taskbar and Start',title:'Hide the taskbar search box',desc:'Removes the search box or icon. Search still opens from the Start menu.',after:'explorer',ops:[D('HKCU/Software/Microsoft/Windows/CurrentVersion/Search','SearchboxTaskbarMode',0)]},
+{id:'taskview',cat:'Taskbar and Start',title:'Hide the Task View button',desc:'Win+Tab still works.',after:'explorer',ops:[D(ADV,'ShowTaskViewButton',0,1)]},
+{id:'seconds',cat:'Taskbar and Start',title:'Seconds in the taskbar clock',desc:'The clock in the tray counts seconds.',after:'explorer',ops:[D(ADV,'ShowSecondsInSystemTray',1,0)]},
+{id:'end-task',cat:'Taskbar and Start',title:'End task from the taskbar',desc:'Adds "End task" to the right-click menu of taskbar apps.',win:11,after:'explorer',rec:1,ops:[D(ADV+'/TaskbarDeveloperSettings','TaskbarEndTask',1,0)]},
+{id:'start-recs',cat:'Taskbar and Start',title:'Hide recommendations in Start',desc:'Removes the Recommended section of recent files and apps.',win:11,after:'explorer',rec:1,ops:[D(ADV,'Start_IrisRecommendations',0,1)]},
+{id:'widgets',cat:'Taskbar and Start',title:'Turn off Widgets',desc:'Disables the Widgets panel and its taskbar button with a policy.',win:11,after:'restart',ops:[D('HKLM/SOFTWARE/Policies/Microsoft/Dsh','AllowNewsAndInterests',0)]},
+{id:'snap-flyout',cat:'Taskbar and Start',title:'No snap layouts popup',desc:'Stops the layout picker appearing over the maximise button.',win:11,after:'signout',ops:[D(ADV,'EnableSnapAssistFlyout',0,1)]},
+{id:'web-search',cat:'Taskbar and Start',title:'No web results in Start search',desc:'Start search only looks at your PC.',after:'signout',rec:1,ops:[D('HKCU/Software/Policies/Microsoft/Windows/Explorer','DisableSearchBoxSuggestions',1)]},
+{id:'highlights',cat:'Taskbar and Start',title:'Turn off search highlights',desc:'Removes the daily doodles and trending items from the search box.',after:'explorer',rec:1,ops:[D('HKCU/Software/Microsoft/Windows/CurrentVersion/SearchSettings','IsDynamicSearchBoxEnabled',0,1)]},
+/* Privacy */
+{id:'ad-id',cat:'Privacy',title:'Turn off the advertising ID',desc:'Apps can no longer use a per-user ID to tailor ads.',rec:1,ops:[D('HKCU/Software/Microsoft/Windows/CurrentVersion/AdvertisingInfo','Enabled',0,1)]},
+{id:'tailored',cat:'Privacy',title:'No tailored experiences',desc:'Stops Microsoft using diagnostic data for tips and recommendations.',rec:1,ops:[D('HKCU/Software/Microsoft/Windows/CurrentVersion/Privacy','TailoredExperiencesWithDiagnosticDataEnabled',0,1)]},
+{id:'suggestions',cat:'Privacy',title:'Stop suggestions and promoted apps',desc:'Turns off tips, Start suggestions and silently installed promoted apps.',rec:1,
+ ops:['SubscribedContent-338388Value','SubscribedContent-338389Value','SubscribedContent-338393Value','SubscribedContent-353694Value','SubscribedContent-353696Value','SubscribedContent-310093Value','SystemPaneSuggestionsEnabled','SilentInstalledAppsEnabled','SoftLandingEnabled'].map(n=>D(CDM,n,0,1))},
+{id:'telemetry',cat:'Privacy',title:'Lowest diagnostic data level',desc:'Sets telemetry to the minimum your edition allows. Home and Pro still send required data.',after:'restart',rec:1,ops:[D(POLW+'/DataCollection','AllowTelemetry',0)]},
+{id:'feedback',cat:'Privacy',title:'Stop feedback prompts',desc:'Windows stops asking you to rate it.',rec:1,ops:[D(POLW+'/DataCollection','DoNotShowFeedbackNotifications',1)]},
+{id:'activity',cat:'Privacy',title:'Turn off activity history',desc:'Stops Windows collecting and syncing your activity feed.',after:'restart',rec:1,ops:[D(POLW+'/System','EnableActivityFeed',0),D(POLW+'/System','PublishUserActivities',0),D(POLW+'/System','UploadUserActivities',0)]},
+{id:'recall',cat:'Privacy',title:'Turn off Recall snapshots',desc:'Stops Windows saving snapshots of your screen on Copilot+ PCs.',win:11,after:'restart',ops:[D(POLW+'/WindowsAI','DisableAIDataAnalysis',1)]},
+/* Performance */
+{id:'fast-startup',cat:'Performance',title:'Turn off Fast Startup',desc:'Shut down fully every time. Fixes odd driver and dual-boot problems, but boots a little slower.',after:'restart',ops:[D('HKLM/SYSTEM/CurrentControlSet/Control/Session Manager/Power','HiberbootEnabled',0,1)]},
+{id:'gamedvr',cat:'Performance',title:'Turn off Game DVR capture',desc:'Stops background game recording from the Xbox Game Bar.',after:'signout',ops:[D('HKCU/System/GameConfigStore','GameDVR_Enabled',0,1),D('HKCU/Software/Microsoft/Windows/CurrentVersion/GameDVR','AppCaptureEnabled',0,1)]},
+{id:'long-paths',cat:'Performance',title:'Allow long file paths',desc:'Lifts the 260 character path limit for apps that support it.',after:'restart',rec:1,ops:[D('HKLM/SYSTEM/CurrentControlSet/Control/FileSystem','LongPathsEnabled',1,0)]},
+{id:'menu-delay',cat:'Performance',title:'Instant menus',desc:'Removes the short delay before menus open.',after:'signout',ops:[S('HKCU/Control Panel/Desktop','MenuShowDelay','0','400')]},
+/* Input */
+{id:'mouse-accel',cat:'Input',title:'Turn off mouse acceleration',desc:'Switches off "Enhance pointer precision" so the cursor moves the same distance every time.',after:'signout',ops:[S('HKCU/Control Panel/Mouse','MouseSpeed','0','1'),S('HKCU/Control Panel/Mouse','MouseThreshold1','0','6'),S('HKCU/Control Panel/Mouse','MouseThreshold2','0','10')]},
+{id:'sticky',cat:'Input',title:'No Sticky Keys popups',desc:'Pressing Shift five times no longer opens the Sticky Keys prompt. Also covers Filter Keys and Toggle Keys.',after:'signout',rec:1,ops:[S('HKCU/Control Panel/Accessibility/StickyKeys','Flags','506','510'),S('HKCU/Control Panel/Accessibility/Keyboard Response','Flags','122','126'),S('HKCU/Control Panel/Accessibility/ToggleKeys','Flags','58','62')]},
+/* Appearance */
+{id:'dark',cat:'Appearance',title:'Dark mode for Windows and apps',desc:'Switches both the system and app theme to dark.',after:'signout',ops:[D(PERS,'AppsUseLightTheme',0,1),D(PERS,'SystemUsesLightTheme',0,1)]},
+{id:'transparency',cat:'Appearance',title:'Turn off transparency effects',desc:'Solid backgrounds instead of blur on the taskbar, Start and Settings.',after:'signout',ops:[D(PERS,'EnableTransparency',0,1)]},
+/* Updates and apps */
+{id:'no-reboot',cat:'Updates and apps',title:'No forced restarts after updates',desc:'Windows will not restart on its own while you are signed in. Applies to Pro and above.',after:'restart',rec:1,ops:[D(POLW+'/WindowsUpdate/AU','NoAutoRebootWithLoggedOnUsers',1)]},
+{id:'edge-quiet',cat:'Updates and apps',title:'Quieter Edge',desc:'Skips the first-run screen, startup boost and background running. Edge will say it is managed by your organisation.',after:'restart',ops:[D('HKLM/SOFTWARE/Policies/Microsoft/Edge','HideFirstRunExperience',1),D('HKLM/SOFTWARE/Policies/Microsoft/Edge','StartupBoostEnabled',0),D('HKLM/SOFTWARE/Policies/Microsoft/Edge','BackgroundModeEnabled',0)]}
+];
+TWEAKS.forEach(t=>{t.admin=t.ops.some(o=>o.k.startsWith('HKLM'));});
+
+/* ---------- state ---------- */
+const $=s=>document.querySelector(s);
+let sel=new Set(),cat='All',query='',first=true;
+try{const s=JSON.parse(localStorage.getItem('wt-sel')||'[]');sel=new Set(s.filter(id=>TWEAKS.some(t=>t.id===id)));}catch(e){}
+const save=()=>{try{localStorage.setItem('wt-sel',JSON.stringify([...sel]));}catch(e){}};
+
+/* ---------- reg file ---------- */
+const root=k=>k.replace(/^HKCU/,'HKEY_CURRENT_USER').replace(/^HKLM/,'HKEY_LOCAL_MACHINE').replace(/\//g,'\\');
+const esc=v=>String(v).replace(/\\/g,'\\\\').replace(/"/g,'\\"');
+const nm=n=>n==='@'?'@':'"'+esc(n)+'"';
+function val(n,t,v){return nm(n)+'='+(t==='d'?'dword:'+(v>>>0).toString(16).padStart(8,'0'):'"'+esc(v)+'"');}
+function build(mode){
+  const chosen=TWEAKS.filter(t=>sel.has(t.id));
+  if(!chosen.length)return '';
+  const keys=new Map(),del=[];
+  for(const t of chosen)for(const o of t.ops){
+    if(mode==='undo'&&o.undoKey){if(!del.includes(o.undoKey))del.push(o.undoKey);continue;}
+    let line;
+    if(mode==='apply')line=val(o.n,o.t,o.v);
+    else line=o.u===null||o.u===undefined?nm(o.n)+'=-':val(o.n,o.t,o.u);
+    const arr=keys.get(o.k)||[];if(!arr.includes(line))arr.push(line);keys.set(o.k,arr);
+  }
+  const L=['Windows Registry Editor Version 5.00','',mode==='apply'?'; Tweaks applied:':'; Undo file for:'];
+  chosen.forEach(t=>L.push('; - '+t.title));
+  L.push('');
+  del.forEach(k=>{L.push('[-'+root(k)+']','');});
+  for(const [k,lines] of keys){L.push('['+root(k)+']',...lines,'');}
+  return L.join('\r\n');
+}
+
+/* ---------- render ---------- */
+const AFTER={explorer:'Explorer',signout:'sign out',restart:'restart'};
+function visible(){
+  const q=query.trim().toLowerCase();
+  return TWEAKS.filter(t=>(cat==='All'||t.cat===cat)&&(!q||(t.title+' '+t.desc).toLowerCase().includes(q)));
+}
+function renderCats(){
+  const box=$('#cats');box.textContent='';
+  ['All',...CATS].forEach(c=>{
+    const b=document.createElement('button');b.className='pill'+(c===cat?' active':'');b.textContent=c;
+    b.onclick=()=>{cat=c;renderCats();renderGrid();};box.appendChild(b);
+  });
+}
+function renderGrid(){
+  const g=$('#grid');g.textContent='';
+  const list=visible();
+  if(!list.length){const p=document.createElement('p');p.className='empty';p.textContent='No tweaks match that search.';g.appendChild(p);return;}
+  list.forEach((t,i)=>{
+    const l=document.createElement('label');l.className='tw'+(sel.has(t.id)?' on':'');l.style.setProperty('--i',i);
+    const tags=[];
+    if(t.win)tags.push('<span class="tag w11">Windows 11</span>');
+    if(t.admin)tags.push('<span class="tag adm">Admin</span>');
+    if(t.after)tags.push('<span class="tag">Then '+(t.after==='explorer'?'restart Explorer':t.after==='signout'?'sign out':'restart')+'</span>');
+    l.innerHTML='<h3></h3><span class="sw"></span><p></p><input type="checkbox"><div class="tags">'+tags.join('')+'</div>';
+    l.querySelector('h3').textContent=t.title;l.querySelector('p').textContent=t.desc;
+    const cb=l.querySelector('input');cb.checked=sel.has(t.id);cb.setAttribute('aria-label',t.title);
+    cb.onchange=()=>{cb.checked?sel.add(t.id):sel.delete(t.id);l.classList.toggle('on',cb.checked);update();};
+    g.appendChild(l);
+  });
+  if(first){g.classList.add('animate');setTimeout(()=>g.classList.remove('animate'),1600);first=false;}
+}
+function update(){
+  save();
+  const n=sel.size,chosen=TWEAKS.filter(t=>sel.has(t.id));
+  $('#n').textContent=n+(n===1?' tweak selected':' tweaks selected');
+  const admin=chosen.filter(t=>t.admin).length;
+  $('#adm').textContent=n?(admin?admin+' need admin permission':'No admin permission needed'):'Pick some tweaks to begin';
+  $('#dl').disabled=$('#dl-undo').disabled=!n;
+  $('#pre').textContent=n?build('apply'):'Nothing selected yet. Switch on a tweak and the file appears here.';
+  const need={explorer:0,signout:0,restart:0};chosen.forEach(t=>{if(t.after)need[t.after]++;});
+  const parts=[];
+  if(need.restart)parts.push('restart Windows ('+need.restart+')');
+  if(need.signout)parts.push('sign out and back in ('+need.signout+')');
+  if(need.explorer)parts.push('restart Explorer ('+need.explorer+')');
+  $('#after').textContent=n?'To apply it, open the downloaded file and confirm the prompts. Then '+parts.join(', ')+(parts.length?'. A restart covers all of them.':'.'):'';
+}
+
+/* ---------- download ---------- */
+function dl(name,text){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
+  a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+$('#dl').onclick=()=>dl('windows-tweaks.reg',build('apply'));
+$('#dl-undo').onclick=()=>dl('windows-tweaks-undo.reg',build('undo'));
+$('#rec').onclick=()=>{sel=new Set(TWEAKS.filter(t=>t.rec).map(t=>t.id));renderGrid();update();};
+$('#all').onclick=()=>{TWEAKS.forEach(t=>sel.add(t.id));renderGrid();update();};
+$('#none').onclick=()=>{sel.clear();renderGrid();update();};
+$('#q').addEventListener('input',e=>{query=e.target.value;renderGrid();});
+
+renderCats();renderGrid();update();
+
+/* ---------- cursor ---------- */
+(function(){
+  var o=document.createElement('div');o.id='cursor-outer';document.body.appendChild(o);
+  var ACC='a.cta,.btn,.discord-fab';
+  document.addEventListener('mousemove',function(e){o.style.left=e.clientX+'px';o.style.top=e.clientY+'px';});
+  document.addEventListener('mouseover',function(e){document.body.classList.toggle('cg',!!e.target.closest(ACC));if(e.target.closest('input[type=text]'))document.body.classList.add('ct');});
+  document.addEventListener('mouseout',function(e){if(e.target.closest('input[type=text]'))document.body.classList.remove('ct');});
+  document.addEventListener('mouseleave',function(){document.body.classList.remove('cg');});
+  document.addEventListener('mousedown',function(e){
+    document.body.classList.add('cd');
+    var r=document.createElement('span');r.className='ripple';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';
+    if(e.target.closest(ACC))r.style.borderColor='#04121c';
+    document.body.appendChild(r);setTimeout(function(){r.remove();},800);
+  });
+  document.addEventListener('mouseup',function(){document.body.classList.remove('cd');});
+})();
+</script>
+</body>
+</html>
