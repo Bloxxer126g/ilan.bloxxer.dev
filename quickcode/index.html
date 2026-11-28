@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuickCode: skip the menus</title>
+<meta name="description" content="QuickCode is a small terminal tool for git, GitHub and installing programs. Learn how to use menus and QuickCodes.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-B11HJYVGYN"></script>
+<script src="/gtag.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#06110c;--card:#0d1e16;--card2:#12281d;--ink:#e7f4ea;--ink2:#c9e3d3;--mut:#8aa596;--line:#1c3528;--acc:#b794ff;--accHi:#cfb8ff;--soft:#2a2046;--onacc:#140a2b;--disp:'Sora','Public Sans',system-ui,sans-serif;--body:'Public Sans',system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+html{background:var(--bg);scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);min-height:100vh;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){*{cursor:none!important}}
+#cur{position:fixed;pointer-events:none;z-index:99999;width:8px;height:8px;border-radius:50%;background:var(--acc);transform:translate(-50%,-50%);transition:width .2s,height .2s,background .15s}
+body.cg #cur{background:var(--onacc)}body.cd #cur{width:5px;height:5px}
+.ripple{position:fixed;pointer-events:none;z-index:99998;width:14px;height:14px;border:1.5px solid var(--acc);border-radius:50%;margin:-7px 0 0 -7px;animation:rip .75s ease-out forwards}
+@keyframes rip{from{transform:scale(1);opacity:.9}to{transform:scale(6);opacity:0}}
+@media(hover:none){#cur{display:none}}
+
+nav{position:sticky;top:14px;z-index:100;max-width:1120px;width:calc(100% - 32px);margin:14px auto 0;padding:8px 8px 8px 24px;display:flex;align-items:center;justify-content:space-between;background:rgba(13,30,22,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px}
+.logo{font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:-.3px}.logo span{color:var(--acc)}
+.nav-right{display:flex;align-items:center;gap:6px}
+.nav-right a{font-size:14px;font-weight:500;color:var(--mut);padding:10px 18px;border-radius:999px;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
+.nav-right a:not(.cta):hover{color:var(--ink);background:var(--card2);transform:translateY(-2px)}
+.arr{width:26px;height:26px;border-radius:50%;background:var(--onacc);color:var(--acc);display:grid;place-items:center;font-size:13px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cta,.btn{background:var(--acc);color:var(--onacc)!important;display:inline-flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:600;border-radius:999px;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .2s}
+.nav-right a.cta{padding:10px 10px 10px 20px;font-size:14px}
+.btn{padding:8px 8px 8px 26px;font-size:16px}.btn .arr{width:42px;height:42px;font-size:17px}
+.btn.ghost{background:var(--card);color:var(--ink)!important;border:1px solid var(--line);padding:8px 26px;height:58px}
+.cta:hover,.btn:hover{background:var(--accHi);transform:translateY(-4px);box-shadow:0 12px 30px rgba(183,148,255,.4)}
+.btn.ghost:hover{background:var(--card2);border-color:var(--acc);box-shadow:none}
+.cta:active,.btn:active{transform:translateY(0) scale(.97);box-shadow:none}
+.cta:hover .arr,.btn:hover .arr{transform:scale(1.12)}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.hero{padding:72px 0 40px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;font-size:13px;font-weight:500;color:var(--mut);margin-bottom:26px}
+.badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(183,148,255,.2)}
+h1{font-family:var(--disp);font-weight:700;font-size:clamp(44px,8vw,96px);line-height:1;letter-spacing:-.045em;max-width:12ch;text-wrap:balance}
+h1 span{color:var(--acc)}
+.hero p{margin-top:24px;max-width:56ch;color:var(--mut);font-size:17px;line-height:1.6}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+.term{background:#0c3b28;border-radius:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;overflow:hidden;position:relative;margin-top:24px}
+.term::before{content:'';position:absolute;width:520px;height:520px;right:-160px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(183,148,255,.3),transparent 65%);pointer-events:none}
+.pane{padding:34px 36px;position:relative;background:#0c3b28}.pane+.pane{background:#0a3122}
+.pane h3{font-family:var(--disp);font-size:14px;font-weight:600;color:#a9cdb9;margin-bottom:14px}
+pre{font:500 14px/1.7 var(--mono);color:#e7f4ea;white-space:pre-wrap;overflow-wrap:anywhere}
+pre b{color:var(--acc);font-weight:600}pre i{font-style:normal;color:#8fb6a0}
+
+h2{font-family:var(--disp);font-size:clamp(26px,4vw,38px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin:72px 0 10px}
+.lead{color:var(--mut);max-width:62ch;font-size:16px;line-height:1.6;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;transition:transform .25s,border-color .25s}
+.c:hover{transform:translateY(-4px);border-color:var(--acc)}
+.c h3{font-family:var(--disp);font-size:17px;font-weight:600;letter-spacing:-.02em;margin-bottom:8px}
+.c p,.c li{color:var(--mut);font-size:14px;line-height:1.6}
+.c ul{list-style:none}.c li+li{margin-top:4px}
+.num{font-family:var(--disp);font-size:44px;font-weight:700;letter-spacing:-.05em;color:var(--acc);line-height:1;margin-bottom:14px}
+.grid.in .c{animation:appear .6s both;animation-delay:calc(var(--i)*70ms)}
+@keyframes appear{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+code,kbd{font:500 13px var(--mono);background:var(--bg);color:var(--ink2);padding:2px 8px;border-radius:8px;white-space:nowrap}
+.keys code{color:var(--acc)}
+
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+td{padding:14px 22px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}tr:first-child td{border-top:0}
+td:first-child{width:1%;white-space:nowrap}td code{color:var(--acc);font-size:14px}
+.note{margin-top:16px;background:var(--soft);border:1px solid #4a3a7a;border-radius:18px;padding:14px 18px;font-size:14px;color:var(--ink2);line-height:1.6}
+.note b{color:var(--acc);font-weight:600}
+
+.end{margin-top:72px;background:var(--card);border:1px solid var(--line);border-radius:36px;padding:48px 32px;text-align:center}
+.end h2{margin:0 0 12px}.end .lead{margin:0 auto 28px}.end .actions{justify-content:center;margin:0}
+footer{max-width:1120px;margin:40px auto 0;padding:28px 24px 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.blink{animation:blink 1.2s infinite;display:inline-block}@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.fab{position:fixed;bottom:24px;right:24px;width:54px;height:54px;display:grid;place-items:center;background:var(--acc);color:var(--onacc);border-radius:50%;z-index:500;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .2s,box-shadow .3s}
+.fab:hover{background:var(--accHi);transform:translateY(-6px) scale(1.12) rotate(-8deg);box-shadow:0 14px 30px rgba(183,148,255,.45)}
+.fab:active{transform:scale(.95)}.fab svg{width:26px;height:26px;fill:currentColor}
+@media(max-width:520px){.hero{padding-top:48px}.nav-right a:not(.cta){display:none}.pane{padding:26px 24px}td{padding:12px 16px}}
+@media print{body{background:#fff}#cur,nav,.fab{display:none!important}}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+
+<nav>
+  <a class="logo" href="#top">Quick<span>Code</span></a>
+  <div class="nav-right">
+    <a href="#start">Get started</a>
+    <a href="#codes">QuickCodes</a>
+    <a href="https://github.com/II-Dragon14/QuickCode" target="_blank" rel="noopener">Source</a>
+    <a class="cta" href="/">All projects <span class="arr">→</span></a>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div class="badge">Free and open source</div>
+    <h1>Skip the <span>menus.</span></h1>
+    <p>QuickCode is a small terminal tool for git, GitHub and installing programs. Pick from numbered menus, or type a few numbers and let it press them for you.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/II-Dragon14/QuickCode/releases/latest" target="_blank" rel="noopener">Download the latest release <span class="arr">→</span></a>
+      <a class="btn ghost" href="https://github.com/II-Dragon14/QuickCode" target="_blank" rel="noopener">View the source code</a>
+    </div>
+  </section>
+
+  <div class="term">
+    <div class="pane">
+      <h3>Run qc and pick a number</h3>
+<pre>Welcome to <b>QuickCode</b>
+
+[1]: Version control
+[2]: Github
+[3]: Install Programs
+[4]: Make a QuickCode
+[0]: Exit</pre>
+    </div>
+    <div class="pane">
+      <h3>Or jump straight there</h3>
+<pre><b>qc 11</b>
+<i>Stage Files</i>
+ M README.md
+
+Input the name(s) of the file(s) to stage</pre>
+    </div>
+  </div>
+
+  <h2 id="start">Get started</h2>
+  <p class="lead">Three steps, and you only do them once.</p>
+  <div class="grid in">
+    <div class="c" style="--i:0"><div class="num">1</div><h3>Download</h3><p>Grab the latest release and keep it somewhere permanent, like <code>C:\Tools</code>.</p></div>
+    <div class="c" style="--i:1"><div class="num">2</div><h3>Run it once</h3><p>On Windows it adds itself to your PATH. Open a new terminal afterwards, or restart if <code>qc</code> isn’t found.</p></div>
+    <div class="c" style="--i:2"><div class="num">3</div><h3>Type qc</h3><p>That opens the menus. On Linux or macOS, run the script with <code>python3 quickcode.py</code> instead.</p></div>
+  </div>
+
+  <h2>Using the menus</h2>
+  <p class="lead">Every menu works the same way, and a typo never kicks you out. It just asks again.</p>
+  <div class="grid keys">
+    <div class="c"><h3>A number</h3><p>Picks that option.</p></div>
+    <div class="c"><h3><code>0</code>, <code>b</code> or <code>back</code></h3><p>Goes back one menu. On the main menu it exits.</p></div>
+    <div class="c"><h3>Leave it blank</h3><p>Press Enter on an empty prompt to cancel and return to the menu.</p></div>
+    <div class="c"><h3><code>exit</code> or Ctrl+C</h3><p>Leaves QuickCode from anywhere.</p></div>
+  </div>
+  <div class="grid" style="margin-top:12px">
+    <div class="c"><h3>1 · Version control</h3><ul><li>Stage files</li><li>Create a commit</li><li>Push an update</li><li>Branch: view, switch, create, delete</li></ul></div>
+    <div class="c"><h3>2 · Github</h3><ul><li>Create a new repo</li><li>Clone a repo</li><li>List repos</li></ul></div>
+    <div class="c"><h3>3 · Install programs</h3><ul><li>pip</li><li>winget: search, install, uninstall (Windows)</li><li>apt or pacman (Linux)</li></ul></div>
+    <div class="c"><h3>4 · Make a QuickCode</h3><ul><li>A practice run of the menus</li><li>Nothing is actually done</li><li>You just get the code</li></ul></div>
+  </div>
+  <p class="note"><b>Version control</b> needs git and a git repository. In any other folder it tells you and closes, but Github and Install Programs still work from anywhere.</p>
+
+  <h2 id="codes">QuickCodes</h2>
+  <p class="lead">Every menu choice is a number, so the code for any action is just the numbers you’d press to reach it, joined together. Version control (<code>1</code>) then Stage files (<code>1</code>) is <code>11</code>.</p>
+  <div class="grid">
+    <div class="c"><div class="num">A</div><h3>Make a code</h3><p>Pick <b>Make a QuickCode</b> on the main menu and click through to the action you want. QuickCode shows the code instead of doing it, so it’s safe to explore.</p></div>
+    <div class="c"><div class="num">B</div><h3>Use a code</h3><p>Run <code>qc 11</code> from a terminal, or type <code>11</code> at any menu. Spaced works too: <code>qc 1 1</code>.</p></div>
+    <div class="c"><div class="num">C</div><h3>It stops to ask</h3><p>QuickCode presses the numbers for you and stops where something needs typing, like a file name or commit message. Then you carry on as normal.</p></div>
+  </div>
+  <table style="margin-top:12px">
+    <tr><td><code>11</code></td><td>Version control → Stage files</td></tr>
+    <tr><td><code>12</code></td><td>Version control → Create a commit</td></tr>
+    <tr><td><code>13</code></td><td>Version control → Push an update</td></tr>
+    <tr><td><code>141</code></td><td>Version control → Branch → View available branches</td></tr>
+    <tr><td><code>22</code></td><td>Github → Clone a repo</td></tr>
+    <tr><td><code>31</code></td><td>Install Programs → pip</td></tr>
+    <tr><td><code>321</code></td><td>Install Programs → winget → Search (Windows)</td></tr>
+  </table>
+  <p class="note"><b>Nothing is saved.</b> A code is just the menu numbers, so it works forever. They follow the menus on your system though: on Windows winget is <code>2</code> under Install Programs, while on Linux apt is <code>3</code> and pacman is <code>4</code>.</p>
+
+  <h2>Handy follow-ups</h2>
+  <p class="lead">Related steps are linked, so you don’t keep going back to the menu.</p>
+  <div class="grid">
+    <div class="c"><h3>Stage, commit, push</h3><p>After staging it offers to commit, and after committing it offers to push, without asking twice.</p></div>
+    <div class="c"><h3>Smart push</h3><p>Names the branch you’re pushing, and sets the upstream for you on a brand-new branch.</p></div>
+    <div class="c"><h3>Winget search</h3><p>After a search it offers to install straight away. IDs like <code>Mozilla.Firefox</code> install exactly.</p></div>
+    <div class="c"><h3>Safer branch delete</h3><p>If git refuses because a branch is unmerged, it explains why and offers a force delete after a warning.</p></div>
+  </div>
+
+  <section class="end">
+    <h2>Ready to try it?</h2>
+    <p class="lead">Download a release, or read through the code and build it yourself.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/II-Dragon14/QuickCode/releases/latest" target="_blank" rel="noopener">Download the latest release <span class="arr">→</span></a>
+      <a class="btn ghost" href="https://github.com/II-Dragon14/QuickCode" target="_blank" rel="noopener">View the source code</a>
+    </div>
+  </section>
+</main>
+
+<footer>QuickCode<span class="blink">_</span> · Needs git for version control, and the GitHub CLI for the Github menu.</footer>
+
+<a class="fab" href="https://discord.gg/YOUR_INVITE" target="_blank" rel="noopener" aria-label="Join the Discord"><svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
+
+<script>
+(function(){
+  var o=document.getElementById('cur');if(!o)return;
+  var ACC='a.cta,.btn:not(.ghost),.fab';
+  document.addEventListener('mousemove',function(e){o.style.left=e.clientX+'px';o.style.top=e.clientY+'px'});
+  document.addEventListener('mouseover',function(e){document.body.classList.toggle('cg',!!e.target.closest(ACC))});
+  document.addEventListener('mousedown',function(e){
+    document.body.classList.add('cd');
+    var r=document.createElement('span');r.className='ripple';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';
+    if(e.target.closest(ACC))r.style.borderColor='#140a2b';
+    document.body.appendChild(r);setTimeout(function(){r.remove()},800);
+  });
+  document.addEventListener('mouseup',function(){document.body.classList.remove('cd')});
+})();
+</script>
+</body>
+</html>
