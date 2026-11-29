@@ -139,12 +139,34 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
 .pot-t span{font-size:14px;color:var(--ink2)}
 .pot .cta{position:relative;flex:none}
 @media(max-width:760px){.pot{flex-wrap:wrap;padding:22px}.pot-t{flex-basis:calc(100% - 72px)}.pot .cta{flex:1 0 100%;justify-content:space-between;min-height:50px;font-size:15px;padding:6px 8px 6px 20px}.pot .arr{width:36px;height:36px;font-size:16px}}
-@media print{body{background:#fff}#cursor-outer,nav,.pop{display:none!important}}
+.dlg{position:fixed;inset:0;z-index:99995;display:grid;place-items:center;padding:20px;background:rgba(6,17,12,.72);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s}
+.dlg.show{opacity:1;pointer-events:auto}
+.dlg-card{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:32px 28px 28px;width:min(420px,100%);transform:scale(.9) translateY(16px);transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.dlg.show .dlg-card{transform:none}
+.dlg-ico{width:52px;height:52px;border-radius:16px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:28px;margin-bottom:18px}
+.dlg-card h3{font-family:var(--disp);font-size:24px;font-weight:700;letter-spacing:-.04em;line-height:1.15}
+.dlg-name{margin-top:10px;font-weight:600;color:var(--ink2);overflow-wrap:anywhere}
+.dlg-card p{margin-top:8px;font-size:14px;color:var(--mut);line-height:1.55}
+.dlg-btns{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.dlg-btns .cta{justify-content:space-between;min-height:54px;padding:6px 8px 6px 24px;font-size:15px}
+.dlg-btns .arr{width:40px;height:40px;font-size:17px}
+.dlg-btns .btn-buy{justify-content:center;min-height:50px;font-size:15px}
+@media print{body{background:#fff}#cursor-outer,nav,.pop,.dlg{display:none!important}}
 </style>
 </head>
 <body>
 <div id="cursor-outer"></div>
 <canvas id="confetti"></canvas>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-h"><div class="dlg-card">
+  <div class="dlg-ico"><iconify-icon icon="ph:shopping-bag-duotone"></iconify-icon></div>
+  <h3 id="dlg-h">Have you bought this?</h3>
+  <div class="dlg-name" id="dlg-name"></div>
+  <p>Only say yes once the order is placed, so nobody else buys it twice. It can't be undone from here.</p>
+  <div class="dlg-btns">
+    <button class="cta" id="dlg-yes">Yes, I've bought it <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></button>
+    <button class="btn-buy" id="dlg-no">Not yet</button>
+  </div>
+</div></div>
 <div class="pop" id="pop"><div class="pop-card"><img src="/pcbuild/dance.gif" alt=""><b>Thank you!</b><span id="pop-sub"></span></div></div>
 
 <nav>
@@ -262,6 +284,17 @@ function tick(){
   raf=bits.length?requestAnimationFrame(tick):0;
   if(!raf)cx.clearRect(0,0,innerWidth,innerHeight);
 }
+function ask(name){
+  return new Promise(res=>{
+    const d=$('#dlg'),yes=$('#dlg-yes'),no=$('#dlg-no');
+    $('#dlg-name').textContent=name;d.classList.add('show');no.focus();
+    const done=v=>{d.classList.remove('show');yes.onclick=no.onclick=d.onclick=null;document.removeEventListener('keydown',key);res(v);};
+    const key=e=>{if(e.key==='Escape')done(false);};
+    document.addEventListener('keydown',key);
+    yes.onclick=()=>done(true);no.onclick=()=>done(false);
+    d.onclick=e=>{if(e.target===d)done(false);};
+  });
+}
 let popT;
 new Image().src='/pcbuild/dance.gif';
 function thank(name){
@@ -284,7 +317,7 @@ async function load(){
 $('#list').addEventListener('click',async e=>{
   const b=e.target.closest('.btn-buy');if(!b)return;
   const id=b.dataset.id,p=PARTS.find(x=>x.id===id);
-  if(!confirm('Mark “'+p.name+'” as bought? This can\'t be undone from here.'))return;
+  if(!(await ask(p.name)))return;
   const br=b.getBoundingClientRect(),cxp=br.left+br.width/2,cyp=br.top+br.height/2;
   b.disabled=true;bought.add(id);render();
   try{
@@ -298,7 +331,7 @@ render();load();
 (function(){
   var o=document.getElementById('cursor-outer');
   document.addEventListener('mousemove',function(e){o.style.left=e.clientX+'px';o.style.top=e.clientY+'px';});
-  var ACC='a.cta';
+  var ACC='a.cta,button.cta';
   document.addEventListener('mouseover',function(e){document.body.classList.toggle('cg',!!e.target.closest(ACC));});
   document.addEventListener('mouseleave',function(){document.body.classList.remove('cg');});
   document.addEventListener('mousedown',function(e){document.body.classList.add('cd');var r=document.createElement('span');r.className='ripple';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';if(e.target.closest(ACC))r.style.borderColor='#1a0d03';document.body.appendChild(r);setTimeout(function(){r.remove();},800);});
