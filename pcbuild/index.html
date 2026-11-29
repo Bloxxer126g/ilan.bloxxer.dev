@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PC parts list</title>
+<link rel="icon" href="/bloxxer-favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-B11HJYVGYN"></script>
+<script src="/gtag.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06110c;--card:#0d1e16;--card2:#12281d;--ink:#e7f4ea;--ink2:#c9e3d3;--mut:#8aa596;--line:#1c3528;
+  /* this project's own accent: warm orange */
+  --blue:#ff9d5c;--blue-soft:#3a2312;--accHi:#ffb98a;--onacc:#1a0d03;--done:#5ee3a1;--coral:#ff7075;
+  --disp:'Sora','Public Sans',system-ui,sans-serif;--body:'Public Sans',system-ui,sans-serif;--r:28px;
+}
+html{background:var(--bg)}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);min-height:100vh;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){*{cursor:none!important}}
+
+#cursor-outer{position:fixed;pointer-events:none;z-index:99999;width:8px;height:8px;border-radius:50%;background:var(--blue);transform:translate(-50%,-50%);transition:width .2s,height .2s,background .15s}
+body.cg #cursor-outer{background:var(--onacc)}
+body.cd #cursor-outer{width:5px;height:5px}
+.ripple{position:fixed;pointer-events:none;z-index:99998;width:14px;height:14px;border:1.5px solid var(--blue);border-radius:50%;margin:-7px 0 0 -7px;animation:rip .75s ease-out forwards}
+@keyframes rip{from{transform:scale(1);opacity:.9}to{transform:scale(6);opacity:0}}
+@media(hover:none){#cursor-outer{display:none}}
+
+nav{position:sticky;top:14px;z-index:100;max-width:1120px;margin:14px auto 0;padding:8px 8px 8px 24px;display:flex;align-items:center;justify-content:space-between;background:rgba(13,30,22,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;width:calc(100% - 32px)}
+.logo{font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:-.3px}
+.logo span{color:var(--blue)}
+.cta{background:var(--blue);color:var(--onacc);display:inline-flex;align-items:center;gap:10px;padding:10px 10px 10px 20px;border-radius:999px;font-size:14px;font-weight:600}
+.arr{width:26px;height:26px;border-radius:50%;background:var(--onacc);color:var(--blue);display:grid;place-items:center;font-size:13px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cta{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .2s}
+.cta:hover{background:var(--accHi);transform:translateY(-4px);box-shadow:0 12px 30px rgba(255,157,92,.4)}
+.cta:active{transform:translateY(0) scale(.97);box-shadow:none}
+.cta:hover .arr{transform:translateX(5px) rotate(-45deg) scale(1.12)}
+
+.hero{max-width:1120px;margin:0 auto;padding:72px 24px 32px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;font-size:13px;font-weight:500;color:var(--mut);margin-bottom:26px}
+.badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(255,157,92,.2)}
+.hero h1{font-family:var(--disp);font-weight:700;font-size:clamp(44px,8vw,96px);line-height:1;letter-spacing:-.045em;max-width:12ch;text-wrap:balance}
+.hero h1 span{color:var(--blue)}
+.hero p{margin-top:24px;max-width:54ch;color:var(--mut);font-size:17px;line-height:1.6}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 32px;display:grid;grid-template-columns:auto 1fr auto;gap:20px 40px;align-items:center}
+.sum-n{font-family:var(--disp);font-weight:700;font-size:44px;letter-spacing:-.04em;line-height:1}
+.sum-n small{font-size:18px;color:var(--mut);font-weight:600;letter-spacing:0}
+.sum-l{font-size:13px;color:var(--mut);margin-top:6px}
+.bar{height:10px;border-radius:999px;background:var(--bg);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.sum-r{text-align:right}
+.sum-r b{font-family:var(--disp);font-size:24px;letter-spacing:-.03em}
+.chip{font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;color:var(--blue);background:var(--blue-soft);white-space:nowrap}
+.chip.ok{color:var(--done);background:#123425}
+.msg{display:none;margin:16px 0 0;background:#2a1215;border:1px solid #5a2327;border-radius:20px;padding:14px 20px;font-size:14px;color:#ff8a8e}
+.msg.visible{display:block}
+.msg.info{background:var(--card);border-color:var(--line);color:var(--mut)}
+
+.section-title{font-family:var(--disp);font-size:24px;font-weight:600;letter-spacing:-.03em;margin:48px 0 16px}
+.list{display:flex;flex-direction:column;gap:12px;padding-bottom:24px}
+.part{display:grid;grid-template-columns:52px 1fr auto auto;gap:8px 24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 18px 18px 22px;transition:transform .25s,border-color .25s,opacity .3s;animation:ProjectAppear .6s both;animation-delay:calc(var(--i)*70ms)}
+.part:hover{transform:translateY(-3px);border-color:var(--blue)}
+.ico{width:44px;height:44px;border-radius:14px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:24px}
+.cat{font-size:13px;color:var(--mut);font-weight:500}
+.name{font-family:var(--disp);font-weight:600;font-size:17px;letter-spacing:-.02em;line-height:1.3;transition:color .3s}
+.price{font-family:var(--disp);font-weight:700;font-size:22px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.btns{display:flex;gap:10px;align-items:center}
+.btn-buy{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);color:var(--ink);font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s}
+.btn-buy:not(:disabled):hover{border-color:var(--done);background:#123425;color:var(--done);transform:translateY(-2px)}
+.btn-buy:active{transform:scale(.95)}
+.btn-buy:disabled{opacity:.6}
+.part.bought{opacity:.55;background:transparent}
+.part.bought:hover{transform:none;border-color:var(--line)}
+.part.bought .name,.part.bought .price{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mut)}
+.part.bought .ico{background:#123425;color:var(--done)}
+.part.bought .cta{display:none}
+.done-tag{display:none}
+.part.bought .done-tag{display:inline-flex;align-items:center;gap:6px}
+.part.bought .btn-buy{display:none}
+
+footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);line-height:1.8}
+.blink{animation:blink 1.2s infinite;display:inline-block}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes ProjectAppear{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+
+@media(max-width:760px){
+  .summary{grid-template-columns:1fr;padding:22px}.sum-r{text-align:left}
+  .part{grid-template-columns:44px 1fr;padding:18px}
+  .part .price{grid-column:2}.part .btns{grid-column:1/-1;flex-wrap:wrap}
+}
+@media(max-width:520px){.hero{padding-top:48px}}
+@media print{body{background:#fff}#cursor-outer,nav{display:none!important}}
+</style>
+</head>
+<body>
+<div id="cursor-outer"></div>
+
+<nav>
+  <div class="logo">pc<span>.</span>parts</div>
+  <a class="cta" href="https://uk.pcpartpicker.com/list/xJ8Lbp" target="_blank" rel="noopener">Full parts list <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
+</nav>
+
+<header class="hero">
+  <div class="badge">Ilan's new PC</div>
+  <h1>Help me <span>build it.</span></h1>
+  <p>Every part is listed on its own. Pick one, buy it with the button, then tap “I've bought this” so nobody doubles up.</p>
+</header>
+
+<main class="wrap">
+  <div class="summary">
+    <div><div class="sum-n"><span id="n">0</span> <small>of <span id="t">9</span></small></div><div class="sum-l">parts bought</div></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="sum-r"><b id="left">£0.00</b><div class="sum-l">still to buy</div></div>
+  </div>
+  <div class="msg" id="msg"></div>
+
+  <h2 class="section-title">The parts</h2>
+  <div class="list" id="list"></div>
+</main>
+
+<footer>Prices include shipping and taxes where listed, so they may shift a little.<br>Parts list from PCPartPicker<span class="blink">_</span></footer>
+
+<script>
+const SB_URL = 'https://zbdlyuvjrpqlqscjsbhs.supabase.co';
+const SB_KEY = 'sb_publishable_DtPmnjdq9UpSsuVTCSm1jA_F3itXPbB';
+const H = {apikey: SB_KEY};
+// Swap each url for the exact product page you want people to use
+const LIST = 'https://uk.pcpartpicker.com/list/xJ8Lbp';
+const PARTS = [
+  {id:'cpu',   cat:'Processor',    name:'AMD Ryzen 9 5900X 3.7 GHz 12-core',                  price:220.00, icon:'ph:cpu-duotone',          url:LIST},
+  {id:'cooler',cat:'CPU cooler',   name:'Thermalright Peerless Assassin 120 Vision MAX ARGB',  price:32.99,  icon:'ph:fan-duotone',          url:LIST},
+  {id:'mobo',  cat:'Motherboard',  name:'Asus TUF Gaming B550-Plus WiFi II (ATX, AM4)',        price:113.94, icon:'ph:circuitry-duotone',    url:LIST},
+  {id:'ssd1',  cat:'Storage 1 of 2',name:'Samsung SM961 512 GB M.2 NVMe SSD',                  price:50.00,  icon:'ph:hard-drive-duotone',   url:LIST},
+  {id:'ssd2',  cat:'Storage 2 of 2',name:'Samsung SM961 512 GB M.2 NVMe SSD',                  price:50.00,  icon:'ph:hard-drive-duotone',   url:LIST},
+  {id:'gpu',   cat:'Graphics card',name:'AMD 50th Anniversary Radeon RX 5700 XT 8 GB',         price:185.00, icon:'ph:monitor-duotone',      url:LIST},
+  {id:'case',  cat:'Case',         name:'GameMax Time Bandit, tempered glass, 3 PWM ARGB fans',price:34.97,  icon:'ph:desktop-tower-duotone',url:LIST},
+  {id:'ram1',  cat:'Memory 1 of 2',name:'16 GB DDR4 RAM stick',                                price:58.00,  icon:'ph:memory-duotone',       url:LIST},
+  {id:'ram2',  cat:'Memory 2 of 2',name:'16 GB DDR4 RAM stick',                                price:58.00,  icon:'ph:memory-duotone',       url:LIST}
+];
+const $=s=>document.querySelector(s);
+const gbp=n=>'£'+n.toFixed(2);
+const bought=new Set();
+const msg=(t,info)=>{const m=$('#msg');m.textContent=t||'';m.className='msg'+(t?' visible':'')+(info?' info':'');};
+
+function render(){
+  const list=$('#list');
+  if(!list.children.length){
+    list.innerHTML=PARTS.map((p,i)=>`
+      <div class="part" id="p-${p.id}" style="--i:${i}">
+        <div class="ico"><iconify-icon icon="${p.icon}"></iconify-icon></div>
+        <div><div class="cat">${p.cat}</div><div class="name">${p.name}</div></div>
+        <div class="price">${gbp(p.price)}</div>
+        <div class="btns">
+          <a class="cta" href="${p.url}" target="_blank" rel="noopener">Get the part <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
+          <button class="btn-buy" data-id="${p.id}"><iconify-icon icon="ph:check-bold"></iconify-icon> I've bought this</button>
+          <span class="chip ok done-tag"><iconify-icon icon="ph:check-circle-bold"></iconify-icon> Purchased</span>
+        </div>
+      </div>`).join('');
+  }
+  let left=0;
+  PARTS.forEach(p=>{
+    const done=bought.has(p.id);
+    $('#p-'+p.id).classList.toggle('bought',done);
+    if(!done)left+=p.price;
+  });
+  $('#n').textContent=bought.size;$('#t').textContent=PARTS.length;
+  $('#bar').style.width=(bought.size/PARTS.length*100)+'%';
+  $('#left').textContent=gbp(left);
+}
+
+async function load(){
+  msg("Loading what's already been bought…",true);
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/purchased?select=id',{headers:H});
+    if(!r.ok)throw 0;
+    (await r.json()).forEach(row=>bought.add(row.id));
+    msg('');
+  }catch(e){msg("Couldn't load the latest purchases. Try refreshing in a minute.");}
+  render();
+}
+
+$('#list').addEventListener('click',async e=>{
+  const b=e.target.closest('.btn-buy');if(!b)return;
+  const id=b.dataset.id,p=PARTS.find(x=>x.id===id);
+  if(!confirm('Mark “'+p.name+'” as bought? This can\'t be undone from here.'))return;
+  b.disabled=true;bought.add(id);render();
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/purchased',{method:'POST',headers:{...H,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id})});
+    if(!r.ok&&r.status!==409){const t=await r.text();throw new Error(r.status+' '+t);}msg('');
+  }catch(err){bought.delete(id);b.disabled=false;render();console.error(err);msg("That didn't save, so the part is still on the list. ("+(err.message||'network error').slice(0,160)+")");}
+});
+
+render();load();
+
+(function(){
+  var o=document.getElementById('cursor-outer');
+  document.addEventListener('mousemove',function(e){o.style.left=e.clientX+'px';o.style.top=e.clientY+'px';});
+  var ACC='a.cta';
+  document.addEventListener('mouseover',function(e){document.body.classList.toggle('cg',!!e.target.closest(ACC));});
+  document.addEventListener('mouseleave',function(){document.body.classList.remove('cg');});
+  document.addEventListener('mousedown',function(e){document.body.classList.add('cd');var r=document.createElement('span');r.className='ripple';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';if(e.target.closest(ACC))r.style.borderColor='#1a0d03';document.body.appendChild(r);setTimeout(function(){r.remove();},800);});
+  document.addEventListener('mouseup',function(){document.body.classList.remove('cd');});
+})();
+</script>
+</body>
+</html>
