@@ -100,6 +100,9 @@ ul.tips li{position:relative;padding-left:22px;color:var(--ink2)}
 ul.tips li::before{content:'';position:absolute;left:0;top:.65em;width:8px;height:8px;border-radius:50%;background:var(--blue)}
 
 footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);line-height:1.8}
+.bmc{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 18px;border-radius:999px;background:var(--blue);color:var(--onacc);font-family:var(--disp);font-weight:600;font-size:13px;line-height:1;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .2s,box-shadow .3s}
+.bmc:hover{background:var(--accHi);transform:translateY(-3px) scale(1.04);box-shadow:0 10px 24px rgba(245,197,66,.35)}
+.bmc:active{transform:scale(.97)}
 .blink{animation:blink 1.2s infinite;display:inline-block}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
 @media(max-width:620px){.hero{padding-top:36px}.panel{padding:22px}h2{font-size:21px}.nav-btn{display:none}}
@@ -184,6 +187,10 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
 
 <footer>
   ilan.bloxxer.dev &nbsp;|&nbsp; Created with the use of AI &nbsp;|&nbsp; <span class="blink">_</span>
+  <br>
+  <a href="https://buymeacoffee.com/ilan.bloxxer.dev" target="_blank" rel="noopener" class="bmc" aria-label="Buy me a coffee">
+    <iconify-icon icon="ph:coffee-bold" width="16" height="16"></iconify-icon> Buy me a coffee
+  </a>
 </footer>
 
 <script>
