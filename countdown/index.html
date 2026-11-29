@@ -64,6 +64,30 @@ nav{position:sticky;top:14px;z-index:100;max-width:1120px;margin:14px auto 0;pad
 input[type=text],input[type=datetime-local]{width:100%;background:var(--bg);border:1.5px solid transparent;border-radius:16px;color:var(--ink);font:500 16px var(--body);padding:15px 18px;outline:none;transition:border-color .15s,background .15s}
 input[type=text]:focus,input[type=datetime-local]:focus{border-color:var(--blue);background:#11170a}
 input::placeholder{color:#9aa6b6}
+.dt-grid{display:grid;grid-template-columns:1fr 130px;gap:12px}
+.input-wrap{position:relative}
+.date-display{cursor:pointer}
+/* calendar */
+.calendar-pop{position:absolute;top:calc(100% + 8px);left:0;z-index:300;background:#141b08;border:1px solid var(--line);border-radius:22px;width:min(300px,calc(100vw - 64px));padding:16px;display:none;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.calendar-pop.open{display:block}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-nav,.cal-today-btn{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .2s,color .2s,border-color .2s}
+.cal-nav{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card2);color:var(--ink);font-size:18px;user-select:none}
+.cal-nav:hover{background:var(--blue);color:var(--onacc);transform:translateY(-2px)}
+.cal-title{font-family:var(--disp);font-size:15px;font-weight:600}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-dow{font-size:12px;color:var(--mut);text-align:center;padding:4px 0 8px}
+.cal-day{aspect-ratio:1/1;display:grid;place-items:center;font-size:13px;color:var(--ink2);border-radius:12px;border:1.5px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.cal-day:not(.cal-day-empty):hover{background:var(--blue-soft);color:var(--blue)}
+.cal-day-dim{color:var(--mut);opacity:.5}
+.cal-day-empty{cursor:default}
+.cal-day-past{opacity:.28}
+.cal-day.cal-day-past:hover{background:transparent!important;color:var(--ink2)!important}
+.cal-day-today{border-color:var(--amber);color:var(--amber)}
+.cal-day-selected,.cal-day-selected:hover{background:var(--blue)!important;border-color:var(--blue);color:var(--onacc)!important;font-weight:600}
+.cal-foot{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);text-align:center}
+.cal-today-btn{font-size:13px;font-weight:600;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:8px 18px}
+.cal-today-btn:hover{color:var(--blue);border-color:var(--blue);transform:translateY(-2px)}
 .btn-plan{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;background:var(--blue);color:var(--onacc);font:600 16px var(--disp);border-radius:999px;padding:10px 10px 10px 30px}
 .btn-plan .arr{width:44px;height:44px;font-size:18px}
 .btn-plan:hover{background:var(--accHi)}
@@ -151,8 +175,24 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
         <input type="text" id="name" maxlength="80" placeholder="Summer holiday" autocomplete="off">
       </div>
       <div class="form-row">
-        <label for="when">Date and time</label>
-        <input type="datetime-local" id="when">
+        <label for="when-date">Date and time</label>
+        <div class="dt-grid">
+          <div class="input-wrap">
+            <input type="text" id="when-date" class="date-display" placeholder="DD/MM/YY" readonly autocomplete="off">
+            <div class="calendar-pop" id="cal-pop">
+              <div class="cal-head">
+                <div class="cal-nav" id="cal-prev"><iconify-icon icon="ph:caret-left-bold"></iconify-icon></div>
+                <div class="cal-title" id="cal-title"></div>
+                <div class="cal-nav" id="cal-next"><iconify-icon icon="ph:caret-right-bold"></iconify-icon></div>
+              </div>
+              <div class="cal-grid" id="cal-grid"></div>
+              <div class="cal-foot">
+                <button type="button" class="cal-today-btn" id="cal-today-btn">Today</button>
+              </div>
+            </div>
+          </div>
+          <input type="text" id="when-time" placeholder="HH:MM" maxlength="5" inputmode="numeric" autocomplete="off" aria-label="Time">
+        </div>
         <div class="hint">In your own time zone. Everyone who opens the link sees it in theirs.</div>
       </div>
       <button class="btn-plan" id="create">Create countdown <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></button>
@@ -245,17 +285,92 @@ const pad = n => String(n).padStart(2, '0');
 /* ---------- Create ---------- */
 function initHome() {
   show('home');
-  const when = $('#when');
-  const soon = new Date(Date.now() + 5 * 60000);
-  const local = new Date(soon.getTime() - soon.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-  when.min = local;
   const err = $('#home-error');
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const DOWS = ['Mo','Tu','We','Th','Fr','Sa','Su'];
+  const dateInp = $('#when-date'), timeInp = $('#when-time'), pop = $('#cal-pop');
+  let selected = null; // chosen day, or null until one is picked
+  const t0 = new Date();
+  let viewY = t0.getFullYear(), viewM = t0.getMonth();
+  const same = (a, b) => !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  const fmt = d => pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + String(d.getFullYear()).slice(-2);
+
+  function cell(num, date, dim) {
+    const el = document.createElement('div');
+    el.className = 'cal-day' + (dim ? ' cal-day-dim' : '');
+    el.textContent = num;
+    if (same(date, new Date())) el.classList.add('cal-day-today');
+    if (same(date, selected)) el.classList.add('cal-day-selected');
+    const startToday = new Date(); startToday.setHours(0, 0, 0, 0);
+    if (date < startToday) { el.classList.add('cal-day-past'); return el; } // earlier days can't be picked
+    el.addEventListener('click', () => {
+      selected = date;
+      viewY = date.getFullYear(); viewM = date.getMonth();
+      dateInp.value = fmt(date);
+      render();
+      pop.classList.remove('open');
+    });
+    return el;
+  }
+  function render() {
+    $('#cal-title').textContent = MONTHS[viewM] + ' ' + viewY;
+    const grid = $('#cal-grid');
+    grid.innerHTML = '';
+    DOWS.forEach(n => { const d = document.createElement('div'); d.className = 'cal-dow'; d.textContent = n; grid.appendChild(d); });
+    const offset = (new Date(viewY, viewM, 1).getDay() + 6) % 7; // Monday first
+    const inMonth = new Date(viewY, viewM + 1, 0).getDate();
+    const inPrev = new Date(viewY, viewM, 0).getDate();
+    let used = 0;
+    for (let i = 0; i < offset; i++) {
+      const n = inPrev - offset + 1 + i;
+      grid.appendChild(cell(n, new Date(viewY, viewM - 1, n), true)); used++;
+    }
+    for (let d = 1; d <= inMonth; d++) { grid.appendChild(cell(d, new Date(viewY, viewM, d), false)); used++; }
+    const trailing = used % 7 ? 7 - used % 7 : 0;
+    for (let n = 1; n <= trailing; n++) grid.appendChild(cell(n, new Date(viewY, viewM + 1, n), true));
+  }
+  dateInp.addEventListener('click', () => {
+    if (pop.classList.contains('open')) pop.classList.remove('open');
+    else { pop.classList.add('open'); render(); }
+  });
+  $('#cal-prev').addEventListener('click', () => { viewM--; if (viewM < 0) { viewM = 11; viewY--; } render(); });
+  $('#cal-next').addEventListener('click', () => { viewM++; if (viewM > 11) { viewM = 0; viewY++; } render(); });
+  $('#cal-today-btn').addEventListener('click', () => {
+    selected = new Date();
+    viewY = selected.getFullYear(); viewM = selected.getMonth();
+    dateInp.value = fmt(selected);
+    render();
+    pop.classList.remove('open');
+  });
+  document.addEventListener('click', e => {
+    if (!pop.contains(e.target) && e.target !== dateInp) pop.classList.remove('open');
+  });
+
+  // time: auto-formats as HH:MM
+  timeInp.addEventListener('input', () => {
+    const digits = timeInp.value.replace(/\D/g, '').slice(0, 4);
+    timeInp.value = digits.length > 2 ? digits.slice(0, 2) + ':' + digits.slice(2) : digits;
+  });
+  timeInp.addEventListener('blur', () => {
+    let digits = timeInp.value.replace(/\D/g, '');
+    if (!digits.length) return;
+    digits = digits.padEnd(4, '0').slice(0, 4);
+    let hh = parseInt(digits.slice(0, 2), 10), mm = parseInt(digits.slice(2, 4), 10);
+    if (isNaN(hh) || hh > 23) hh = 0;
+    if (isNaN(mm) || mm > 59) mm = 0;
+    timeInp.value = pad(hh) + ':' + pad(mm);
+  });
+
   $('#create').addEventListener('click', async () => {
     err.hidden = true;
     const name = $('#name').value.trim();
     if (!name) return showErr('Give your event a name.');
-    if (!when.value) return showErr('Pick a date and time.');
-    const d = new Date(when.value);
+    if (!selected) return showErr('Pick a date.');
+    const digits = timeInp.value.replace(/\D/g, '');
+    if (digits.length < 4) return showErr('Enter a time, like 18:30.');
+    const hh = +digits.slice(0, 2), mm = +digits.slice(2, 4);
+    if (hh > 23 || mm > 59) return showErr('Enter a valid time, like 18:30.');
+    const d = new Date(selected.getFullYear(), selected.getMonth(), selected.getDate(), hh, mm);
     if (isNaN(d) || d.getTime() <= Date.now()) return showErr('Pick a time in the future.');
     const btn = $('#create');
     btn.disabled = true;
@@ -334,7 +449,7 @@ id ? initView(id) : initHome();
 (function () {
   const o = $('#cursor-outer');
   document.addEventListener('mousemove', e => { o.style.left = e.clientX + 'px'; o.style.top = e.clientY + 'px'; });
-  const GREEN = 'a.cta,.btn-plan,.btn-copy,.discord-fab';
+  const GREEN = 'a.cta,.btn-plan,.btn-copy,.discord-fab,.cal-day-selected,.cal-nav:hover';
   document.addEventListener('mouseover', e => {
     document.body.classList.toggle('cg', !!e.target.closest(GREEN));
     if (e.target.closest('input')) document.body.classList.add('ct');
