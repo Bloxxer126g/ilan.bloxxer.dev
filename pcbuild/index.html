@@ -123,11 +123,18 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
   .section-title{font-size:22px;margin-top:36px}
   .btns{flex-direction:column;align-items:stretch}
 }
+.thanks{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));z-index:99997;transform:translate(-50%,40px);opacity:0;pointer-events:none;background:var(--blue);color:var(--onacc);border-radius:999px;padding:14px 26px;text-align:center;box-shadow:0 14px 40px rgba(255,157,92,.4);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;max-width:calc(100% - 32px)}
+.thanks.show{transform:translate(-50%,0);opacity:1}
+.thanks b{display:block;font-family:var(--disp);font-size:20px;letter-spacing:-.03em;line-height:1.2}
+.thanks span{display:block;font-size:13px;font-weight:500;margin-top:2px;opacity:.8}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99990}
 @media print{body{background:#fff}#cursor-outer,nav{display:none!important}}
 </style>
 </head>
 <body>
 <div id="cursor-outer"></div>
+<canvas id="confetti"></canvas>
+<div class="thanks" id="thanks"><b>Thank you!</b><span id="thanks-sub"></span></div>
 
 <nav>
   <div class="logo">pc<span>.</span>parts</div>
@@ -214,6 +221,35 @@ function render(){
   $('#left').textContent=gbp(left);
 }
 
+const cv=$('#confetti'),cx=cv.getContext('2d');let bits=[],raf=0;
+function fit(){const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0);}
+fit();addEventListener('resize',fit);
+function confetti(x,y){
+  const cols=['#ff9d5c','#ffb98a','#5ee3a1','#e7f4ea','#f5b94a','#ff7075'];
+  for(let i=0;i<150;i++){
+    const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.1,v=7+Math.random()*10;
+    bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:6+Math.random()*7,h:4+Math.random()*6,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],life:1,round:Math.random()<.25});
+  }
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  bits=bits.filter(p=>p.life>0&&p.y<innerHeight+30);
+  bits.forEach(p=>{
+    p.vy+=.35;p.vx*=.99;p.vy*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life-=.007;
+    cx.save();cx.globalAlpha=Math.min(1,p.life*2);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;
+    if(p.round){cx.beginPath();cx.arc(0,0,p.w/2.4,0,6.28);cx.fill();}else cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+    cx.restore();
+  });
+  raf=bits.length?requestAnimationFrame(tick):0;
+  if(!raf)cx.clearRect(0,0,innerWidth,innerHeight);
+}
+let thanksT;
+function thank(name){
+  $('#thanks-sub').textContent=name;$('#thanks').classList.add('show');
+  clearTimeout(thanksT);thanksT=setTimeout(()=>$('#thanks').classList.remove('show'),3400);
+}
+
 async function load(){
   msg("Loading what's already been bought…",true);
   try{
@@ -229,10 +265,11 @@ $('#list').addEventListener('click',async e=>{
   const b=e.target.closest('.btn-buy');if(!b)return;
   const id=b.dataset.id,p=PARTS.find(x=>x.id===id);
   if(!confirm('Mark “'+p.name+'” as bought? This can\'t be undone from here.'))return;
+  const br=b.getBoundingClientRect(),cxp=br.left+br.width/2,cyp=br.top+br.height/2;
   b.disabled=true;bought.add(id);render();
   try{
     const r=await fetch(SB_URL+'/rest/v1/purchased',{method:'POST',headers:{...H,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id})});
-    if(!r.ok&&r.status!==409){const t=await r.text();throw new Error(r.status+' '+t);}msg('');
+    if(!r.ok&&r.status!==409){const t=await r.text();throw new Error(r.status+' '+t);}msg('');confetti(cxp,cyp);thank(p.name);
   }catch(err){bought.delete(id);b.disabled=false;render();console.error(err);msg("That didn't save, so the part is still on the list. ("+(err.message||'network error').slice(0,160)+")");}
 });
 
