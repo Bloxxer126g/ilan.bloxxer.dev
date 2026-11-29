@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08060f">
-<title>PC parts list</title>
+<title>Ilan's Birthday List</title>
 <link rel="icon" href="/bloxxer-favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/favicon-180.png">
@@ -49,7 +49,7 @@ nav{position:sticky;top:14px;z-index:100;max-width:1120px;margin:14px auto 0;pad
 .hero{max-width:1120px;margin:0 auto;padding:76px 24px 36px}
 .badge{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 15px 7px 11px;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:26px}
 .badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px rgba(183,155,255,.22)}
-.hero h1{font-weight:800;font-size:clamp(46px,8.4vw,100px);line-height:1.06;letter-spacing:-0.028em;max-width:11ch;text-wrap:balance}
+.hero h1{font-weight:800;font-size:clamp(46px,8.4vw,100px);line-height:1.06;letter-spacing:-0.028em;max-width:14ch;text-wrap:balance}
 .hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{margin-top:28px;max-width:62ch;color:var(--ink2);font-size:17px;line-height:1.75}
 
@@ -172,14 +172,14 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
 <div class="pop" id="pop"><div class="pop-card"><img src="/pcbuild/dance.gif" alt=""><b>Thank you!</b><span id="pop-sub"></span></div></div>
 
 <nav>
-  <div class="logo">pc<span>.</span>parts</div>
+  <div class="logo">Ilan's <span>birthday</span></div>
   <a class="cta" href="https://uk.pcpartpicker.com/list/jJpyLy" target="_blank" rel="noopener">Full parts list <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
 </nav>
 
 <header class="hero">
-  <div class="badge glass">Ilan's new PC</div>
-  <h1>Help me <span>build it.</span></h1>
-  <p>I am saving up to build a PC! I made this handy website so that I can get collections! There are links to buy the parts and if you decide to get one for me, just tap the 'I've bought this' button and it will cross it out for everyone so nobody else buys the same thing. If you don't want to buy something, you can still chip in using the link at the bottom of the page.</p>
+  <div class="badge glass"><iconify-icon icon="ph:cake-duotone" style="font-size:17px;color:#ff9bc8"></iconify-icon> It's my birthday</div>
+  <h1>Ilan's <span>birthday list.</span></h1>
+  <p>It's my birthday soon! I am saving up to build a PC! I made this handy website so that I can get collections! There are links to buy the parts and if you decide to get one for me, just tap the 'I've bought this' button and it will cross it out for everyone so nobody else buys the same thing. If you don't want to buy something, you can still chip in using the link at the bottom of the page.</p>
 </header>
 
 <main class="wrap">
@@ -336,6 +336,7 @@ $('#list').addEventListener('click',async e=>{
 });
 
 render();load();
+setTimeout(()=>confetti(innerWidth/2,innerHeight*.45),500);
 
 </script>
 </body>
