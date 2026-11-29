@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06110c">
 <title>PC parts list</title>
 <link rel="icon" href="/bloxxer-favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -94,12 +95,34 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
 @keyframes ProjectAppear{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 
-@media(max-width:760px){
-  .summary{grid-template-columns:1fr;padding:22px}.sum-r{text-align:left}
-  .part{grid-template-columns:44px 1fr;padding:18px}
-  .part .price{grid-column:2}.part .btns{grid-column:1/-1;flex-wrap:wrap}
+@media(hover:none){
+  .part:hover,.part.bought:hover{transform:none;border-color:var(--line)}
+  .cta:hover{transform:none;box-shadow:none;background:var(--blue)}
+  .cta:hover .arr{transform:none}
+  .btn-buy:not(:disabled):hover{transform:none;border-color:var(--line);background:none;color:var(--ink)}
+  .cta:active{transform:scale(.97)}
 }
-@media(max-width:520px){.hero{padding-top:48px}}
+@media(max-width:760px){
+  body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  .summary{grid-template-columns:1fr;padding:22px;gap:16px}.sum-r{text-align:left}
+  .part{grid-template-columns:44px 1fr;padding:16px;gap:6px 14px;border-radius:22px}
+  .part .price{grid-column:2;font-size:20px}
+  .part .btns{grid-column:1/-1;margin-top:8px}
+  .btns .cta,.btns .btn-buy{flex:1;justify-content:center;min-height:50px;font-size:15px}
+  .btns .cta{justify-content:space-between;padding:6px 8px 6px 20px}
+  .btns .arr{width:36px;height:36px;font-size:16px}
+  .done-tag{flex:1;justify-content:center;padding:14px}
+  footer{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+}
+@media(max-width:520px){
+  .hero{padding:44px 20px 24px}.hero p{font-size:16px}
+  .wrap{padding:0 16px}
+  nav{padding-left:18px;top:10px}
+  .nav-right,nav .cta{font-size:13px}
+  nav .cta{padding:8px 8px 8px 16px}
+  .section-title{font-size:22px;margin-top:36px}
+  .btns{flex-direction:column;align-items:stretch}
+}
 @media print{body{background:#fff}#cursor-outer,nav{display:none!important}}
 </style>
 </head>
@@ -108,7 +131,7 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
 
 <nav>
   <div class="logo">pc<span>.</span>parts</div>
-  <a class="cta" href="https://uk.pcpartpicker.com/list/xJ8Lbp" target="_blank" rel="noopener">Full parts list <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
+  <a class="cta" href="https://uk.pcpartpicker.com/list/jJpyLy" target="_blank" rel="noopener">Full parts list <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
 </nav>
 
 <header class="hero">
@@ -135,18 +158,30 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
 const SB_URL = 'https://zbdlyuvjrpqlqscjsbhs.supabase.co';
 const SB_KEY = 'sb_publishable_DtPmnjdq9UpSsuVTCSm1jA_F3itXPbB';
 const H = {apikey: SB_KEY};
-// Swap each url for the exact product page you want people to use
-const LIST = 'https://uk.pcpartpicker.com/list/xJ8Lbp';
+// ADD YOUR LINKS HERE: paste the product page for each part between the quotes.
+// Anything left empty falls back to the PCPartPicker list.
+const LIST = 'https://uk.pcpartpicker.com/list/jJpyLy';
+const URLS = {
+  cpu:    'https://uk.webuy.com/product-detail?id=scpuamd5900x',
+  cooler: 'https://www.amazon.co.uk/dp/B0BR8S1QG5',
+  mobo:   'https://www.cclonline.com/90mb19u0-m0eay0-asus-tuf-gaming-b550-plus-wifi-ii-atx-motherboard-for-amd-am4-cpus/',
+  ssd1:   'https://uk.webuy.com/product-detail?id=sssdsamsm961512gb',
+  ssd2:   'https://uk.webuy.com/product-detail?id=sssdsamsm961512gb',
+  gpu:    'https://uk.webuy.com/product-detail?id=sgraamdrx5700xt8gb01',
+  case:   'https://www.amazon.co.uk/dp/B0DJC85TFY',
+  ram1:   'https://uk.webuy.com/product-detail?id=smem16g32002',
+  ram2:   'https://uk.webuy.com/product-detail?id=smem16g32002'
+};
 const PARTS = [
-  {id:'cpu',   cat:'Processor',    name:'AMD Ryzen 9 5900X 3.7 GHz 12-core',                  price:220.00, icon:'ph:cpu-duotone',          url:LIST},
-  {id:'cooler',cat:'CPU cooler',   name:'Thermalright Peerless Assassin 120 Vision MAX ARGB',  price:32.99,  icon:'ph:fan-duotone',          url:LIST},
-  {id:'mobo',  cat:'Motherboard',  name:'Asus TUF Gaming B550-Plus WiFi II (ATX, AM4)',        price:113.94, icon:'ph:circuitry-duotone',    url:LIST},
-  {id:'ssd1',  cat:'Storage 1 of 2',name:'Samsung SM961 512 GB M.2 NVMe SSD',                  price:50.00,  icon:'ph:hard-drive-duotone',   url:LIST},
-  {id:'ssd2',  cat:'Storage 2 of 2',name:'Samsung SM961 512 GB M.2 NVMe SSD',                  price:50.00,  icon:'ph:hard-drive-duotone',   url:LIST},
-  {id:'gpu',   cat:'Graphics card',name:'AMD 50th Anniversary Radeon RX 5700 XT 8 GB',         price:185.00, icon:'ph:monitor-duotone',      url:LIST},
+  {id:'cpu',   cat:'Processor',    name:'AMD Ryzen 9 5900X 3.7 GHz 12-core',                  price:200.00, icon:'ph:cpu-duotone',url:LIST},
+  {id:'cooler',cat:'CPU cooler',   name:'Thermalright Phantom Spirit 120 SE ARGB',          price:35.72,  icon:'ph:fan-duotone',url:LIST},
+  {id:'mobo',  cat:'Motherboard',  name:'Asus TUF Gaming B550-Plus WiFi II (ATX, AM4)',        price:113.94, icon:'ph:circuitry-duotone',url:LIST},
+  {id:'ssd1',  cat:'Storage 1 of 2',name:'Samsung SM961 512 GB M.2 NVMe SSD',                  price:50.00,  icon:'ph:hard-drive-duotone',url:LIST},
+  {id:'ssd2',  cat:'Storage 2 of 2',name:'Samsung SM961 512 GB M.2 NVMe SSD',                  price:50.00,  icon:'ph:hard-drive-duotone',url:LIST},
+  {id:'gpu',   cat:'Graphics card',name:'AMD 50th Anniversary Radeon RX 5700 XT 8 GB',         price:185.00, icon:'ph:monitor-duotone',url:LIST},
   {id:'case',  cat:'Case',         name:'GameMax Time Bandit, tempered glass, 3 PWM ARGB fans',price:34.97,  icon:'ph:desktop-tower-duotone',url:LIST},
-  {id:'ram1',  cat:'Memory 1 of 2',name:'16 GB DDR4 RAM stick',                                price:58.00,  icon:'ph:memory-duotone',       url:LIST},
-  {id:'ram2',  cat:'Memory 2 of 2',name:'16 GB DDR4 RAM stick',                                price:58.00,  icon:'ph:memory-duotone',       url:LIST}
+  {id:'ram1',  cat:'Memory 1 of 2',name:'16 GB DDR4 RAM stick',                                price:58.00,  icon:'ph:memory-duotone',url:LIST},
+  {id:'ram2',  cat:'Memory 2 of 2',name:'16 GB DDR4 RAM stick',                                price:58.00,  icon:'ph:memory-duotone',url:LIST}
 ];
 const $=s=>document.querySelector(s);
 const gbp=n=>'£'+n.toFixed(2);
@@ -162,7 +197,7 @@ function render(){
         <div><div class="cat">${p.cat}</div><div class="name">${p.name}</div></div>
         <div class="price">${gbp(p.price)}</div>
         <div class="btns">
-          <a class="cta" href="${p.url}" target="_blank" rel="noopener">Get the part <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
+          <a class="cta" href="${URLS[p.id]||LIST}" target="_blank" rel="noopener">Get the part <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
           <button class="btn-buy" data-id="${p.id}"><iconify-icon icon="ph:check-bold"></iconify-icon> I've bought this</button>
           <span class="chip ok done-tag"><iconify-icon icon="ph:check-circle-bold"></iconify-icon> Purchased</span>
         </div>
