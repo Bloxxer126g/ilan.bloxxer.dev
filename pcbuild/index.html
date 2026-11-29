@@ -128,6 +128,14 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
 .thanks b{display:block;font-family:var(--disp);font-size:20px;letter-spacing:-.03em;line-height:1.2}
 .thanks span{display:block;font-size:13px;font-weight:500;margin-top:2px;opacity:.8}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99990}
+.pot{margin-top:16px;background:var(--blue-soft);border:1px solid #5a3a1c;border-radius:var(--r);padding:24px 28px;display:flex;align-items:center;gap:20px;position:relative;overflow:hidden}
+.pot::before{content:'';position:absolute;width:380px;height:380px;right:-120px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(255,157,92,.28),transparent 65%);pointer-events:none}
+.pot .ico{width:52px;height:52px;border-radius:16px;background:var(--blue);color:var(--onacc);font-size:28px;flex:none;position:relative}
+.pot-t{flex:1;position:relative}
+.pot-t b{font-family:var(--disp);font-size:20px;font-weight:600;letter-spacing:-.03em;display:block}
+.pot-t span{font-size:14px;color:var(--ink2)}
+.pot .cta{position:relative;flex:none}
+@media(max-width:760px){.pot{flex-wrap:wrap;padding:22px}.pot-t{flex-basis:calc(100% - 72px)}.pot .cta{flex:1 0 100%;justify-content:space-between;min-height:50px;font-size:15px;padding:6px 8px 6px 20px}.pot .arr{width:36px;height:36px;font-size:16px}}
 @media print{body{background:#fff}#cursor-outer,nav{display:none!important}}
 </style>
 </head>
@@ -154,6 +162,12 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
     <div class="sum-r"><b id="left">£0.00</b><div class="sum-l">still to buy</div></div>
   </div>
   <div class="msg" id="msg"></div>
+
+  <div class="pot">
+    <div class="ico"><iconify-icon icon="ph:piggy-bank-duotone"></iconify-icon></div>
+    <div class="pot-t"><b>Rather chip in some money?</b><span>Pay into the shared pot and I'll put it towards the parts that are left.</span></div>
+    <a class="cta" href="https://pay.collctiv.com/me-8414" target="_blank" rel="noopener">Pay into the pot <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
+  </div>
 
   <h2 class="section-title">The parts</h2>
   <div class="list" id="list"></div>
