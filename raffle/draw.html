@@ -119,6 +119,7 @@ html.locked body{overflow:hidden}
 @media(max-width:520px){.hero{padding-top:48px}.nav-right a:not(.cta):not(.here){display:none}.planner-card{padding:22px}.found{padding:28px 24px}}
 @media print{body{background:#fff}#cursor-outer,nav,.planner{display:none!important}}
 </style>
+<script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
 </head>
 <body>
 <div id="cursor-outer"></div>
@@ -129,7 +130,7 @@ html.locked body{overflow:hidden}
     <p>This page is private.</p>
     <input type="password" id="gate-pass" placeholder="Password" autocomplete="off">
     <div class="msg" id="gate-msg"></div>
-    <button class="btn-plan" id="gate-go">Unlock <span class="arr">→</span></button>
+    <button class="btn-plan" id="gate-go">Unlock <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></button>
   </div>
 </div>
 <nav>
@@ -154,7 +155,7 @@ html.locked body{overflow:hidden}
         <div class="form-label">Still in the wheel</div>
         <div class="readout" id="left">Counting…</div>
       </div>
-      <button class="btn-plan" id="spin">Spin the wheel <span class="arr">→</span></button>
+      <button class="btn-plan" id="spin">Spin the wheel <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></button>
     </div>
   </section>
   <section class="result">

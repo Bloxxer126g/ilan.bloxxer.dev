@@ -22,6 +22,7 @@
 html{background:var(--bg)}
 body{font-family:var(--body);background:var(--bg);color:var(--ink);min-height:100vh;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
+iconify-icon{display:inline-block;flex-shrink:0}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media(hover:hover) and (pointer:fine){*{cursor:none!important}}
 
@@ -43,7 +44,7 @@ nav{position:sticky;top:14px;z-index:100;max-width:1120px;margin:14px auto 0;pad
 .nav-right a.cta{background:var(--blue);color:var(--onacc);display:flex;align-items:center;gap:10px;padding:10px 10px 10px 20px}
 .nav-right a.cta:hover{background:var(--accHi);color:var(--onacc);transform:translateY(-4px);box-shadow:0 12px 30px rgba(94,227,161,.4)}
 .nav-right a.cta:active{transform:translateY(0) scale(.97);box-shadow:none}
-.arr{width:26px;height:26px;border-radius:50%;background:var(--onacc);color:var(--blue);display:grid;place-items:center;font-size:13px;flex-shrink:0;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.arr{width:26px;height:26px;border-radius:50%;background:var(--onacc);color:var(--blue);display:grid;place-items:center;font-size:15px;flex-shrink:0;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .nav-right a.cta:hover .arr{transform:translateX(5px) rotate(-45deg) scale(1.12)}
 
 /* hero */
@@ -102,7 +103,7 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
 <nav>
   <a class="logo" href="https://ilan.bloxxer.dev">ILAN<span>.BLOXXER.DEV</span></a>
   <div class="nav-right">
-    <a class="cta" href="https://github.com/II-Dragon14" target="_blank" rel="noopener">GitHub <span class="arr">&rarr;</span></a>
+    <a class="cta" href="https://github.com/II-Dragon14" target="_blank" rel="noopener">GitHub <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
   </div>
 </nav>
 
@@ -113,85 +114,85 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
       <h1><span class="l" style="--i:0">I</span><span class="l" style="--i:1">l</span><span class="l" style="--i:2">a</span><span class="l" style="--i:3">n</span><span class="dot">.</span></h1>
       <div class="hero-side">
         <p>Select a project below to launch it.</p>
-        <a class="beta-btn" href="https://beta-ilan.bloxxer-dev.workers.dev">Try the new version <span class="arr">&rarr;</span></a>
+        <a class="beta-btn" href="beta-ilan.bloxxer-dev.workers.dev">Try the new version <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
       </div>
     </div>
   </header>
 
   <section class="projects" aria-label="Projects">
     <a class="project" style="--c:#7cc8ff;--c-rgb:124,200,255;--c-on:#04121c" href="/sky-watch/index.html" title="Live weather and sky conditions">
-      <div class="project-icon">🌤️</div>
+      <div class="project-icon"><iconify-icon icon="ph:cloud-sun-duotone"></iconify-icon></div>
       <div class="project-foot">
         <div><div class="project-name">Sky-Watch</div><div class="project-desc">Live weather app</div></div>
-        <span class="arr">&rarr;</span>
+        <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
       </div>
     </a>
 
     <a class="project" style="--c:#f0443f;--c-rgb:240,68,63;--c-on:#ffffff" href="/tube-route/index.html" title="Plan any London tube journey live">
-      <div class="project-icon">🚇</div>
+      <div class="project-icon"><iconify-icon icon="ph:train-duotone"></iconify-icon></div>
       <div class="project-foot">
         <div><div class="project-name">Tube-Route</div><div class="project-desc">Live tube journey planner</div></div>
-        <span class="arr">&rarr;</span>
+        <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
       </div>
     </a>
 
     <a class="project" style="--c:#a78bfa;--c-rgb:167,139,250;--c-on:#140a2e" href="/tube-quiz" title="Name the Tube lines you would take between two stations">
       <span class="project-badge">New</span>
-      <div class="project-icon">🧭</div>
+      <div class="project-icon"><iconify-icon icon="ph:compass-duotone"></iconify-icon></div>
       <div class="project-foot">
         <div><div class="project-name">Tube-Quiz</div><div class="project-desc">Which lines would you take?</div></div>
-        <span class="arr">&rarr;</span>
+        <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
       </div>
     </a>
 
     <a class="project" style="--c:#5ee3a1;--c-rgb:94,227,161;--c-on:#04130b" href="/cipher/index.html" title="Encode and decode messages with classic ciphers">
-      <div class="project-icon">🔐</div>
+      <div class="project-icon"><iconify-icon icon="ph:lock-key-duotone"></iconify-icon></div>
       <div class="project-foot">
         <div><div class="project-name">Cipher</div><div class="project-desc">Encode and decode ciphers</div></div>
-        <span class="arr">&rarr;</span>
+        <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
       </div>
     </a>
 
     <a class="project" style="--c:#e8845a;--c-rgb:232,132,90;--c-on:#1a0b05" href="/vocab" title="Latin vocabulary quizzes for Suburani Book 1">
-      <div class="project-icon">🏛️</div>
+      <div class="project-icon"><iconify-icon icon="ph:bank-duotone"></iconify-icon></div>
       <div class="project-foot">
         <div><div class="project-name">Suburani vocab</div><div class="project-desc">Latin vocabulary tester</div></div>
-        <span class="arr">&rarr;</span>
+        <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
       </div>
     </a>
 
     <a class="project" style="--c:#f5c542;--c-rgb:245,197,66;--c-on:#1a1200" href="/gito" title="A git command-line tool: add, commit and push in one go">
-      <div class="project-icon">🚀</div>
+      <div class="project-icon"><iconify-icon icon="ph:rocket-launch-duotone"></iconify-icon></div>
       <div class="project-foot">
         <div><div class="project-name">gito</div><div class="project-desc">Git add, commit and push in one</div></div>
-        <span class="arr">&rarr;</span>
+        <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
       </div>
     </a>
 
     <a class="project" style="--c:#a3e635;--c-rgb:163,230,53;--c-on:#0f1a02" href="/countdown" title="Make a countdown and share the link">
       <span class="project-badge">New</span>
-      <div class="project-icon">⏳</div>
+      <div class="project-icon"><iconify-icon icon="ph:hourglass-medium-duotone"></iconify-icon></div>
       <div class="project-foot">
         <div><div class="project-name">Countdown</div><div class="project-desc">Make a shareable countdown</div></div>
-        <span class="arr">&rarr;</span>
+        <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
       </div>
     </a>
 
     <a class="project" style="--c:#7cc8ff;--c-rgb:124,200,255;--c-on:#04121c" href="/key-smith" title="Pick Windows tweaks and download a .reg file">
       <span class="project-badge">New</span>
-      <div class="project-icon">🛠️</div>
+      <div class="project-icon"><iconify-icon icon="ph:wrench-duotone"></iconify-icon></div>
       <div class="project-foot">
         <div><div class="project-name">Key-Smith</div><div class="project-desc">Windows tweaks to a .reg file</div></div>
-        <span class="arr">&rarr;</span>
+        <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
       </div>
     </a>
 
     <a class="project" style="--c:#b794ff;--c-rgb:183,148,255;--c-on:#140a2b" href="/quickcode/index.html" title="A terminal tool for git, GitHub and installs, with replayable codes">
       <span class="project-badge">New</span>
-      <div class="project-icon">⌨️</div>
+      <div class="project-icon"><iconify-icon icon="ph:terminal-window-duotone"></iconify-icon></div>
       <div class="project-foot">
         <div><div class="project-name">QuickCode</div><div class="project-desc">Skip the menus in your terminal</div></div>
-        <span class="arr">&rarr;</span>
+        <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
       </div>
     </a>
   </section>
@@ -202,11 +203,10 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
 </footer>
 
 <a href="https://discord.gg/vfW7kdccHK" target="_blank" rel="noopener" class="discord-fab" title="Join the Discord" aria-label="Join the Discord">
-  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-    <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.07.07 0 0 0-.073.035c-.211.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.07.07 0 0 0-.073-.035A19.74 19.74 0 0 0 3.68 4.37a.064.064 0 0 0-.03.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 0 0 .031.055 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.927 1.793 8.18 1.793 12.061 0a.073.073 0 0 1 .078.01c.12.099.246.197.373.291a.077.077 0 0 1-.006.128 12.3 12.3 0 0 1-1.873.892.076.076 0 0 0-.04.106c.36.698.772 1.364 1.225 1.994a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.673-3.549-13.66a.061.061 0 0 0-.03-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.334-.955 2.419-2.157 2.419Zm7.974 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.334-.946 2.419-2.157 2.419Z"/>
-  </svg>
+  <iconify-icon icon="simple-icons:discord" width="24" height="24"></iconify-icon>
 </a>
 
+<script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
 <script>
 // number the cards so new ones animate in order without editing anything
 document.querySelectorAll('.project').forEach(function(c,i){c.style.setProperty('--i',i);});

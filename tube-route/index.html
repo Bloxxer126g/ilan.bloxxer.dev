@@ -193,6 +193,7 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{body{background:#fff}#cursor-outer,#cursor-inner,nav,.planner,.discord-fab{display:none!important}}
 </style>
+<script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
 </head>
 <body>
 
@@ -203,7 +204,7 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
   <a class="logo" href="https://ilan.bloxxer.dev">TUBE<span>-ROUTE</span></a>
   <div class="nav-right">
     <a href="https://tfl.gov.uk/tube-dlr-overground/status/" target="_blank" rel="noopener">TfL status</a>
-    <a class="cta" href="https://citymapper.com" target="_blank" rel="noopener">Citymapper <span class="arr">&rarr;</span></a>
+    <a class="cta" href="https://citymapper.com" target="_blank" rel="noopener">Citymapper <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
   </div>
 </nav>
 
@@ -239,9 +240,9 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
         <input type="text" id="date-input" class="date-display" placeholder="DD/MM/YY" readonly autocomplete="off">
         <div class="calendar-pop" id="cal-pop">
           <div class="cal-head">
-            <div class="cal-nav" id="cal-prev">&#x2039;</div>
+            <div class="cal-nav" id="cal-prev"><iconify-icon icon="ph:caret-left-bold"></iconify-icon></div>
             <div class="cal-title" id="cal-title"></div>
-            <div class="cal-nav" id="cal-next">&#x203A;</div>
+            <div class="cal-nav" id="cal-next"><iconify-icon icon="ph:caret-right-bold"></iconify-icon></div>
           </div>
           <div class="cal-grid" id="cal-grid"></div>
           <div class="cal-foot">
@@ -257,7 +258,7 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
     </div>
 
 
-    <button class="btn-plan" id="plan-btn" onclick="planJourney()">Plan journey <span class="arr">&rarr;</span></button>
+    <button class="btn-plan" id="plan-btn" onclick="planJourney()">Plan journey <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></button>
 
     <div class="error-state" id="error-state">
       <p id="error-msg"></p>
@@ -276,7 +277,7 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
       <div class="results-kicker" id="results-kicker">Route found</div>
       <div class="results-title" id="results-heading"></div>
     </div>
-    <button class="btn-ghost" onclick="resetForm()">&#x21A9; New search</button>
+    <button class="btn-ghost" onclick="resetForm()"><iconify-icon icon="ph:arrow-u-up-left-bold" style="vertical-align:-.15em;margin-right:6px"></iconify-icon>New search</button>
   </div>
 
   <div class="journey-tabs" id="journey-tabs"></div>
@@ -299,9 +300,7 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
 
 <div id="toast"></div>
 <a href="https://discord.gg/vfW7kdccHK" target="_blank" rel="noopener" class="discord-fab" title="Join the Discord" aria-label="Join the Discord">
-  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-    <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.07.07 0 0 0-.073.035c-.211.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.07.07 0 0 0-.073-.035A19.74 19.74 0 0 0 3.68 4.37a.064.064 0 0 0-.03.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 0 0 .031.055 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.927 1.793 8.18 1.793 12.061 0a.073.073 0 0 1 .078.01c.12.099.246.197.373.291a.077.077 0 0 1-.006.128 12.3 12.3 0 0 1-1.873.892.076.076 0 0 0-.04.106c.36.698.772 1.364 1.225 1.994a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.673-3.549-13.66a.061.061 0 0 0-.03-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.334-.955 2.419-2.157 2.419Zm7.974 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.334-.946 2.419-2.157 2.419Z"/>
-  </svg>
+  <iconify-icon icon="simple-icons:discord" width="24" height="24"></iconify-icon>
 </a>
 <script>
 'use strict';
@@ -743,7 +742,7 @@ function resolvePlace(inputId,text){
 function planJourney(){
   var fromVal=document.getElementById('from-input').value.trim();
   var toVal=document.getElementById('to-input').value.trim();
-  if(!fromVal||!toVal){toast('⚠ Please enter both origin and destination.');return;}
+  if(!fromVal||!toVal){toast('Please enter both origin and destination.');return;}
 
   ensureNotPast(true);
   var dateRaw=formatApiDate(selectedDate);
@@ -1026,7 +1025,7 @@ function renderActiveJourney(){
       if(dir)html+='<div class="step-sub" style="color:var(--text-dim);font-size:10px;margin-top:2px;">'+escH(dir)+'</div>';
       html+='<span class="step-pill" style="'+pillStyle+'">&#x25CF; '+escH((lineLbl||'Tube'))+'</span>';
     } else {
-      html+='<span class="step-pill" style="background:rgba(240,68,63,.08);color:var(--text-mid);border:1px solid var(--border2);">&#x1F6B6; Walk '+leg.duration+' min</span>';
+      html+='<span class="step-pill" style="background:rgba(240,68,63,.08);color:var(--text-mid);border:1px solid var(--border2);"><iconify-icon icon="ph:person-simple-walk-duotone" style="vertical-align:-.2em;margin-right:4px"></iconify-icon>Walk '+leg.duration+' min</span>';
     }
 
     html+='</div></div>';

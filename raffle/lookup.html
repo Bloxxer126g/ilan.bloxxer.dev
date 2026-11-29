@@ -119,6 +119,7 @@ html.locked body{overflow:hidden}
 @media(max-width:520px){.hero{padding-top:48px}.nav-right a:not(.cta):not(.here){display:none}.planner-card{padding:22px}.found{padding:28px 24px}}
 @media print{body{background:#fff}#cursor-outer,nav,.planner{display:none!important}}
 </style>
+<script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
 </head>
 <body>
 <div id="cursor-outer"></div>
@@ -129,7 +130,7 @@ html.locked body{overflow:hidden}
     <p>This page is private.</p>
     <input type="password" id="gate-pass" placeholder="Password" autocomplete="off">
     <div class="msg" id="gate-msg"></div>
-    <button class="btn-plan" id="gate-go">Unlock <span class="arr">→</span></button>
+    <button class="btn-plan" id="gate-go">Unlock <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></button>
   </div>
 </div>
 <nav>
@@ -137,7 +138,7 @@ html.locked body{overflow:hidden}
   <div class="nav-right">
     <a href="index.html">Enter ticket</a>
     <a href="lookup.html" class="here">Look up</a>
-    <a href="draw.html" class="cta">Draw winner <span class="arr">→</span></a>
+    <a href="draw.html" class="cta">Draw winner <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
   </div>
 </nav>
 
@@ -154,7 +155,7 @@ html.locked body{overflow:hidden}
         <label for="ticket">Ticket number</label>
         <input type="text" id="ticket" placeholder="e.g. 0427" autocomplete="off" inputmode="numeric">
       </div>
-      <button class="btn-plan" id="go">Look up <span class="arr">→</span></button>
+      <button class="btn-plan" id="go">Look up <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></button>
     </div>
   </section>
   <section class="result">
