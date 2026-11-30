@@ -70,9 +70,14 @@ input[type=text]::placeholder{color:#9aa6b6}
 .nav-right a.cta:hover .arr,.btn-plan:not(:disabled):hover .arr{transform:scale(1.12)}
 .nav-right a:not(.cta):hover{color:var(--ink);background:var(--card2);transform:translateY(-2px)}
 
+.tabs{grid-column:1/-1;display:inline-flex;justify-self:start;gap:4px;background:var(--bg);border-radius:999px;padding:5px}
+.tab{font:600 14px var(--disp);color:var(--mut);padding:10px 22px;border-radius:999px;transition:background .2s,color .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.tab:not(.on):hover{color:var(--ink);background:var(--card2);transform:translateY(-2px)}
+.tab.on{background:var(--blue);color:var(--onacc)}
+.panel{display:none;grid-column:1/-1;grid-template-columns:1fr 1.4fr;gap:28px 40px}
+.panel.on{display:grid;animation:rise .35s both}
 .range-pair{display:flex;align-items:center;gap:10px}.range-pair i{font-style:normal;color:var(--mut)}
 .hint{grid-column:1/-1;font-size:13px;color:var(--mut);margin-top:-12px}
-.planner+.planner{margin-top:28px}
 .result{max-width:1120px;margin:0 auto;padding:32px 24px 0}
 .msg{display:none;border-radius:20px;padding:16px 22px;font-size:14px;overflow-wrap:anywhere}
 .msg.visible{display:block}
@@ -118,7 +123,7 @@ html.locked body{overflow:hidden}
 .shake{animation:shake .4s}
 @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 
-@media(max-width:860px){.planner-card{grid-template-columns:1fr}}
+@media(max-width:860px){.planner-card,.panel{grid-template-columns:1fr}}
 @media(max-width:520px){.hero{padding-top:48px}.nav-right a:not(.cta):not(.here){display:none}.planner-card{padding:22px}.found{padding:28px 24px}}
 @media print{body{background:#fff}#cursor-outer,nav,.planner{display:none!important}}
 </style>
@@ -153,39 +158,42 @@ html.locked body{overflow:hidden}
 <main>
   <section class="planner">
     <div class="planner-card">
-      <div class="card-title">New entry</div>
-      <div class="form-row">
-        <label for="ticket">Ticket number</label>
-        <input type="text" id="ticket" placeholder="e.g. 0427" autocomplete="off" inputmode="numeric">
+      <div class="tabs" role="tablist">
+        <button class="tab on" role="tab" id="tab-single" aria-selected="true" aria-controls="panel-single" data-tab="single">Single ticket</button>
+        <button class="tab" role="tab" id="tab-range" aria-selected="false" aria-controls="panel-range" data-tab="range">Range</button>
       </div>
-      <div class="form-row">
-        <label for="name">Name</label>
-        <input type="text" id="name" placeholder="Full name" autocomplete="off">
-      </div>
-      <button class="btn-plan" id="save">Save entry <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></button>
-    </div>
-  </section>
-  <section class="result"><div class="msg" id="msg"></div></section>
-  <section class="planner" style="margin-top:40px">
-    <div class="planner-card">
-      <div class="card-title">Add a range of tickets</div>
-      <div class="form-row">
-        <div class="form-label">Ticket range</div>
-        <div class="range-pair">
-          <input type="text" id="rfrom" placeholder="From e.g. 111" autocomplete="off" inputmode="numeric">
-          <i>to</i>
-          <input type="text" id="rto" placeholder="To e.g. 154" autocomplete="off" inputmode="numeric">
+
+      <div class="panel on" id="panel-single" role="tabpanel" aria-labelledby="tab-single">
+        <div class="form-row">
+          <label for="ticket">Ticket number</label>
+          <input type="text" id="ticket" placeholder="e.g. 0427" autocomplete="off" inputmode="numeric">
         </div>
+        <div class="form-row">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Full name" autocomplete="off">
+        </div>
+        <button class="btn-plan" id="save">Save entry <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></button>
       </div>
-      <div class="form-row">
-        <label for="rname">Name</label>
-        <input type="text" id="rname" placeholder="Full name" autocomplete="off">
+
+      <div class="panel" id="panel-range" role="tabpanel" aria-labelledby="tab-range">
+        <div class="form-row">
+          <div class="form-label">Ticket range</div>
+          <div class="range-pair">
+            <input type="text" id="rfrom" placeholder="From e.g. 111" autocomplete="off" inputmode="numeric">
+            <i>to</i>
+            <input type="text" id="rto" placeholder="To e.g. 154" autocomplete="off" inputmode="numeric">
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="rname">Name</label>
+          <input type="text" id="rname" placeholder="Full name" autocomplete="off">
+        </div>
+        <div class="hint" id="rpreview">Every number in the range gets this one name.</div>
+        <button class="btn-plan" id="rsave">Save range <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></button>
       </div>
-      <div class="hint" id="rpreview">Every number in the range gets this one name.</div>
-      <button class="btn-plan" id="rsave">Save range <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></button>
     </div>
   </section>
-  <section class="result" style="padding-top:20px"><div class="msg" id="rmsg"></div></section>
+  <section class="result"><div class="msg" id="msg"></div><div class="msg" id="rmsg"></div></section>
   <section class="recent" id="recentWrap" style="display:none">
     <div class="section-title">Latest entries</div>
     <div class="rows" id="rows"></div>
@@ -204,7 +212,7 @@ window.RAFFLE_CONFIG = {
 (function(){
   var o=document.getElementById('cursor-outer');
   if(!o)return;
-  var GREEN='a.cta,.btn-plan:not(:disabled)';
+  var GREEN='a.cta,.btn-plan:not(:disabled),.tab.on';
   document.addEventListener('mousemove',function(e){o.style.left=e.clientX+'px';o.style.top=e.clientY+'px';});
   document.addEventListener('mouseover',function(e){
     document.body.classList.toggle('cg',!!e.target.closest(GREEN));
@@ -383,6 +391,18 @@ async function saveRange(){
 }
 rb.addEventListener('click',saveRange);
 [rf,rt,rn].forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter')saveRange();}));
+
+// ---- Tabs ----
+(function(){
+  const tabs=[...document.querySelectorAll('.tab')];
+  function openTab(name){
+    tabs.forEach(b=>{const on=b.dataset.tab===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='panel-'+name));
+    hide(msg);hide(rmsg);
+    (name==='range'?rf:t).focus();
+  }
+  tabs.forEach(b=>b.addEventListener('click',()=>openTab(b.dataset.tab)));
+})();
 
 </script>
 </body>
