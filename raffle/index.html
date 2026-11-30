@@ -70,6 +70,9 @@ input[type=text]::placeholder{color:#9aa6b6}
 .nav-right a.cta:hover .arr,.btn-plan:not(:disabled):hover .arr{transform:scale(1.12)}
 .nav-right a:not(.cta):hover{color:var(--ink);background:var(--card2);transform:translateY(-2px)}
 
+.range-pair{display:flex;align-items:center;gap:10px}.range-pair i{font-style:normal;color:var(--mut)}
+.hint{grid-column:1/-1;font-size:13px;color:var(--mut);margin-top:-12px}
+.planner+.planner{margin-top:28px}
 .result{max-width:1120px;margin:0 auto;padding:32px 24px 0}
 .msg{display:none;border-radius:20px;padding:16px 22px;font-size:14px;overflow-wrap:anywhere}
 .msg.visible{display:block}
@@ -163,6 +166,26 @@ html.locked body{overflow:hidden}
     </div>
   </section>
   <section class="result"><div class="msg" id="msg"></div></section>
+  <section class="planner" style="margin-top:40px">
+    <div class="planner-card">
+      <div class="card-title">Add a range of tickets</div>
+      <div class="form-row">
+        <div class="form-label">Ticket range</div>
+        <div class="range-pair">
+          <input type="text" id="rfrom" placeholder="From e.g. 111" autocomplete="off" inputmode="numeric">
+          <i>to</i>
+          <input type="text" id="rto" placeholder="To e.g. 154" autocomplete="off" inputmode="numeric">
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="rname">Name</label>
+        <input type="text" id="rname" placeholder="Full name" autocomplete="off">
+      </div>
+      <div class="hint" id="rpreview">Every number in the range gets this one name.</div>
+      <button class="btn-plan" id="rsave">Save range <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></button>
+    </div>
+  </section>
+  <section class="result" style="padding-top:20px"><div class="msg" id="rmsg"></div></section>
   <section class="recent" id="recentWrap" style="display:none">
     <div class="section-title">Latest entries</div>
     <div class="rows" id="rows"></div>
@@ -213,6 +236,11 @@ const SB=(function(){
       let b={};try{b=await r.json();}catch(e){}
       if(r.status===409||b.code==='23505')return {ok:false,duplicate:true};
       return {ok:false,message:b.message||('Something went wrong ('+r.status+')')};
+    },
+    async addMany(rows){
+      const r=await fetch(base+'?on_conflict=ticket',{method:'POST',headers:{...H,Prefer:'resolution=ignore-duplicates,return=representation'},body:JSON.stringify(rows)});
+      if(!r.ok)throw await fail(r);
+      return (await r.json()).length;
     },
     async find(ticket){
       const r=await fetch(base+'?ticket=eq.'+encodeURIComponent(ticket)+'&select=ticket,name,created_at',{headers:H});
@@ -308,6 +336,53 @@ btn.addEventListener('click',save);
 [t,n].forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter')save();}));
 t.addEventListener('keydown',e=>{if(e.key==='Enter'&&!n.value)n.focus();});
 loadRecent();
+
+// ---- Range entry ----
+const rf=$('#rfrom'),rt=$('#rto'),rn=$('#rname'),rb=$('#rsave'),rmsg=$('#rmsg'),rprev=$('#rpreview');
+const MAX_RANGE=2000;
+function parseRange(){
+  const a=rf.value.trim(),b=rt.value.trim();
+  if(!/^\d+$/.test(a)||!/^\d+$/.test(b))return null;
+  const lo=parseInt(a,10),hi=parseInt(b,10);
+  const pad=(a.length>1&&a[0]==='0')?a.length:0;
+  return {lo,hi,pad};
+}
+function fmt(n,pad){return pad?String(n).padStart(pad,'0'):String(n);}
+function updatePreview(){
+  const r=parseRange();
+  if(!r){rprev.textContent='Every number in the range gets this one name.';return;}
+  if(r.hi<r.lo){rprev.textContent='The second number must be bigger than the first.';return;}
+  const c=r.hi-r.lo+1;
+  rprev.textContent='This will add '+c+' ticket'+(c===1?'':'s')+' ('+fmt(r.lo,r.pad)+' to '+fmt(r.hi,r.pad)+').';
+}
+[rf,rt].forEach(el=>el.addEventListener('input',updatePreview));
+async function saveRange(){
+  hide(rmsg);
+  const r=parseRange(),name=rn.value.trim();
+  if(!r||!name){show(rmsg,'err','Please fill in the first number, the last number and the name. Numbers only.');return;}
+  if(r.hi<r.lo){show(rmsg,'err','The second number must be bigger than the first.');return;}
+  const count=r.hi-r.lo+1;
+  if(count>MAX_RANGE){show(rmsg,'err','That is '+count+' tickets. The most you can add at once is '+MAX_RANGE+'.');return;}
+  if(count>1&&!confirm('Add '+count+' tickets ('+fmt(r.lo,r.pad)+' to '+fmt(r.hi,r.pad)+') for '+name+'?'))return;
+  rb.disabled=true;
+  try{
+    let added=0;
+    for(let i=r.lo;i<=r.hi;i+=500){
+      const rows=[];
+      for(let k=i;k<=Math.min(i+499,r.hi);k++)rows.push({ticket:fmt(k,r.pad),name});
+      added+=await SB.addMany(rows);
+    }
+    const skipped=count-added;
+    const label=fmt(r.lo,r.pad)+' to '+fmt(r.hi,r.pad);
+    if(skipped===0){show(rmsg,'ok','Saved: tickets '+label+' ('+added+') all belong to '+name+'.');}
+    else if(added===0){show(rmsg,'warn','Nothing saved. All '+count+' tickets in '+label+' were already entered.');}
+    else{show(rmsg,'warn','Saved '+added+' tickets for '+name+'. '+skipped+' in '+label+' were already entered and were left as they are.');}
+    if(added>0){rf.value='';rt.value='';rn.value='';rf.focus();updatePreview();loadRecent();}
+  }catch(e){show(rmsg,'err',e.message||'Could not reach Supabase. Check your internet connection.');}
+  rb.disabled=false;
+}
+rb.addEventListener('click',saveRange);
+[rf,rt,rn].forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter')saveRange();}));
 
 </script>
 </body>
