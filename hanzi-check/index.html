@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B11HJYVGYN"></script>
+  <script src="gtag.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HANZI-CHECK — Chinese Character Stroke Order &amp; Lookup</title>
+<link rel="icon" href="/bloxxer-favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Public+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@500;700&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0b0c12;--card:#14161f;--card2:#1b1e2a;--ink:#f1f2f6;--ink2:#d3d6e2;--mut:#9a9fb4;--line:#2a2e3d;
+  --blue:#f0443f;--blue-soft:#3a1a1c;--teal:#f0443f;--amber:#f5b94a;--coral:#ff9a52;--onacc:#ffffff;--accHi:#ff6b66;
+  --disp:'Sora','Public Sans',system-ui,sans-serif;--body:'Public Sans',system-ui,sans-serif;--r:28px;
+  --green:#f1f2f6;--red:#f0443f;--yellow:#f5b94a;--text-mid:#bcc1d2;--text-dim:#9a9fb4;--border:#2a2e3d;--border2:#383d50;--bg2:#14161f;--bg3:#171a25;
+}
+html{background:var(--bg)}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);min-height:100vh;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){*{cursor:none!important}}
+
+/* cursor */
+#cursor-outer{position:fixed;pointer-events:none;z-index:99999;width:8px;height:8px;border-radius:50%;background:var(--blue);transform:translate(-50%,-50%);transition:width .2s,height .2s,border-radius .2s,background .15s}
+body.cg #cursor-outer{background:var(--onacc)}
+#cursor-inner{display:none}
+body.ct #cursor-outer{width:3px;height:26px;border-radius:2px}
+body.cd #cursor-outer{width:5px;height:5px}
+.ripple{position:fixed;pointer-events:none;z-index:99998;width:14px;height:14px;border:1.5px solid var(--blue);border-radius:50%;margin:-7px 0 0 -7px;animation:rip .75s ease-out forwards}
+@keyframes rip{from{transform:scale(1);opacity:.9}to{transform:scale(6);opacity:0}}
+@media(hover:none){#cursor-outer,#cursor-inner{display:none}input[type=text],textarea{font-size:16px}}
+
+/* nav */
+nav{position:sticky;top:14px;z-index:100;max-width:1120px;margin:14px auto 0;padding:8px 8px 8px 24px;display:flex;align-items:center;justify-content:space-between;background:rgba(20,22,31,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;width:calc(100% - 32px)}
+.logo{font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:-.3px}
+.logo span{color:var(--blue)}
+.nav-right{display:flex;align-items:center;gap:6px}
+.nav-right a{font-size:14px;font-weight:500;color:var(--mut);padding:10px 18px;border-radius:999px}
+.nav-right a:hover{color:var(--ink);background:var(--card2)}
+.nav-right a.cta{background:var(--blue);color:var(--onacc);display:flex;align-items:center;gap:10px;padding:10px 10px 10px 20px}
+.nav-right a.cta:hover{background:var(--accHi);color:var(--onacc)}
+.arr{width:26px;height:26px;border-radius:50%;background:var(--onacc);color:var(--blue);display:grid;place-items:center;font-size:13px}
+.nav-right a.cta,.btn-plan,.btn-ghost,.nav-right a,.sample-chip{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .2s,color .2s,border-color .2s}
+.arr{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+
+/* hero */
+.hero{max-width:1120px;margin:0 auto;padding:72px 24px 40px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;font-size:13px;font-weight:500;color:var(--mut);margin-bottom:26px}
+.badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(240,68,63,.2)}
+.hero h1{font-family:var(--disp);font-weight:700;font-size:clamp(44px,8vw,96px);line-height:1;letter-spacing:-.045em;max-width:12ch;text-wrap:balance}
+.hero h1 span{color:var(--blue)}
+.hero p{margin-top:24px;max-width:54ch;color:var(--mut);font-size:17px;line-height:1.6}
+
+/* planner / input card */
+.planner{max-width:1120px;margin:0 auto;padding:0 24px}
+.planner-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px;display:grid;grid-template-columns:1fr;gap:22px}
+.card-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.card-title{font-family:var(--disp);font-weight:600;font-size:20px;letter-spacing:-.02em}
+.sample-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sample-lbl{font-size:12px;color:var(--mut);margin-right:2px}
+.sample-chip{font-size:13px;font-weight:500;color:var(--ink2);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.sample-chip:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+
+.field label{font-size:13px;font-weight:500;color:var(--mut);display:block;margin-bottom:8px}
+.input-wrap{position:relative}
+input[type=text]{width:100%;background:var(--bg);border:1.5px solid transparent;border-radius:16px;color:var(--ink);font:500 20px 'Noto Sans SC',var(--body);padding:16px 20px;outline:none;transition:border-color .15s,background .15s;letter-spacing:.04em}
+input[type=text]:focus{border-color:var(--blue);background:#0e1018}
+input[type=text]::placeholder{color:#7a7f95;font-size:16px;letter-spacing:0}
+
+.btn-plan{display:flex;align-items:center;justify-content:space-between;background:var(--blue);color:var(--onacc);font:600 16px var(--disp);border-radius:999px;padding:10px 10px 10px 30px}
+.btn-plan .arr{width:44px;height:44px;font-size:18px}
+.btn-plan:hover{background:var(--accHi)}
+.btn-plan:disabled{background:var(--line);color:var(--mut)}
+.btn-plan:disabled .arr{background:var(--bg);color:var(--mut)}
+.nav-right a.cta:hover,.btn-plan:not(:disabled):hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(240,68,63,.4)}
+.nav-right a.cta:active,.btn-plan:not(:disabled):active{transform:translateY(0) scale(.97);box-shadow:none}
+.nav-right a.cta:hover .arr,.btn-plan:not(:disabled):hover .arr{transform:translateX(5px) rotate(-45deg) scale(1.12)}
+.nav-right a:not(.cta):hover{transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-size:14px;font-weight:600;color:var(--ink2);display:inline-flex;align-items:center;gap:6px}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-3px);box-shadow:0 10px 24px rgba(240,68,63,.2)}
+
+/* results */
+.results{max-width:1120px;margin:0 auto;padding:56px 24px 40px;display:none}
+.results.visible{display:block}
+.results-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.results-kicker{font-size:14px;color:var(--mut);margin-bottom:6px}
+.results-title{font-family:var(--disp);font-size:clamp(26px,4.5vw,44px);font-weight:700;letter-spacing:-.04em;line-height:1.08;overflow-wrap:anywhere}
+.results-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* whole-sentence translation card */
+.sentence-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:26px;
+  padding:22px 26px;
+  margin-bottom:24px;
+}
+.sentence-label{
+  font-size:12px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--mut);
+  margin-bottom:8px;
+}
+.sentence-pinyin{
+  font-family:var(--disp);
+  font-size:16px;
+  font-weight:600;
+  color:var(--amber);
+  margin-bottom:6px;
+}
+.sentence-translation{
+  font-family:var(--disp);
+  font-size:clamp(20px,2.8vw,26px);
+  font-weight:700;
+  letter-spacing:-.02em;
+  color:var(--ink);
+  line-height:1.35;
+}
+.sentence-translation.loading{
+  color:var(--mut);
+  font-size:16px;
+  font-weight:500;
+}
+
+/* horizontal inline character strip */
+.hanzi-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  align-items:stretch;
+}
+.hanzi-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:16px;
+  width:190px;
+  flex:0 0 190px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s;
+}
+.hanzi-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--blue);
+}
+.hanzi-gif-box{
+  width:156px;
+  height:156px;
+  border-radius:16px;
+  background:#ffffff;
+  border:1px solid var(--line);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  position:relative;
+  flex-shrink:0;
+}
+.hanzi-gif-box img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+.hanzi-fallback{
+  font-family:'Noto Sans SC',serif;
+  font-size:78px;
+  font-weight:700;
+  color:#14161f;
+  line-height:1;
+  display:none;
+}
+.hanzi-gif-box.is-fallback img{display:none}
+.hanzi-gif-box.is-fallback .hanzi-fallback{display:block}
+.hanzi-char-badge{
+  position:absolute;
+  top:7px;
+  left:7px;
+  background:rgba(11,12,18,.82);
+  color:var(--ink);
+  font-family:'Noto Sans SC',sans-serif;
+  font-size:13px;
+  font-weight:700;
+  padding:2px 8px;
+  border-radius:999px;
+  line-height:1.3;
+}
+.hanzi-pinyin{
+  font-family:var(--disp);
+  font-size:19px;
+  font-weight:700;
+  color:var(--amber);
+  margin-top:14px;
+  letter-spacing:-.01em;
+}
+.hanzi-pinyin.loading{
+  color:var(--mut);
+  font-size:13px;
+  font-weight:500;
+}
+.hanzi-meaning{
+  font-size:13px;
+  color:var(--ink2);
+  margin-top:6px;
+  line-height:1.45;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.hanzi-meaning.dim{color:var(--mut)}
+
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--card2);border:1px solid var(--blue);color:var(--ink);font-size:14px;font-weight:500;padding:12px 24px;border-radius:999px;transition:transform .3s ease;z-index:9999;white-space:nowrap;pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);line-height:1.8}
+.bmc{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 18px;border-radius:999px;background:var(--blue);color:var(--onacc);font-family:var(--disp);font-weight:600;font-size:13px;line-height:1;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .2s,box-shadow .3s}
+.bmc:hover{background:var(--accHi);transform:translateY(-3px) scale(1.04);box-shadow:0 10px 24px rgba(240,68,63,.35)}
+.bmc:active{transform:scale(.97)}
+.blink{animation:blink 1.2s infinite;display:inline-block}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+@media(max-width:860px){.planner-card{padding:24px}}
+@media(max-width:600px){
+  .hero{padding-top:48px}
+  .nav-right a:not(.cta){display:none}
+  .hanzi-card{width:calc(50% - 8px);flex:0 0 calc(50% - 8px);padding:12px}
+  .hanzi-gif-box{width:124px;height:124px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{body{background:#fff}#cursor-outer,#cursor-inner,nav,.planner{display:none!important}}
+</style>
+<script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
+</head>
+<body>
+
+<div id="cursor-outer"></div>
+<div id="cursor-inner"></div>
+
+<nav>
+  <a class="logo" href="https://ilan.bloxxer.dev">HANZI<span>-CHECK</span></a>
+  <div class="nav-right">
+    <a href="https://www.hanzipi.com" target="_blank" rel="noopener">Hanzipi</a>
+    <a class="cta" href="https://www.mdbg.net/chinese/dictionary" target="_blank" rel="noopener">MDBG Dict <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge">Chinese stroke order viewer</div>
+  <h1>See every <span>stroke.</span></h1>
+  <p>Paste one Chinese character or a whole sentence. We translate the full phrase together and show each character's animated stroke order side by side with its pinyin and meaning.</p>
+</header>
+
+<div class="planner">
+  <div class="planner-card">
+    <div class="card-head-row">
+      <div class="card-title">Paste Chinese characters</div>
+      <div class="sample-row">
+        <span class="sample-lbl">Try:</span>
+        <button type="button" class="sample-chip" onclick="loadSample('你好世界')">你好世界</button>
+        <button type="button" class="sample-chip" onclick="loadSample('学而时习之')">学而时习之</button>
+        <button type="button" class="sample-chip" onclick="loadSample('龙马精神')">龙马精神</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="hanzi-input">Characters or sentence</label>
+      <div class="input-wrap">
+        <input type="text" id="hanzi-input" placeholder="e.g. 你好世界 or 学而时习之" autocomplete="off">
+      </div>
+    </div>
+
+    <button class="btn-plan" id="render-btn" onclick="renderHanzi()">Show stroke order &amp; translate <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></button>
+  </div>
+</div>
+
+<main class="results" id="results">
+  <div class="results-head">
+    <div>
+      <div class="results-kicker" id="results-kicker">Stroke order animations</div>
+      <div class="results-title" id="results-heading"></div>
+    </div>
+    <div class="results-actions">
+      <button class="btn-ghost" onclick="replayGifs()"><iconify-icon icon="ph:arrow-clockwise-bold"></iconify-icon>Replay GIFs</button>
+      <button class="btn-ghost" onclick="resetForm()"><iconify-icon icon="ph:arrow-u-up-left-bold"></iconify-icon>Clear</button>
+    </div>
+  </div>
+
+  <div class="sentence-card" id="sentence-card">
+    <div class="sentence-label">Full phrase / sentence translation</div>
+    <div class="sentence-pinyin" id="sentence-pinyin"></div>
+    <div class="sentence-translation loading" id="sentence-translation">Translating sentence…</div>
+  </div>
+
+  <div class="hanzi-grid" id="hanzi-grid"></div>
+</main>
+
+<footer>
+  Stroke order GIFs are loaded directly from Hanzipi.<br>
+  Sentence translations use public translation endpoints; character pinyin and definitions come from Wiktionary with local fallback entries.<br>
+  ilan.bloxxer.dev &nbsp;|&nbsp; Created with the use of AI &nbsp;|&nbsp; <span class="blink">_</span>
+  <br>
+  <a href="https://buymeacoffee.com/ilan.bloxxer.dev" target="_blank" rel="noopener" class="bmc" aria-label="Buy me a coffee">
+    <iconify-icon icon="ph:coffee-bold" width="16" height="16"></iconify-icon> Buy me a coffee
+  </a>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+'use strict';
+
+// ─── Cursor ───────────────────────────────────────────────────────────────────
+(function(){
+  var o=document.getElementById('cursor-outer');
+  if(!o)return;
+  var GREEN='a.cta,.btn-plan:not(:disabled)';
+  document.addEventListener('mousemove',function(e){o.style.left=e.clientX+'px';o.style.top=e.clientY+'px';});
+  document.addEventListener('mouseover',function(e){var t=e.target;document.body.classList.toggle('cg',!!t.closest(GREEN));document.body.classList.toggle('ct',!!t.closest('input'));});
+  document.addEventListener('mouseleave',function(){document.body.classList.remove('cg');});
+  document.addEventListener('mousedown',function(e){document.body.classList.add('cd');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;var r=document.createElement('span');r.className='ripple';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';if(e.target.closest(GREEN))r.style.borderColor='#ffffff';document.body.appendChild(r);setTimeout(function(){r.remove();},800);});
+  document.addEventListener('mouseup',function(){document.body.classList.remove('cd');});
+})();
+
+// ─── Toast ────────────────────────────────────────────────────────────────────
+function toast(msg){
+  var el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},3200);
+}
+
+// ─── Built-in quick lookup for common characters ──────────────────────────────
+var QUICK_DICT={
+  '你':{pinyin:'nǐ',meaning:'you'},
+  '好':{pinyin:'hǎo',meaning:'good; well'},
+  '世':{pinyin:'shì',meaning:'world; generation'},
+  '界':{pinyin:'jiè',meaning:'boundary; world'},
+  '学':{pinyin:'xué',meaning:'learn; study'},
+  '而':{pinyin:'ér',meaning:'and; yet; but'},
+  '时':{pinyin:'shí',meaning:'time; season'},
+  '习':{pinyin:'xí',meaning:'practice; review'},
+  '之':{pinyin:'zhī',meaning:'him; her; it; of'},
+  '龙':{pinyin:'lóng',meaning:'dragon'},
+  '马':{pinyin:'mǎ',meaning:'horse'},
+  '精':{pinyin:'jīng',meaning:'essence; spirit; refined'},
+  '神':{pinyin:'shén',meaning:'spirit; god; energy'},
+  '汉':{pinyin:'hàn',meaning:'Han dynasty; Chinese'},
+  '字':{pinyin:'zì',meaning:'character; word'},
+  '笔':{pinyin:'bǐ',meaning:'pen; brush; stroke'},
+  '顺':{pinyin:'shùn',meaning:'smooth; in order; obey'},
+  '中':{pinyin:'zhōng',meaning:'middle; center; China'},
+  '文':{pinyin:'wén',meaning:'language; script; culture'},
+  '人':{pinyin:'rén',meaning:'person; people'},
+  '大':{pinyin:'dà',meaning:'big; large; great'},
+  '小':{pinyin:'xiǎo',meaning:'small; little'},
+  '天':{pinyin:'tiān',meaning:'sky; day; heaven'},
+  '地':{pinyin:'dì',meaning:'earth; ground; place'},
+  '水':{pinyin:'shuǐ',meaning:'water'},
+  '火':{pinyin:'huǒ',meaning:'fire'},
+  '山':{pinyin:'shān',meaning:'mountain; hill'},
+  '日':{pinyin:'rì',meaning:'sun; day'},
+  '月':{pinyin:'yuè',meaning:'moon; month'},
+  '爱':{pinyin:'ài',meaning:'love'},
+  '心':{pinyin:'xīn',meaning:'heart; mind'},
+  '书':{pinyin:'shū',meaning:'book'},
+  '读':{pinyin:'dú',meaning:'read; study'},
+  '写':{pinyin:'xiě',meaning:'write'}
+};
+
+// ─── Whole sentence translation ───────────────────────────────────────────────
+var sentenceCache={};
+
+function translateSentence(phrase){
+  if(sentenceCache[phrase])return Promise.resolve(sentenceCache[phrase]);
+  var url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=zh-CN&tl=en&dt=t&dt=rm&q='+encodeURIComponent(phrase);
+  return fetch(url)
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+    .then(function(data){
+      var text='';
+      if(Array.isArray(data)&&Array.isArray(data[0])){
+        text=data[0].map(function(seg){return seg&&seg[0]||'';}).join('').trim();
+      }
+      var pinyin='';
+      if(Array.isArray(data)&&Array.isArray(data[0])){
+        var lastSeg=data[0][data[0].length-1];
+        if(Array.isArray(lastSeg)&&typeof lastSeg[3]==='string'){
+          pinyin=lastSeg[3].trim();
+        }
+      }
+      if(!text)throw new Error('empty translation');
+      var res={translation:text,pinyin:pinyin};
+      sentenceCache[phrase]=res;
+      return res;
+    })
+    .catch(function(){
+      var fallbackUrl='https://api.mymemory.translated.net/get?q='+encodeURIComponent(phrase)+'&langpair=zh-CN|en';
+      return fetch(fallbackUrl)
+        .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+        .then(function(d){
+          var t=(d&&d.responseData&&d.responseData.translatedText)||'Translation unavailable';
+          var res={translation:t,pinyin:''};
+          sentenceCache[phrase]=res;
+          return res;
+        })
+        .catch(function(){
+          return {translation:'Translation unavailable',pinyin:''};
+        });
+    });
+}
+
+// ─── Character dictionary cache & Wiktionary lookup ───────────────────────────
+var dictCache={};
+
+function parseWiktionary(html){
+  var doc=new DOMParser().parseFromString(html,'text/html');
+  var text=(doc.body&&doc.body.textContent)||'';
+
+  var pinyin='';
+  var pinMatch=text.match(/Mandarin[\s\S]{0,260}?Pinyin[:\s]*([a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ\s,]+)/i);
+  if(pinMatch&&pinMatch[1]){
+    pinyin=pinMatch[1].split(',')[0].trim().split(/\s+/).slice(0,2).join(' ');
+  }
+
+  var meaning='';
+  var lis=doc.querySelectorAll('ol li');
+  for(var i=0;i<lis.length;i++){
+    var clone=lis[i].cloneNode(true);
+    clone.querySelectorAll('ul,ol,dl,.nyms,.h-usage-example,.e-example,sup').forEach(function(n){n.remove();});
+    var t=(clone.textContent||'').replace(/\s+/g,' ').trim();
+    if(t&&t.length>1&&!/^(alt\. of|alternative form of|archaic form of)\b/i.test(t)){
+      meaning=t.replace(/[.;]+$/,'');
+      break;
+    }
+  }
+
+  return {pinyin:pinyin,meaning:meaning};
+}
+
+function lookupChar(ch){
+  if(dictCache[ch])return Promise.resolve(dictCache[ch]);
+  if(QUICK_DICT[ch]){
+    dictCache[ch]=QUICK_DICT[ch];
+    return Promise.resolve(QUICK_DICT[ch]);
+  }
+
+  var url='https://en.wiktionary.org/w/api.php?action=parse&format=json&origin=*&prop=text&page='+encodeURIComponent(ch);
+  return fetch(url)
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+    .then(function(data){
+      var html=(data&&data.parse&&data.parse.text&&data.parse.text['*'])||'';
+      var parsed=html?parseWiktionary(html):{pinyin:'',meaning:''};
+      var res={
+        pinyin:parsed.pinyin||'See Wiktionary',
+        meaning:parsed.meaning||'No English gloss found'
+      };
+      dictCache[ch]=res;
+      return res;
+    })
+    .catch(function(){
+      return {pinyin:'Offline / blocked',meaning:'Could not reach Wiktionary'};
+    });
+}
+
+// ─── Extract Hanzi characters ─────────────────────────────────────────────────
+function extractHanzi(str){
+  var matches=String(str||'').match(/[\u4E00-\u9FFF\u3400-\u4DBF]/g);
+  return matches||[];
+}
+
+// ─── Render Hanzi cards + full sentence translation ───────────────────────────
+function renderHanzi(){
+  var raw=document.getElementById('hanzi-input').value.trim();
+  if(!raw){toast('Paste at least one Chinese character first.');return;}
+
+  var chars=extractHanzi(raw);
+  if(!chars.length){toast('No Chinese characters found in your input.');return;}
+
+  var phrase=chars.join('');
+  var grid=document.getElementById('hanzi-grid');
+  grid.innerHTML='';
+
+  document.getElementById('results-kicker').textContent=chars.length===1
+    ?'1 character'
+    :chars.length+' characters';
+  document.getElementById('results-heading').textContent=phrase;
+
+  var sentPinEl=document.getElementById('sentence-pinyin');
+  var sentTransEl=document.getElementById('sentence-translation');
+  sentPinEl.textContent='';
+  sentTransEl.classList.add('loading');
+  sentTransEl.textContent='Translating sentence…';
+
+  translateSentence(phrase).then(function(sInfo){
+    sentPinEl.textContent=sInfo.pinyin||'';
+    sentTransEl.classList.remove('loading');
+    sentTransEl.textContent=sInfo.translation;
+  });
+
+  chars.forEach(function(ch){
+    var card=document.createElement('div');
+    card.className='hanzi-card';
+
+    var gifBox=document.createElement('div');
+    gifBox.className='hanzi-gif-box';
+
+    var badge=document.createElement('span');
+    badge.className='hanzi-char-badge';
+    badge.textContent=ch;
+
+    var img=document.createElement('img');
+    var gifUrl='https://www.hanzipi.com/pic/gif/'+encodeURIComponent(ch)+'.gif';
+    img.src=gifUrl;
+    img.dataset.baseSrc=gifUrl;
+    img.alt='Stroke order for '+ch;
+    img.loading='lazy';
+    img.onerror=function(){gifBox.classList.add('is-fallback');};
+
+    var fallback=document.createElement('div');
+    fallback.className='hanzi-fallback';
+    fallback.textContent=ch;
+
+    gifBox.appendChild(badge);
+    gifBox.appendChild(img);
+    gifBox.appendChild(fallback);
+
+    var pinyinEl=document.createElement('div');
+    pinyinEl.className='hanzi-pinyin loading';
+    pinyinEl.textContent='Loading…';
+
+    var meaningEl=document.createElement('div');
+    meaningEl.className='hanzi-meaning dim';
+    meaningEl.textContent='Looking up meaning…';
+
+    card.appendChild(gifBox);
+    card.appendChild(pinyinEl);
+    card.appendChild(meaningEl);
+    grid.appendChild(card);
+
+    lookupChar(ch).then(function(info){
+      pinyinEl.classList.remove('loading');
+      pinyinEl.textContent=info.pinyin;
+      meaningEl.classList.remove('dim');
+      meaningEl.textContent=info.meaning;
+      meaningEl.title=info.meaning;
+    });
+  });
+
+  var resEl=document.getElementById('results');
+  resEl.classList.add('visible');
+  resEl.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function replayGifs(){
+  var imgs=document.querySelectorAll('#hanzi-grid .hanzi-gif-box:not(.is-fallback) img');
+  if(!imgs.length)return;
+  var bust='?t='+Date.now();
+  imgs.forEach(function(img){
+    img.src=img.dataset.baseSrc+bust;
+  });
+  toast('Replaying stroke animations');
+}
+
+function loadSample(text){
+  document.getElementById('hanzi-input').value=text;
+  renderHanzi();
+}
+
+function resetForm(){
+  document.getElementById('results').classList.remove('visible');
+  document.getElementById('hanzi-grid').innerHTML='';
+  document.getElementById('sentence-pinyin').textContent='';
+  document.getElementById('sentence-translation').textContent='';
+  document.getElementById('hanzi-input').value='';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ─── Live render on paste or Enter ────────────────────────────────────────────
+(function(){
+  var inp=document.getElementById('hanzi-input');
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();renderHanzi();}
+  });
+  inp.addEventListener('paste',function(){
+    setTimeout(renderHanzi,30);
+  });
+})();
+</script>
+
+</body>
+</html>
