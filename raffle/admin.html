@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<script>try{if(sessionStorage.getItem('raffle_ok')!=='1')document.documentElement.classList.add('locked')}catch(e){document.documentElement.classList.add('locked')}</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -32,7 +33,7 @@ body.ct #cursor-outer{width:3px;height:26px;border-radius:2px}
 body.cd #cursor-outer{width:5px;height:5px}
 .ripple{position:fixed;pointer-events:none;z-index:99998;width:14px;height:14px;border:1.5px solid var(--blue);border-radius:50%;margin:-7px 0 0 -7px;animation:rip .75s ease-out forwards}
 @keyframes rip{from{transform:scale(1);opacity:.9}to{transform:scale(6);opacity:0}}
-@media(hover:none){#cursor-outer{display:none}input[type=text]{font-size:16px}}
+@media(hover:none){#cursor-outer{display:none}input[type=text],input[type=password]{font-size:16px}}
 
 nav{position:sticky;top:14px;z-index:100;max-width:1120px;margin:14px auto 0;padding:8px 8px 8px 24px;display:flex;align-items:center;justify-content:space-between;background:rgba(13,30,22,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;width:calc(100% - 32px)}
 .logo{font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:-.3px}
@@ -149,6 +150,25 @@ footer{max-width:1120px;margin:48px auto 0;padding:28px 24px 100px;border-top:1p
 .blink{animation:blink 1.2s infinite;display:inline-block}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
 
+input[type=password]{width:100%;background:var(--bg);border:1.5px solid transparent;border-radius:16px;color:var(--ink);font:500 16px var(--body);padding:15px 18px;outline:none;transition:border-color .15s,background .15s}
+input[type=password]:focus{border-color:var(--blue);background:#0a1a12}
+input[type=password]::placeholder{color:#9aa6b6}
+#gate{display:none}
+html.locked #gate{display:grid;position:fixed;inset:0;z-index:1000;place-items:center;background:var(--bg);padding:24px}
+html.locked nav,html.locked main,html.locked footer,html.locked .bulk{visibility:hidden}
+html.locked body{overflow:hidden}
+.gate-card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px;display:grid;gap:20px}
+.gate-card .logo{font-size:22px}
+.gate-card h2{font-family:var(--disp);font-weight:700;font-size:32px;letter-spacing:-.04em;line-height:1.05}
+.gate-card p{color:var(--mut);font-size:14px;margin-top:-8px}
+.gate-btn{display:flex;align-items:center;justify-content:space-between;background:var(--blue);color:var(--onacc);font:600 16px var(--disp);border-radius:999px;padding:10px 10px 10px 30px;width:100%;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .2s}
+.gate-btn .arr{width:44px;height:44px;font-size:18px}
+.gate-btn:hover{background:var(--accHi);transform:translateY(-4px);box-shadow:0 12px 30px rgba(244,192,78,.4)}
+.gate-btn:hover .arr{transform:scale(1.12)}
+.gate-btn:active{transform:translateY(0) scale(.97);box-shadow:none}
+.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
 @media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}.tools{grid-template-columns:1fr}}
 @media(max-width:760px){
   .arow{grid-template-columns:26px minmax(0,1fr)}
@@ -165,6 +185,16 @@ footer{max-width:1120px;margin:48px auto 0;padding:28px 24px 100px;border-top:1p
 </head>
 <body>
 <div id="cursor-outer"></div>
+<div id="gate">
+  <div class="gate-card">
+    <div class="logo">raffle<span>.</span></div>
+    <h2>Enter the password</h2>
+    <p>This page is private.</p>
+    <input type="password" id="gate-pass" placeholder="Password" autocomplete="off">
+    <div class="msg" id="gate-msg"></div>
+    <button class="gate-btn" id="gate-go">Unlock <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></button>
+  </div>
+</div>
 <nav>
   <div class="logo">raffle<span>.</span></div>
   <div class="nav-right">
@@ -178,7 +208,7 @@ footer{max-width:1120px;margin:48px auto 0;padding:28px 24px 100px;border-top:1p
 <header class="hero">
   <div class="badge">Admin desk</div>
   <h1>Every <span>ticket.</span></h1>
-  <p>All tickets in circulation. Search, fix names, remove tickets and manage the draw. There is no password on this page, so keep the link to yourself.</p>
+  <p>All tickets in circulation. Search, fix names, remove tickets and manage the draw.</p>
 </header>
 
 <main>
@@ -302,11 +332,11 @@ window.RAFFLE_CONFIG = {
 (function(){
   var o=document.getElementById('cursor-outer');
   if(!o)return;
-  var GREEN='a.cta,.btn.pri,.pill.on';
+  var GREEN='a.cta,.btn.pri,.pill.on,.gate-btn';
   document.addEventListener('mousemove',function(e){o.style.left=e.clientX+'px';o.style.top=e.clientY+'px';});
   document.addEventListener('mouseover',function(e){
     document.body.classList.toggle('cg',!!e.target.closest(GREEN));
-    document.body.classList.toggle('ct',!!e.target.closest('input[type=text]'));
+    document.body.classList.toggle('ct',!!e.target.closest('input[type=text],input[type=password]'));
   });
   document.addEventListener('mouseleave',function(){document.body.classList.remove('cg');});
   document.addEventListener('mousedown',function(e){
@@ -645,7 +675,26 @@ $('#copySql').onclick=()=>{
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#copySql').textContent='Copied';setTimeout(()=>$('#copySql').textContent='Copy SQL',1500);}).catch(()=>{const r=document.createRange();r.selectNodeContents($('#sql'));const s=getSelection();s.removeAllRanges();s.addRange(r);});
 };
 
-load();
+(function(){
+  const PASS='1SG';
+  let started=false;
+  const start=()=>{if(!started){started=true;load();}};
+  const g=$('#gate'),inp=$('#gate-pass'),m=$('#gate-msg'),card=g.querySelector('.gate-card');
+  function unlock(){
+    if(inp.value===PASS){
+      try{sessionStorage.setItem('raffle_ok','1');}catch(e){}
+      document.documentElement.classList.remove('locked');
+      start();
+    }else{
+      show(m,'err','Wrong password. Try again.');
+      inp.value='';card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');inp.focus();
+    }
+  }
+  $('#gate-go').addEventListener('click',unlock);
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
+  if(document.documentElement.classList.contains('locked'))setTimeout(()=>inp.focus(),50);
+  else start();
+})();
 </script>
 </body>
 </html>
