@@ -219,6 +219,8 @@ input[type=text]::placeholder{color:#7a7f95;font-size:16px;letter-spacing:0}
   overflow:hidden;
 }
 .hanzi-meaning.dim{color:var(--mut)}
+.hanzi-also{font-size:12px;color:var(--mut);margin-top:6px}
+.hanzi-also:empty{display:none}
 
 /* ─── focus view: click a character card to expand it to full screen ─── */
 .hanzi-card{position:relative}
@@ -258,6 +260,10 @@ input[type=text]::placeholder{color:#7a7f95;font-size:16px;letter-spacing:0}
 .focus-pinyin{font-family:var(--disp);font-weight:700;font-size:clamp(44px,8vw,100px);letter-spacing:-.04em;line-height:1;color:var(--amber);overflow-wrap:anywhere}
 .focus-pinyin.loading{color:var(--mut);font-size:28px;letter-spacing:0}
 .focus-meaning{margin-top:18px;font-size:clamp(18px,2.2vw,26px);line-height:1.4;font-weight:500;color:var(--ink2)}
+.focus-more{margin-top:20px;display:grid;gap:10px}
+.focus-more:empty{display:none}
+.focus-alt{font-size:clamp(15px,1.7vw,19px);line-height:1.4;color:var(--mut);padding-left:14px;border-left:2px solid var(--line)}
+.focus-alt b{font-family:var(--disp);font-weight:700;color:var(--amber);margin-right:10px}
 .focus-actions{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
 .focus-hint{position:relative;padding:0 24px 22px;text-align:center;font-size:12px;color:var(--mut)}
 
@@ -270,7 +276,8 @@ input[type=text]::placeholder{color:#7a7f95;font-size:16px;letter-spacing:0}
 
 @media(max-width:760px){
   .focus-top{padding:16px 16px}
-  .focus-main{flex-direction:column;gap:22px;padding:4px 20px 96px;text-align:center}
+  .focus-main{flex-direction:column;gap:22px;padding:4px 20px 96px;text-align:center;overflow-y:auto;justify-content:safe center}
+  .focus-alt{text-align:left}
   .focus-gifbox{width:min(40vh,80vw)}
   .focus-actions{justify-content:center}
   .focus-nav{top:auto;bottom:24px;margin-top:0}
@@ -367,7 +374,7 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
 
 <footer>
   Stroke order GIFs are loaded directly from Hanzipi.<br>
-  Sentence translations use public translation endpoints; character pinyin and definitions come from Wiktionary with local fallback entries.<br>
+  Sentence translations use public translation endpoints. Character pinyin and definitions come from <a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict" target="_blank" rel="noopener" style="text-decoration:underline">CC-CEDICT</a> (published by MDBG, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="text-decoration:underline">CC BY-SA 4.0</a>).<br>
   ilan.bloxxer.dev &nbsp;|&nbsp; Created with the use of AI &nbsp;|&nbsp; <span class="blink">_</span>
   <br>
   <a href="https://buymeacoffee.com/ilan.bloxxer.dev" target="_blank" rel="noopener" class="bmc" aria-label="Buy me a coffee">
@@ -387,6 +394,7 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
     <div class="focus-info">
       <div class="focus-pinyin fx" id="focus-pinyin" style="--d:.52s"></div>
       <div class="focus-meaning fx" id="focus-meaning" style="--d:.60s"></div>
+      <div class="focus-more fx" id="focus-more" style="--d:.64s"></div>
       <div class="focus-actions fx" style="--d:.68s">
         <button type="button" class="btn-ghost" id="focus-replay"><iconify-icon icon="ph:arrow-clockwise-bold"></iconify-icon>Replay strokes</button>
       </div>
@@ -420,47 +428,6 @@ function toast(msg){
   el.textContent=msg;el.classList.add('show');
   clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},3200);
 }
-
-// ─── Built-in quick lookup for common characters ──────────────────────────────
-var QUICK_DICT={
-  '我':{pinyin:'wǒ',meaning:'I; me; my'},
-  '喜':{pinyin:'xǐ',meaning:'like; be fond of; joy'},
-  '欢':{pinyin:'huān',meaning:'joyous; happy; pleased (in 喜欢: to like)'},
-  '你':{pinyin:'nǐ',meaning:'you'},
-  '好':{pinyin:'hǎo',meaning:'good; well'},
-  '世':{pinyin:'shì',meaning:'world; generation'},
-  '界':{pinyin:'jiè',meaning:'boundary; world'},
-  '学':{pinyin:'xué',meaning:'learn; study'},
-  '而':{pinyin:'ér',meaning:'and; yet; but'},
-  '时':{pinyin:'shí',meaning:'time; season'},
-  '习':{pinyin:'xí',meaning:'practice; review'},
-  '之':{pinyin:'zhī',meaning:'him; her; it; of'},
-  '龙':{pinyin:'lóng',meaning:'dragon'},
-  '马':{pinyin:'mǎ',meaning:'horse'},
-  '精':{pinyin:'jīng',meaning:'essence; spirit; refined'},
-  '神':{pinyin:'shén',meaning:'spirit; god; energy'},
-  '汉':{pinyin:'hàn',meaning:'Han dynasty; Chinese'},
-  '字':{pinyin:'zì',meaning:'character; word'},
-  '笔':{pinyin:'bǐ',meaning:'pen; brush; stroke'},
-  '顺':{pinyin:'shùn',meaning:'smooth; in order; obey'},
-  '中':{pinyin:'zhōng',meaning:'middle; center; China'},
-  '文':{pinyin:'wén',meaning:'language; script; culture'},
-  '人':{pinyin:'rén',meaning:'person; people'},
-  '大':{pinyin:'dà',meaning:'big; large; great'},
-  '小':{pinyin:'xiǎo',meaning:'small; little'},
-  '天':{pinyin:'tiān',meaning:'sky; day; heaven'},
-  '地':{pinyin:'dì',meaning:'earth; ground; place'},
-  '水':{pinyin:'shuǐ',meaning:'water'},
-  '火':{pinyin:'huǒ',meaning:'fire'},
-  '山':{pinyin:'shān',meaning:'mountain; hill'},
-  '日':{pinyin:'rì',meaning:'sun; day'},
-  '月':{pinyin:'yuè',meaning:'moon; month'},
-  '爱':{pinyin:'ài',meaning:'love'},
-  '心':{pinyin:'xīn',meaning:'heart; mind'},
-  '书':{pinyin:'shū',meaning:'book'},
-  '读':{pinyin:'dú',meaning:'read; study'},
-  '写':{pinyin:'xiě',meaning:'write'}
-};
 
 // ─── Whole sentence translation ───────────────────────────────────────────────
 var sentenceCache={};
@@ -503,97 +470,30 @@ function translateSentence(phrase){
     });
 }
 
-// ─── Character dictionary cache & Wiktionary lookup ───────────────────────────
-var dictCache={};
-
-function cleanPinyinText(raw){
-  return String(raw||'')
-    .replace(/\b(zhuyin|bopomofo|wade-?giles|tongyong|yale|jyutping|ipa|standard)\b[\s\S]*$/i,'')
-    .replace(/[^a-zA-Zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ\s]/g,' ')
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0,2)
-    .join(' ');
-}
-
-function parseWiktionary(html){
-  var doc=new DOMParser().parseFromString(html,'text/html');
-  var text=(doc.body&&doc.body.textContent)||'';
-
-  var pinyin='';
-  var pinMatch=text.match(/Mandarin[\s\S]{0,180}?Pinyin[:\s]*([^\n\r]+)/i);
-  if(pinMatch&&pinMatch[1]){
-    pinyin=cleanPinyinText(pinMatch[1]);
+// ─── Character dictionary: CC-CEDICT (the data behind MDBG) ────────────────────
+var cedictPromise=null;
+function loadCedict(){
+  if(!cedictPromise){
+    cedictPromise=fetch('cedict-chars.json')
+      .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+      .catch(function(){cedictPromise=null;return null;});
   }
-  if(!pinyin){
-    var anyPin=text.match(/\bPinyin[:\s]+([a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ\s]+)/i);
-    if(anyPin&&anyPin[1])pinyin=cleanPinyinText(anyPin[1]);
-  }
-
-  var meaning='';
-  var altChar='';
-  var lis=doc.querySelectorAll('ol li');
-  for(var i=0;i<lis.length;i++){
-    var clone=lis[i].cloneNode(true);
-    clone.querySelectorAll('ul,ol,dl,.nyms,.h-usage-example,.e-example,sup').forEach(function(n){n.remove();});
-    var t=(clone.textContent||'').replace(/\s+/g,' ').trim();
-    if(!t||t.length<2)continue;
-    var formMatch=t.match(/^(?:Simplified|Traditional)\s+form\s+of\s+([\u4E00-\u9FFF\u3400-\u4DBF])/i);
-    if(formMatch&&!altChar){
-      altChar=formMatch[1];
-    }
-    if(!/^(alt\. of|alternative form of|archaic form of)\b/i.test(t)){
-      meaning=t.replace(/[.;]+$/,'');
-      break;
-    }
-  }
-
-  return {pinyin:pinyin,meaning:meaning,altChar:altChar};
+  return cedictPromise;
 }
-
-function fetchWiktionaryPage(ch){
-  var url='https://en.wiktionary.org/w/api.php?action=parse&format=json&origin=*&prop=text&page='+encodeURIComponent(ch);
-  return fetch(url)
-    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
-    .then(function(data){
-      var html=(data&&data.parse&&data.parse.text&&data.parse.text['*'])||'';
-      return html?parseWiktionary(html):{pinyin:'',meaning:'',altChar:''};
-    });
-}
+loadCedict();
 
 function lookupChar(ch){
-  if(dictCache[ch])return Promise.resolve(dictCache[ch]);
-  if(QUICK_DICT[ch]){
-    dictCache[ch]=QUICK_DICT[ch];
-    return Promise.resolve(QUICK_DICT[ch]);
-  }
-
-  return fetchWiktionaryPage(ch)
-    .then(function(parsed){
-      if((!parsed.pinyin||!parsed.meaning)&&parsed.altChar&&parsed.altChar!==ch){
-        return fetchWiktionaryPage(parsed.altChar).then(function(altParsed){
-          return {
-            pinyin:parsed.pinyin||altParsed.pinyin||QUICK_DICT[parsed.altChar]?.pinyin||'—',
-            meaning:parsed.meaning||altParsed.meaning||QUICK_DICT[parsed.altChar]?.meaning||'No English gloss found'
-          };
-        }).catch(function(){
-          return {
-            pinyin:parsed.pinyin||'—',
-            meaning:parsed.meaning||'No English gloss found'
-          };
-        });
-      }
-      var res={
-        pinyin:parsed.pinyin||'—',
-        meaning:parsed.meaning||'No English gloss found'
-      };
-      dictCache[ch]=res;
-      return res;
-    })
-    .catch(function(){
-      return {pinyin:'—',meaning:'Could not reach Wiktionary'};
-    });
+  return loadCedict().then(function(d){
+    if(!d)return {pinyin:'—',meaning:'Dictionary file could not be loaded',readings:[]};
+    var rd=d[ch];
+    if(!rd||!rd.length)return {pinyin:'—',meaning:'Not found in CC-CEDICT',readings:[]};
+    var readings=rd.map(function(x){return {pinyin:x[0],defs:x[1]};});
+    return {
+      pinyin:readings[0].pinyin,
+      meaning:readings[0].defs.slice(0,3).join('; '),
+      readings:readings
+    };
+  });
 }
 
 // ─── Extract Hanzi characters ─────────────────────────────────────────────────
@@ -675,6 +575,10 @@ function renderHanzi(){
     card.appendChild(gifBox);
     card.appendChild(pinyinEl);
     card.appendChild(meaningEl);
+
+    var alsoEl=document.createElement('div');
+    alsoEl.className='hanzi-also';
+    card.appendChild(alsoEl);
     grid.appendChild(card);
 
     lookupChar(ch).then(function(info){
@@ -685,6 +589,9 @@ function renderHanzi(){
       meaningEl.title=info.meaning;
       card.dataset.pinyin=info.pinyin;
       card.dataset.meaning=info.meaning;
+      card.dataset.readings=JSON.stringify(info.readings||[]);
+      var others=(info.readings||[]).slice(1).map(function(r){return r.pinyin;});
+      alsoEl.textContent=others.length?'also '+others.join(', '):'';
       if(window.__focusRefresh)window.__focusRefresh(card);
     });
   });
@@ -730,6 +637,7 @@ function resetForm(){
     gif:document.getElementById('focus-gif'),
     pinyin:document.getElementById('focus-pinyin'),
     meaning:document.getElementById('focus-meaning'),
+    more:document.getElementById('focus-more'),
     main:document.getElementById('focus-main'),
     prev:document.getElementById('focus-prev'),
     next:document.getElementById('focus-next'),
@@ -752,10 +660,22 @@ function resetForm(){
   }
 
   function fillInfo(card){
-    var p=card.dataset.pinyin,m=card.dataset.meaning;
+    var rds=[];
+    try{rds=JSON.parse(card.dataset.readings||'[]');}catch(e){}
+    var p=card.dataset.pinyin;
     el.pinyin.textContent=p||'Loading…';
     el.pinyin.classList.toggle('loading',!p);
-    el.meaning.textContent=m||'Looking up meaning…';
+    el.meaning.textContent=rds.length?rds[0].defs.join('; '):(card.dataset.meaning||'Looking up meaning…');
+    el.more.innerHTML='';
+    rds.slice(1).forEach(function(r){
+      var row=document.createElement('div');
+      row.className='focus-alt';
+      var b=document.createElement('b');
+      b.textContent=r.pinyin;
+      row.appendChild(b);
+      row.appendChild(document.createTextNode(r.defs.slice(0,4).join('; ')));
+      el.more.appendChild(row);
+    });
   }
 
   function render(i){
