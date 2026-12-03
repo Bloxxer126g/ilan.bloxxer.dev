@@ -259,7 +259,7 @@ input[type=text]::placeholder{color:#7a7f95;font-size:16px;letter-spacing:0}
 .focus-info{min-width:0;max-width:520px}
 .focus-pinyin{font-family:var(--disp);font-weight:700;font-size:clamp(44px,8vw,100px);letter-spacing:-.04em;line-height:1;color:var(--amber);overflow-wrap:anywhere}
 .focus-pinyin.loading{color:var(--mut);font-size:28px;letter-spacing:0}
-.focus-meaning{margin-top:18px;font-size:clamp(18px,2.2vw,26px);line-height:1.4;font-weight:500;color:var(--ink2)}
+.focus-meaning{white-space:pre-line;margin-top:18px;font-size:clamp(18px,2.2vw,26px);line-height:1.4;font-weight:500;color:var(--ink2)}
 .focus-more{margin-top:20px;display:grid;gap:10px}
 .focus-more:empty{display:none}
 .focus-alt{font-size:clamp(15px,1.7vw,19px);line-height:1.4;color:var(--mut);padding-left:14px;border-left:2px solid var(--line)}
@@ -374,7 +374,7 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
 
 <footer>
   Stroke order GIFs are loaded directly from Hanzipi.<br>
-  Sentence translations use public translation endpoints. Character pinyin and definitions come from <a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict" target="_blank" rel="noopener" style="text-decoration:underline">CC-CEDICT</a> (published by MDBG, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="text-decoration:underline">CC BY-SA 4.0</a>).<br>
+  Sentence translations, character pinyin and definitions come from Google Translate's public dictionary endpoint, with <a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict" target="_blank" rel="noopener" style="text-decoration:underline">CC-CEDICT</a> (published by MDBG, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="text-decoration:underline">CC BY-SA 4.0</a>) as the offline fallback.<br>
   ilan.bloxxer.dev &nbsp;|&nbsp; Created with the use of AI &nbsp;|&nbsp; <span class="blink">_</span>
   <br>
   <a href="https://buymeacoffee.com/ilan.bloxxer.dev" target="_blank" rel="noopener" class="bmc" aria-label="Buy me a coffee">
@@ -470,7 +470,48 @@ function translateSentence(phrase){
     });
 }
 
-// ─── Character dictionary: CC-CEDICT (the data behind MDBG) ────────────────────
+// ─── Character lookup: Google Translate dictionary API, CC-CEDICT as fallback ──
+var charCache={};
+
+function fetchJSON(url,ms){
+  return new Promise(function(resolve,reject){
+    var done=false;
+    var t=setTimeout(function(){if(!done){done=true;reject(new Error('timeout'));}},ms);
+    fetch(url)
+      .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+      .then(function(j){if(!done){done=true;clearTimeout(t);resolve(j);}})
+      .catch(function(e){if(!done){done=true;clearTimeout(t);reject(e);}});
+  });
+}
+
+function lookupApi(ch){
+  var url='https://translate.googleapis.com/translate_a/single?client=gtx&dj=1&sl=zh-CN&tl=en&hl=en&dt=t&dt=rm&dt=bd&q='+encodeURIComponent(ch);
+  return fetchJSON(url,7000).then(function(d){
+    var pin='',gloss='';
+    (d.sentences||[]).forEach(function(s){
+      if(s.trans)gloss+=s.trans;
+      if(s.src_translit&&!pin)pin=String(s.src_translit).trim();
+    });
+    var defs=[],flat=[];
+    (d.dict||[]).forEach(function(g){
+      var terms=(g.terms||[]).slice(0,5);
+      if(!terms.length)return;
+      defs.push((g.pos?g.pos+': ':'')+terms.join(', '));
+      terms.forEach(function(t){if(flat.indexOf(t)<0)flat.push(t);});
+    });
+    gloss=gloss.trim();
+    if(!defs.length&&gloss&&gloss!==ch){defs=[gloss];flat=[gloss];}
+    if(!pin||/[\u3400-\u9FFF]/.test(pin)||!defs.length)throw new Error('incomplete response');
+    pin=pin.toLowerCase();
+    return {
+      pinyin:pin,
+      meaning:flat.slice(0,5).join(', '),
+      readings:[{pinyin:pin,defs:defs,sep:'\n'}]
+    };
+  });
+}
+
+// offline fallback: CC-CEDICT (published by MDBG), loaded only if the API fails
 var cedictPromise=null;
 function loadCedict(){
   if(!cedictPromise){
@@ -480,20 +521,29 @@ function loadCedict(){
   }
   return cedictPromise;
 }
-loadCedict();
 
-function lookupChar(ch){
+function lookupCedict(ch){
   return loadCedict().then(function(d){
-    if(!d)return {pinyin:'—',meaning:'Dictionary file could not be loaded',readings:[]};
+    if(!d)return {pinyin:'—',meaning:'Lookup failed — check your connection and try again',readings:[]};
     var rd=d[ch];
-    if(!rd||!rd.length)return {pinyin:'—',meaning:'Not found in CC-CEDICT',readings:[]};
-    var readings=rd.map(function(x){return {pinyin:x[0],defs:x[1]};});
+    if(!rd||!rd.length)return {pinyin:'—',meaning:'No dictionary entry found',readings:[]};
+    var readings=rd.map(function(x){return {pinyin:x[0],defs:x[1],sep:'; '};});
     return {
       pinyin:readings[0].pinyin,
       meaning:readings[0].defs.slice(0,3).join('; '),
       readings:readings
     };
   });
+}
+
+function lookupChar(ch){
+  if(charCache[ch])return Promise.resolve(charCache[ch]);
+  return lookupApi(ch)
+    .catch(function(){return lookupCedict(ch);})
+    .then(function(info){
+      if(info.readings&&info.readings.length)charCache[ch]=info;
+      return info;
+    });
 }
 
 // ─── Extract Hanzi characters ─────────────────────────────────────────────────
@@ -665,7 +715,7 @@ function resetForm(){
     var p=card.dataset.pinyin;
     el.pinyin.textContent=p||'Loading…';
     el.pinyin.classList.toggle('loading',!p);
-    el.meaning.textContent=rds.length?rds[0].defs.join('; '):(card.dataset.meaning||'Looking up meaning…');
+    el.meaning.textContent=rds.length?rds[0].defs.join(rds[0].sep||'; '):(card.dataset.meaning||'Looking up meaning…');
     el.more.innerHTML='';
     rds.slice(1).forEach(function(r){
       var row=document.createElement('div');
