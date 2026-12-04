@@ -1,212 +1,252 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Special Delivery</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 1.5rem;
-      overflow: hidden;
-    }
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B11HJYVGYN"></script>
+  <script src="gtag.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ilan.Bloxxer.Dev: Ilan is the best!">
+<title>Ilan.Bloxxer.Dev</title>
+<link rel="icon" href="/bloxxer-favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06110c;--card:#0d1e16;--card2:#12281d;--ink:#e7f4ea;--ink2:#c9e3d3;--mut:#8aa596;--line:#1c3528;
+  --blue:#5ee3a1;--blue-soft:#123425;--onacc:#04130b;--accHi:#8ff0c0;
+  --disp:'Sora','Public Sans',system-ui,sans-serif;--body:'Public Sans',system-ui,sans-serif;--r:28px;
+}
+html{background:var(--bg)}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);min-height:100vh;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+iconify-icon{display:inline-block;flex-shrink:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){*{cursor:none!important}}
 
-    /* Initial Christmas popup */
-    .popup-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.85);
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-    }
-    .popup-backdrop.hidden {
-      display: none;
-    }
-    .popup-box {
-      max-width: 420px;
-      width: 100%;
-      background: #14532d;
-      border: 2px solid #eab308;
-      border-radius: 14px;
-      padding: 2rem;
-      text-align: center;
-      color: #fefce8;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
-      animation: popIn 0.22s ease-out;
-    }
-    .popup-badge {
-      display: inline-block;
-      background: #b91c1c;
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.3rem 0.7rem;
-      border-radius: 999px;
-      margin-bottom: 0.9rem;
-    }
-    .popup-message {
-      font-size: 1.4rem;
-      font-weight: 700;
-      margin: 0 0 1.4rem;
-      line-height: 1.35;
-    }
-    button {
-      background: #eab308;
-      color: #0f172a;
-      border: none;
-      border-radius: 8px;
-      padding: 0.85rem 1.4rem;
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-      width: 100%;
-      transition: background 0.15s ease, opacity 0.15s ease;
-    }
-    button:hover:not(:disabled) {
-      background: #ca8a04;
-    }
-    button:disabled {
-      background: #64748b;
-      color: #e2e8f0;
-      cursor: not-allowed;
-      opacity: 0.8;
-    }
+/* cursor */
+#cursor-outer{position:fixed;pointer-events:none;z-index:99999;width:8px;height:8px;border-radius:50%;background:var(--blue);transform:translate(-50%,-50%);transition:width .2s,height .2s,background .15s}
+body.cg #cursor-outer{background:var(--onacc)}
+body.cd #cursor-outer{width:5px;height:5px}
+.ripple{position:fixed;pointer-events:none;z-index:99998;width:14px;height:14px;border:1.5px solid var(--blue);border-radius:50%;margin:-7px 0 0 -7px;animation:rip .75s ease-out forwards}
+@keyframes rip{from{transform:scale(1);opacity:.9}to{transform:scale(6);opacity:0}}
+@media(hover:none){#cursor-outer{display:none}}
 
-    /* Viewport-sized video layer with no controls or click interactions */
-    #prank-video {
-      display: none;
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      background: #000;
-      z-index: 9990;
-      pointer-events: none;
-      user-select: none;
-    }
-    #prank-video.active {
-      display: block;
-    }
+/* nav */
+nav{position:sticky;top:14px;z-index:100;max-width:1120px;margin:14px auto 0;padding:8px 8px 8px 24px;display:flex;align-items:center;justify-content:space-between;background:rgba(13,30,22,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;width:calc(100% - 32px)}
+.logo{font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:-.3px}
+.logo span{color:var(--blue)}
+.nav-right{display:flex;align-items:center;gap:6px}
+.nav-right a{font-size:14px;font-weight:500;color:var(--mut);padding:10px 18px;border-radius:999px;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .2s,color .2s}
+.nav-right a:hover{color:var(--ink);background:var(--card2);transform:translateY(-2px)}
+.nav-right a.cta{background:var(--blue);color:var(--onacc);display:flex;align-items:center;gap:10px;padding:10px 10px 10px 20px}
+.nav-right a.cta:hover{background:var(--accHi);color:var(--onacc);transform:translateY(-4px);box-shadow:0 12px 30px rgba(94,227,161,.4)}
+.nav-right a.cta:active{transform:translateY(0) scale(.97);box-shadow:none}
+.arr{width:26px;height:26px;border-radius:50%;background:var(--onacc);color:var(--blue);display:grid;place-items:center;font-size:15px;flex-shrink:0;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nav-right a.cta:hover .arr{transform:translateX(5px) rotate(-45deg) scale(1.12)}
 
-    /* Hide native browser video controls in WebKit/Blink just in case */
-    #prank-video::-webkit-media-controls,
-    #prank-video::-webkit-media-controls-enclosure {
-      display: none !important;
-    }
+/* hero */
+.hero{max-width:1120px;margin:0 auto;padding:44px 24px 32px}
+.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 48px;flex-wrap:wrap}
+.hero-side{max-width:340px;padding-bottom:10px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;font-size:13px;font-weight:500;color:var(--mut);margin-bottom:18px}
+.badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(94,227,161,.2)}
+.hero h1{font-family:var(--disp);font-weight:700;font-size:clamp(64px,11vw,120px);line-height:.95;letter-spacing:-.06em}
+.hero h1 .l{display:inline-block;animation:letterIn .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*90ms)}
+.hero h1 .dot{color:var(--blue);display:inline-block;animation:letterIn .7s cubic-bezier(.2,.8,.2,1) 360ms both,blink 1.2s 1.2s infinite}
+.hero p{color:var(--mut);font-size:16px;line-height:1.55}
+.beta-btn{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 8px 8px 20px;border:1px solid var(--line);border-radius:999px;font:600 14px var(--disp);color:var(--ink2);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .2s,color .2s}
+.beta-btn .arr{background:var(--card2);color:var(--blue)}
+.beta-btn:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-3px);box-shadow:0 10px 24px rgba(94,227,161,.2)}
+.beta-btn:hover .arr{transform:translateX(5px) rotate(-45deg) scale(1.12)}
 
-    /* "Haha you got rickrolled" banner */
-    .reveal-banner {
-      display: none;
-      position: fixed;
-      top: 1.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.82);
-      border: 2px solid #eab308;
-      color: #fefce8;
-      padding: 0.85rem 1.75rem;
-      border-radius: 999px;
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      text-align: center;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
-      z-index: 9995;
-      pointer-events: none;
-      white-space: nowrap;
-    }
-    .reveal-banner.active {
-      display: block;
-      animation: bannerIn 0.25s ease-out;
-    }
+/* projects: every card is the same square; rows wrap and centre however many there are */
+.projects{max-width:1120px;margin:0 auto;padding:0 24px 24px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.project{flex:0 0 250px;width:250px;aspect-ratio:1/1;position:relative;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;animation:projectIn .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*110ms + 300ms);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .25s,background .25s,box-shadow .35s}
+.project::before{content:'';position:absolute;width:300px;height:300px;right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(var(--c-rgb,94,227,161),.34),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
+.project:hover{transform:translateY(-6px);border-color:var(--c,var(--blue));background:var(--card2);box-shadow:0 22px 54px rgba(var(--c-rgb,94,227,161),.3),0 0 0 1px rgba(var(--c-rgb,94,227,161),.55)}
+.project:hover::before{opacity:1}
+.project-icon{width:54px;height:54px;border-radius:18px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:27px;line-height:1;position:relative;transition:border-color .3s,background .3s,box-shadow .3s}
+.project:hover .project-icon{border-color:var(--c,var(--blue));background:rgba(var(--c-rgb,94,227,161),.16);box-shadow:0 0 26px rgba(var(--c-rgb,94,227,161),.4)}
+.project-badge{position:absolute;top:22px;right:22px;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;color:var(--c,var(--blue));background:rgba(var(--c-rgb,94,227,161),.16)}
+.project-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;position:relative}
+.project-name{font-family:var(--disp);font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.project-desc{margin-top:4px;font-size:13px;color:var(--mut);line-height:1.45}
+.project .arr{width:38px;height:38px;font-size:16px;background:var(--card2);color:var(--c,var(--blue));transition:transform .35s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
+.project:hover .arr{background:var(--c,var(--blue));color:var(--c-on,var(--onacc));transform:translateX(4px) rotate(-45deg) scale(1.12)}
+.project:active{transform:translateY(-2px) scale(.99)}
 
-    @keyframes popIn {
-      from {
-        opacity: 0;
-        transform: scale(0.92);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-    @keyframes bannerIn {
-      from {
-        opacity: 0;
-        transform: translate(-50%, -12px) scale(0.95);
-      }
-      to {
-        opacity: 1;
-        transform: translate(-50%, 0) scale(1);
-      }
-    }
-  </style>
+footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);line-height:1.8}
+.bmc{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 18px;border-radius:999px;background:var(--blue);color:var(--onacc);font-family:var(--disp);font-weight:600;font-size:13px;line-height:1;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .2s,box-shadow .3s}
+.bmc:hover{background:var(--accHi);transform:translateY(-3px) scale(1.04);box-shadow:0 10px 24px rgba(94,227,161,.35)}
+.bmc:active{transform:scale(.97)}
+.blink{animation:blink 1.2s infinite;display:inline-block}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes letterIn{from{opacity:0;transform:translateY(.4em) scale(.8)}to{opacity:1;transform:none}}
+@keyframes projectIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+
+/* discord */
+.discord-fab{position:fixed;bottom:24px;right:24px;width:54px;height:54px;display:grid;place-items:center;background:var(--blue);color:var(--onacc);border-radius:50%;z-index:500;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .2s}
+.discord-fab:hover{background:var(--accHi);transform:translateY(-6px) scale(1.12) rotate(-8deg);box-shadow:0 14px 30px rgba(94,227,161,.45)}
+.discord-fab:active{transform:scale(.95)}
+
+@media(max-width:620px){
+  .hero{padding-top:32px}
+  .nav-right a:not(.cta){display:none}
+  .project{flex-basis:min(100%,320px);width:min(100%,320px)}
+}
+</style>
 </head>
 <body>
-  <div class="popup-backdrop" id="christmas-popup" role="dialog" aria-modal="true" aria-labelledby="popup-text">
-    <div class="popup-box">
-      <div class="popup-badge">Season's Greetings</div>
-      <p class="popup-message" id="popup-text">This is a Christmas present for you!</p>
-      <button id="ok-btn" type="button" disabled>OK (2s)</button>
-    </div>
+
+<div id="cursor-outer"></div>
+
+<nav>
+  <a class="logo" href="https://ilan.bloxxer.dev">ILAN<span>.BLOXXER.DEV</span></a>
+  <div class="nav-right">
+    <a class="cta" href="https://github.com/II-Dragon14" target="_blank" rel="noopener">GitHub <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
   </div>
+</nav>
 
-  <video id="prank-video" src="video.webm" type="video/webm" preload="auto" loop playsinline disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video>
+<main>
+  <header class="hero">
+    <div class="badge">Personal projects</div>
+    <div class="hero-row">
+      <h1><span class="l" style="--i:0">I</span><span class="l" style="--i:1">l</span><span class="l" style="--i:2">a</span><span class="l" style="--i:3">n</span><span class="dot">.</span></h1>
+      <div class="hero-side">
+        <p>Select a project below to launch it.</p>
+        <a class="beta-btn" href="beta-ilan.bloxxer-dev.workers.dev">Try the new version <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
+      </div>
+    </div>
+  </header>
 
-  <div class="reveal-banner" id="reveal-banner">Haha you got rickrolled</div>
+  <section class="projects" aria-label="Projects">
+    <a class="project" style="--c:#7cc8ff;--c-rgb:124,200,255;--c-on:#04121c" href="/sky-watch/index.html" title="Live weather and sky conditions">
+      <div class="project-icon"><iconify-icon icon="ph:cloud-sun-duotone"></iconify-icon></div>
+      <div class="project-foot">
+        <div><div class="project-name">Sky-Watch</div><div class="project-desc">Live weather app</div></div>
+        <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
+      </div>
+    </a>
 
-  <script>
-    const okBtn = document.getElementById("ok-btn");
-    const popup = document.getElementById("christmas-popup");
-    const video = document.getElementById("prank-video");
-    const revealBanner = document.getElementById("reveal-banner");
+    <a class="project" style="--c:#f0443f;--c-rgb:240,68,63;--c-on:#ffffff" href="/tube-route/index.html" title="Plan any London tube journey live">
+      <div class="project-icon"><iconify-icon icon="ph:train-duotone"></iconify-icon></div>
+      <div class="project-foot">
+        <div><div class="project-name">Tube-Route</div><div class="project-desc">Live tube journey planner</div></div>
+        <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
+      </div>
+    </a>
 
-    // Disable right-click menu on the page
-    document.addEventListener("contextmenu", (e) => e.preventDefault());
+    <a class="project" style="--c:#a78bfa;--c-rgb:167,139,250;--c-on:#140a2e" href="/tube-quiz" title="Name the Tube lines you would take between two stations">
+      <span class="project-badge">New</span>
+      <div class="project-icon"><iconify-icon icon="ph:compass-duotone"></iconify-icon></div>
+      <div class="project-foot">
+        <div><div class="project-name">Tube-Quiz</div><div class="project-desc">Which lines would you take?</div></div>
+        <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
+      </div>
+    </a>
 
-    // 2-second countdown before OK becomes clickable
-    let remainingSeconds = 2;
-    const countdownTimer = setInterval(() => {
-      remainingSeconds -= 1;
-      if (remainingSeconds > 0) {
-        okBtn.textContent = `OK (${remainingSeconds}s)`;
-      } else {
-        clearInterval(countdownTimer);
-        okBtn.disabled = false;
-        okBtn.textContent = "OK";
-      }
-    }, 1000);
+    <a class="project" style="--c:#5ee3a1;--c-rgb:94,227,161;--c-on:#04130b" href="/cipher/index.html" title="Encode and decode messages with classic ciphers">
+      <div class="project-icon"><iconify-icon icon="ph:lock-key-duotone"></iconify-icon></div>
+      <div class="project-foot">
+        <div><div class="project-name">Cipher</div><div class="project-desc">Encode and decode ciphers</div></div>
+        <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
+      </div>
+    </a>
 
-    okBtn.addEventListener("click", async () => {
-      if (okBtn.disabled) return;
+    <a class="project" style="--c:#e8845a;--c-rgb:232,132,90;--c-on:#1a0b05" href="/vocab" title="Latin vocabulary quizzes for Suburani Book 1">
+      <div class="project-icon"><iconify-icon icon="ph:bank-duotone"></iconify-icon></div>
+      <div class="project-foot">
+        <div><div class="project-name">Suburani vocab</div><div class="project-desc">Latin vocabulary tester</div></div>
+        <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
+      </div>
+    </a>
 
-      popup.classList.add("hidden");
-      video.classList.add("active");
-      revealBanner.classList.add("active");
+    <a class="project" style="--c:#f5c542;--c-rgb:245,197,66;--c-on:#1a1200" href="/gito" title="A git command-line tool: add, commit and push in one go">
+      <div class="project-icon"><iconify-icon icon="ph:rocket-launch-duotone"></iconify-icon></div>
+      <div class="project-foot">
+        <div><div class="project-name">gito</div><div class="project-desc">Git add, commit and push in one</div></div>
+        <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
+      </div>
+    </a>
 
-      video.controls = false;
-      video.muted = false;
-      video.volume = 1.0;
+    <a class="project" style="--c:#a3e635;--c-rgb:163,230,53;--c-on:#0f1a02" href="/countdown" title="Make a countdown and share the link">
+      <span class="project-badge">New</span>
+      <div class="project-icon"><iconify-icon icon="ph:hourglass-medium-duotone"></iconify-icon></div>
+      <div class="project-foot">
+        <div><div class="project-name">Countdown</div><div class="project-desc">Make a shareable countdown</div></div>
+        <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
+      </div>
+    </a>
 
-      try {
-        await video.play();
-      } catch (err) {
-        video.play().catch(() => {});
-      }
-    });
-  </script>
+    <a class="project" style="--c:#7cc8ff;--c-rgb:124,200,255;--c-on:#04121c" href="/key-smith" title="Pick Windows tweaks and download a .reg file">
+      <span class="project-badge">New</span>
+      <div class="project-icon"><iconify-icon icon="ph:wrench-duotone"></iconify-icon></div>
+      <div class="project-foot">
+        <div><div class="project-name">Key-Smith</div><div class="project-desc">Windows tweaks to a .reg file</div></div>
+        <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
+      </div>
+    </a>
+
+    <a class="project" style="--c:#b794ff;--c-rgb:183,148,255;--c-on:#140a2b" href="/quickcode/index.html" title="A terminal tool for git, GitHub and installs, with replayable codes">
+      <span class="project-badge">New</span>
+      <div class="project-icon"><iconify-icon icon="ph:terminal-window-duotone"></iconify-icon></div>
+      <div class="project-foot">
+        <div><div class="project-name">QuickCode</div><div class="project-desc">Skip the menus in your terminal</div></div>
+        <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
+      </div>
+    </a>
+
+    <a class="project" style="--c:#f5b94a;--c-rgb:245,185,74;--c-on:#1b1200" href="/hanzi-check/index.html" title="Chinese character stroke order, pinyin and sentence translation">
+      <span class="project-badge">New</span>
+      <div class="project-icon"><iconify-icon icon="ph:pen-nib-duotone"></iconify-icon></div>
+      <div class="project-foot">
+        <div><div class="project-name">Hanzi-Check</div><div class="project-desc">Stroke order &amp; translations</div></div>
+        <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
+      </div>
+    </a>
+  </section>
+</main>
+
+<footer>
+  ilan.bloxxer.dev &nbsp;|&nbsp; Created with the use of AI &nbsp;|&nbsp; <span class="blink">_</span>
+  <br>
+  <a href="https://buymeacoffee.com/ilan.bloxxer.dev" target="_blank" rel="noopener" class="bmc" aria-label="Buy me a coffee">
+    <iconify-icon icon="ph:coffee-bold" width="16" height="16"></iconify-icon> Buy me a coffee
+  </a>
+</footer>
+
+<a href="https://discord.gg/vfW7kdccHK" target="_blank" rel="noopener" class="discord-fab" title="Join the Discord" aria-label="Join the Discord">
+  <iconify-icon icon="simple-icons:discord" width="24" height="24"></iconify-icon>
+</a>
+
+<script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+<script>
+// number the cards so new ones animate in order without editing anything
+document.querySelectorAll('.project').forEach(function(c,i){c.style.setProperty('--i',i);});
+(function(){
+  var o=document.getElementById('cursor-outer');
+  if(!o)return;
+  var GREEN='.nav-right a.cta,.discord-fab';
+  document.addEventListener('mousemove',function(e){
+    o.style.left=e.clientX+'px';o.style.top=e.clientY+'px';
+    var card=e.target.closest&&e.target.closest('.project');
+    o.style.background=card?card.style.getPropertyValue('--c'):'';
+    document.body.classList.toggle('cg',!!(e.target.closest&&e.target.closest(GREEN)));
+  });
+  document.addEventListener('mouseleave',function(){document.body.classList.remove('cg');});
+  document.addEventListener('mouseup',function(){document.body.classList.remove('cd');});
+  document.addEventListener('mousedown',function(e){
+    document.body.classList.add('cd');
+    var r=document.createElement('span');r.className='ripple';
+    r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';
+    if(e.target.closest&&e.target.closest(GREEN))r.style.borderColor='#04130b';
+    document.body.appendChild(r);setTimeout(function(){r.remove();},800);
+  });
+})();
+</script>
+
 </body>
 </html>
