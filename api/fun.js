@@ -814,7 +814,6 @@ ft11ttt11tttt1tt11i,:,.....,11i,i1i,1tt,,,.........,:i11111111t1tffttt
 11111111111111111i,,i:..........,:,,,.,,.,.......::,,i,it1ttt111111111`,
 ];
 
-const LOOPS = 2;
 const FRAME_DELAY_MS = 75;
 
 module.exports = async (req, res) => {
@@ -839,18 +838,14 @@ module.exports = async (req, res) => {
     closed = true;
   });
 
-  res.write("\x1b[?25l");
+  res.write("\x1b[?25l"); // Hide cursor
 
-  for (let loop = 0; loop < LOOPS && !closed; loop++) {
+  // Loop infinitely until the client disconnects
+  while (!closed) {
     for (const frame of rickFrames) {
       if (closed) break;
       res.write(`\x1b[2J\x1b[H${frame}\n`);
       await new Promise((resolve) => setTimeout(resolve, FRAME_DELAY_MS));
     }
-  }
-
-  if (!closed) {
-    res.write("\x1b[?25h\n");
-    res.end();
   }
 };
