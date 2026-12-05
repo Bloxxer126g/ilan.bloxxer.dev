@@ -83,7 +83,7 @@ LLLLftffttttffLffftffttttffffft,:,iiii11111i:iftttt111ttt1tttt11tffLft
 LLLfttttffftffLLftfftttttffffft,:,,,,,iiiiii,1fftt11111111ttftttttttt1
 LLLftffftfLftffffLLLftttttffffti,,,,,,,ii,iiitffft11111ttt1ttt1tfttt11
 LLffffLLfffffLfffLLLLtttttttff1iii,,i,,iii111tfft111111ffft11t11tt1ttt
-fttttfffffttLLLLfLLLffttftt11t1iii,,,,,iiiii1tt111t1111tffttfftt11tfft
+fttttfffffttLLLLfLLLftttft11t1iii,,,,,iiiii1tt111t1111tffttfftt11tfft
 ttttttttttttfLLLffLLftttttttft111i,,,,iiii1111111111111tffttfffttttttt
 ffffffffttfttfLLfffLftttttfffft11i,,,,iiii1t1ttttt11111ttt1tffttt11ttt
 fffffffttfffftffffftttttfffft11t1i,,,,,iii1ii1ttttt1111t111ffttfft1tff
@@ -97,7 +97,7 @@ ffftt11tffttftttttttt1,.........,ii,,,,,,.................:11tt1tfft11
 ftt1ttt11ttttttttt111i,.........,11,:,,:,.................,1t1t11ttttt
 111ttfftt11ttffffftt11,.........,i,::::,..................,1tt11111fff
 11tttttttt1tffffffft11,..........::::::,...................,tt1111tfff
-11ttttttttttffffffft11:..........:::::,..,,:,...............ittt1ttttt
+11ttttttttttffffffft1i,..........:::::,..,,:,...............ittt1ttttt
 11tftttffttttfffft1111:..........:::::,..,1i,:,..............1t11tffff
 1tttttttftttttttttt111,..........::,:,...,ii,,,,.............:1111tfff
 1ttttttttttfftttttft11i,.........::,,,...,,,,,i:..............,111tfff
@@ -120,7 +120,7 @@ LLLLftffftttffLffftffttttfffffft,:,,,,,iiiiii,ittt1111ttt1tttt11tffLft
 LLLfttttffftffLLftfftttttffffffti,,,,,,,ii,iiitttt11111111ttftttttttt1
 LLLftffftfLftffffLLLftttttfffff1iii,,i,,i1i1i1tttt11111ttt1ttt1tfttt11
 LLffffLLfffffLfffLLLftttttttfft1i,,,,,,,iiiiitfft111111ffft11t11tt1ttt
-fttttffffftfLLLLfLLLftttftt1111111i,,,,iiii111t111t1111tffttfftt11tfft
+fttttfffffttLLLLfLLLftttftt1111111i,,,,iiii111t111t1111tffttfftt11tfft
 ttttttttttttfLLLffLLftttt1tttt11tti,,,iiiii111111111111tffttfffttttttt
 ffffffffttfttfLLfffLftttttffft1111i,,,,,ii111tfttt11111ttt1tffttt11ttt
 ffffffffttffftffffftttttfffft11t11i,,,,iii1i:,1ttft11111111ffttfftttff
@@ -183,7 +183,7 @@ ftt1tttt1tttt1tttti,............,1,::,,,......,,iii,......,t11t11ttttt
 11t1111tttttttttttt111111:......,,.....................,1tttttt1111111
 1111111ttttttttttttt11111:......,:,,....................:1t1ttttt11111
 1111111ttttttttttttt1111t:......,,,::....................:1ttttttt1111
-111111111ttttttttt1111111:......,::::,...................,itttttt11111
+111111111tttttttttt111111:......,::::,...................,itttttt11111
 111111111111tttt111111111:......,,,::,....................:1ttttttt1tt`,
 
   `tfffLfttffffffLLffffttttttttttt1ttti,,,,::,i1tttt111111tffffffffftttff
@@ -199,7 +199,7 @@ ttttttttttttfLLLffLLftttt1tttt11t1i,,,iiii1111t11111111tfftffffttttttt
 ffffffffttftttfLfffLftttttfffft11i,,,,iiii111tfttt11111ttt1fffttt1ttt1
 ffffffffttfftttfttttttttffft11111i,,,,,iii1tt11tttt1111t111ffttffttfff
 fffffffttttttttttffftt11ttt1111t1i,,,iii1i1itt11ttt111111t11t1ttft1ttf
-fffffftttttt1111tffftttt11i,::i1iii,,,iii1i,:,i11t11111tttt1111tt11ttf
+fffffftttttttt1111tffftttt11i,::i1iii,,,iii1i,:,i11t11111tttt1111tt11ttf
 fttttttttffttt11ttft1ii,:,....,i,,,ii,,i1t:,...,:,i1111tttt111ttt1111t
 tttttttfffftttt11t1:,,........ii:,,iii1tt1,,,......,,,i1tt11111ttttt11
 fffft1tffffttfft11,,..........:,::,ii11t1:,,,...,,:,...,it11tt11tfffft
@@ -299,7 +299,7 @@ ttt1ttt11t1111t,..............,,1i,,,,,...............,1111111t11ftttt
 
   `tfffLfttffffffLLffffttt1ttttttt1ttfffffffffttttttt1111ttfftffffLftttff
 fttfffttffffffffftttfttttt111ttt1ttffffffttttt1111t111111ttffffLLffttf
-LftttttfLLLfftttttffLftttttttt11ii11fffft1ttfftt11t111tt111ttfffLLfttt
+LfttttffLLLfftttttffLftttttttt11ii11fffft1ttfftt11t111tt111ttfffLLfttt
 LLffttfLLLfttfffftfLLfttttt1i:,:,,::,i1tttffffftt11111tft11111ttfLLftt
 LLLLftffttttffLffftffttttfti:,,,,,,,,,:,tfffffttttt111tftttttt1ttffLft
 LLLfttttffftffLfftffttttttti:::::,,,,,,,1ffttffttt11111111ttttttttttt1
@@ -335,7 +335,7 @@ ttt1ttt11t1111t,,...........,,,,11,,,,:..............,1t111111t1tftttt
 11111111111111,::...............:,,::,........,i11ttttttttttttttt11111`,
 
   `tfffffttffffffLLffffttttttttttt1tffffffffffttttttt11111tfffffffLftttff
-fttfffttfffffffffttfftttttt1111tt1ttffffffttttt1111t111111ttffffLLffttf
+fttfffttfffffffffttfftttttt1111tt1ttfffffftttttt1111t111111ttffffLLffttf
 LfttttffLLLfftttttfLftttttttfffttttffffftttffftt11t111tt111ttfffLLfttt
 LLffttfLLLfttfffftfLftttttt11i,,,,i1tftttffffffftt1111tftt1111tffLLftt
 LLLLftffttttffLLfftffttttti:::,,,,::,i1tffffffffttt111tft1tttt1ttffLft
@@ -347,8 +347,8 @@ ttttttttttttfLLLffLLftttti,,,iii,iii,ittfft11tt1111111tfftffffttttttt
 ffffffffttfttfLLfffLfttt111,,,i111111iitfttt1tfftt11111tfttfffttt1tttt
 ffffffffttffttffftfftttttt1i,,iiiii1i1tft11tttttttt1111tt1tffttffttfff
 fffffffttttttttttfffttt1ttti,,,i111iitt111tfft11ttt111111t1ttttfft1tff
-fffffftt1ttt111tfffftttt111ii,iii,ii11111tfffft11111111tfft11tttt11tff
-fttttt1ttfft1111tffftttt1111,,,i,,,i111ttttffftt1111111tttt111tttt11tt
+fffffftt1ttt1111tfffftttt111ii,iii,ii11111tfffft11111111tfft11tttt11tff
+fttttt1ttfft11111tffftttt1111,,,i,,,i111ttttffftt1111111tttt111tttt11tt
 tttt1ttfffftttt11tfft111tt1i,,,i,,i1i1,i11tffftt11t1111ttt11tt1tfftt11
 fffftttffffttfft11tft11ii,ii,,,,:,iii1,.,,,:,iii1ttt111tt111tt1tffffft
 ftfft11tfffttftttttt1,:,..:11,,i,,,,11:,,,.....,,:i1111tt111ttt1tffftt
@@ -371,9 +371,9 @@ ttt1ttt11t11111,:,.........,i11i1111t,..............,t11111111t1tftttt
 11111111111111:..,..............,,............:ttttttttttttttttt111111
 111111111111111ii,..............,::,...........i111ttttttttttt11111t11`,
 
-  `tfffffttffffffLLffffttttttttttt1tffffffffffttttttt1111ttfffffffLftttff
-fttfffttfffffffffttfftttttt1111tt1ttfffffftttttt11tt111111ttffffLLLfttf
-LfttttffLLLfftttttfLftttttttffftt1ttfffftttffftt11t111tt111ttfffLLfttt
+  `tfffffttffffffLLffffttt1ttttttt1tffffffffffttttttt1111ttfffffffLftttff
+ftttffttffffffffftttfttttt1111tt1ttfffffftttttt11tt111111ttffffLLLfttf
+LfttttffLLLfftttttffLftttttttffftt1ttfffftttffftt11t111tt111ttfffLLfttt
 LLffttfLLLfttfffftfLftttttfttttttttttftttffffffftt1111tftt1111tffLLftt
 LLLLftffttttffLffftffttttttt1ii::::,111tttffffffffttt111tft1tttt1ttffLft
 LLLfttttffffffLfftfftttttt1:,,,,,,,,:,ittffffffffttt1111t11ttttttttttt1
@@ -410,7 +410,7 @@ ttt1ttt11t11i,:,........,i1tt1ii11tt:,,,,........:t11111111111t1tffttt
 
   `tfffffttffffffLLffffttttttttttt1tffffffffffttttttt11111tfffffffLfttfff
 fttfffttfffffffffttfftttttt11ttt1ttfffffftttttt11tt111111ttffffLLLfttf
-LfttttffLLLfftttttfLftttttttfffft1tffffftttffftt11t111tt111ttfffLLfttt
+LfttttffLLLfftttttffLftttttttfffft1tffffftttffftt11t111tt111ttfffLLfttt
 LLffttfLLLfttfffftfLfttttttffffffttttftttffffffftt1111tftt1111tffLLftt
 LLLLftffttttfLLffftfftttttftttttttffttttffffffffftt111tftttttttttfLLft
 LLLfttttffffffffftffttttttiii,::::i1ttttffffffffftt1111t11tttttttttttt
@@ -418,7 +418,7 @@ LLLftffftfLfttfffLLLfttt11:,,,,,,,:::itttttfffffft11111tft1ttt1tffttt1
 LLfftfLLftttfLfffLLLLfttt1i::::,,::,,,itt11tfffft111111ffft1tt11tt1tt1
 fttttfffffttLLLLfLLLftttttiiiiii1i,:,,:ttt111ttt11tt111tffttfftt1ttfft
 ttttttttttttfLLLffLLftttti,iiii111i,:,iftftt11ttt11111tffftffffttttttt
-ffffffffttfttfLLfffLfttt1,,,ii,iiii,::1ffttt1tffft11111ffttfffttt11ttt
+ffffffffttffttfLfffLfttt1,,,ii,iiii,::1ffttt1tffft11111ffttfffttt11ttt
 fffffffftfffttffftfftttt1,,i1i,,iii,:itft11tttttfttt111tt1tffttffttfff
 fffffffttttttttttffftttt1,,iiii111iii1t111tfft1tttt111111t1ttttfftttff
 fffffftt1ttt111ttffftttti,,iiiiiiiii1111ttfffft11111111tffttttttt11tff
@@ -445,7 +445,7 @@ tt11ttt1111i,:,.......,i1tiiii,,11i,,,..,:,i1t1t111t1111111111t1tffttt
 11111111:....,,,,.............,:::,,..................,1t1111111111111
 111111111iiii11t, .............,:,..,........       ..:1tttttt11111111`,
 
-  `tfffffttfffffffLffttfffttffffffffftttfttttt1111tt111111ttffffLLLfttf
+  `tffffftttffffffLffttfffttffffffffftttfttttt1111tt111111ttffffLLLfttf
 ftttffttffffffffftttfttttt111ttt1ttfffffftttttt11tt111111ttffffLLLfttf
 LfttttffLLLfftttttffftttt11tttffttttfffffttfffft11t111tt111ttfffLLfttt
 LLffttfLLLfttfffftfLftttttttffffffttttffttffffffftt1111tftt111ttffLLftt
@@ -669,7 +669,7 @@ t11,....................:,,,,:,.:1i,......:tt11111111111111111t1tffttt
 
   `tffffftttffffffLffftt111i,,:::::,1tffffffffttttttt11111tfffffffLfftfff
 ftttffttffffffffttttt1i,,,,,,,,,,,,fffffftttttt111t111111ttffffLLffttf
-LftttttffLLftttttttti:,,,,,,,,,,,,,tfffftttfffft11t111tt111tttffLLfttf
+LfttttffLLftttttttti:,,,,,,,,,,,,,tfffftttfffft11t111tt111tttffLLfttf
 LLffttfLLffttfffttti,,,,,,:,,,ii,itttttttffffffftt1111tftt11t11tfLLftt
 LLLLfttfttttffffft1:,,,,::,i111tt1tfttttffffffffftt111tft1ttft11tffLft
 LLLfttttffftfffftti,,,,,,:,,iiii1i1ftttfffffffffftt11111t11ttfttttttttt
@@ -852,8 +852,8 @@ tt11ttt11i,:,.........:1tt1i,i1111,............,t11t1111111111tttffttt
 1111111i,iiiiii,..............,.,:........ittt11t111111111111111111111
 111111111iiii,,...............::::,,......:1ttttt11t111111111111111111`,
 
-  `tfffffttfffffffLLffffttttttttttt1tffffffffffttttttt1111ttffffffLLfttfff
-ftttftttffffffffftttfttttt111ttt1ttfffffftttttt111tt11111ttffffLLffttf
+  `tffffftttffffffLLffffttttttttttt1tffffffffffttttttt1111ttffffffLLfttfff
+ftttftttffffffffftttfttttt111ttt1ttfffffftttttt111tt111111ttffffLLffttf
 LftttttfLLLftttttttffttttttttffft1tffffftttfffft11tt11tt111tttffLLfttf
 LLffttfLLLfttfffftfffttttttfffffftfttffttffffffftt1111tftt11t11tfLLfft
 LLLffttfttttffffffttft111i,ii1ttfffftttffffffffffft111tft1ttft11tffLft
@@ -875,7 +875,7 @@ ft11ttt111111,:,......,111ii,,i1t1:........,,...,11t1111111111tttffttt
 111ttttt11,:,.........,i111i,i1t1,,.............,1t1111111tttt11t1tfLf
 111ttt11ti,............,::::,,,i,:,..............it111111tttffttttfLLL
 11ttttttti...............,,,,,,,,:...............:t111111tttffftttffff
-11ttttttt,...............,:,,,,:::...............,1t111111ttffttttffLL
+11ttttttt,...............,:,,,,:::...............,1111111ttffttttffLL
 11ttttttt:................,,,,,:::................it1111111ttttttffLL
 11ttttttt:................,:,,::::................:t1111tt111tttttffLL
 11111tt1t,.................,::::::................,1t11ttt11tftttffff
@@ -926,7 +926,7 @@ tt11ttt1111tt11i,,,....,1i,,,,,,i11:.,.......,,:i11t1111111111tttffttt
 111111111i,..................,:::::,,................:::,,,i111t111111
 1111111111i,,,,i1:............::,:,,,,...........  ..::,,,,i1111111111`,
 
-  `tfffffttfffffffLfffftttttttttt11tffffffffffttttttt11111tffffffffftttff
+  `tfffffttfffffffLfffftttttttttt11tffffffffffttttttt11111tfffffffffttfff
 ftttftttffffffffftttfttttt111ttt1ttfffffftttttt11tt111111ttffffLLffttf
 LftttttfLLLfttttttffffttttttfffft1tffffffttfffft11t111tt111tttffLLfttf
 LLffttfLLLfttfffftfffttttttfffffftfttfftffffffffttt111tftt11t11tfLLLft
@@ -963,7 +963,7 @@ tt11ttt11t1t11tt11i:,...,11,,,,,it111,,.....,:,i11tt1111111111tttffttt
 11111111111:....  ............,:::,:,,.................,1tt11111111111
 11111111111ii,,,,,i, .........,,::,,,,,................,:,,1tt11111111`,
 
-  `tfffffttfffffffLfffftttttttttt11tffffffffffttttttt11111tffffffffftttfff
+  `tfffffttfffffffLfffftttttttttt11tffffffffffttttttt11111tfffffffffttfff
 ftttftttffffffffftttfttttt111ttt1ttfffffftttttt11tt111111ttffffLLffttf
 LftttttfLLLfttttttffLftttttttffft1ttfffffttfffft11tt11tt111tttffLLfttf
 LLffttfLLLfttfffftfLfttttttffffffffftftttfffffffttt111tftt11t11tfLLfft
@@ -999,7 +999,7 @@ ft11ttt11tttt1tt11i,:,.....,11i,i1i,1tt,,,.........,:i11111111t1tffttt
 11111111tttttt,,,,::............,::::::,,...............ittttt11111111
 1111111111tttt1:,,..............,:::::,,,,.......,:,::,:1t111111111111
 11111111111111111i,,i:..........,:,,,.,,.,.......::,,i,it1ttt111111111`,
-];[cite: 1]
+];
 
 const LOOPS = 2;
 const FRAME_DELAY_MS = 75;
@@ -1009,7 +1009,7 @@ export async function GET(req: NextRequest) {
 
   if (!ua.includes("curl")) {
     return new Response(
-      "<h1>Rick ASCII Stream</h1><p>Run <code>curl -N https://YOUR-APP.vercel.app/api/rick</code></p>",
+      "<h1>Rick ASCII Stream</h1><p>Run <code>curl -N https://ilan.bloxxer.dev/api/rick</code></p>",
       { headers: { "Content-Type": "text/html; charset=utf-8" } }
     );
   }
