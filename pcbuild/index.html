@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08060f">
+<title>Ilan's Birthday List</title>
+<link rel="icon" href="/bloxxer-favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-B11HJYVGYN"></script>
+<script src="/gtag.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#08060f;--ink:#f4f1ff;--ink2:#d4cdf0;--mut:#9d95bd;
+  --glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.1);--edge:rgba(255,255,255,.14);--hi:rgba(255,255,255,.28);
+  --blue:#b79bff;--grad:linear-gradient(135deg,#8b6cff 0%,#ff5fa2 100%);--done:#5df0b8;--coral:#ff7075;
+  --disp:'Plus Jakarta Sans',system-ui,sans-serif;--body:'Plus Jakarta Sans',system-ui,sans-serif;--r:30px;
+}
+html{background:var(--bg)}
+body{font-family:var(--body);color:var(--ink);min-height:100vh;font-size:15px;line-height:1.65;letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* drifting colour orbs behind the glass */
+.orb{position:fixed;z-index:-1;border-radius:50%;opacity:.6;pointer-events:none;will-change:transform;transform:translateZ(0);backface-visibility:hidden;animation:drift 28s ease-in-out infinite alternate}
+.o1{width:62vmax;height:62vmax;background:radial-gradient(circle,#6c4bff 0%,rgba(108,75,255,0) 68%);top:-22vmax;left:-16vmax}
+.o2{width:54vmax;height:54vmax;background:radial-gradient(circle,#ff3d8f 0%,rgba(255,61,143,0) 68%);top:22%;right:-18vmax;animation-duration:27s;animation-delay:-8s}
+.o3{width:58vmax;height:58vmax;background:radial-gradient(circle,#1fb8e8 0%,rgba(31,184,232,0) 68%);bottom:-26vmax;left:20%;opacity:.4;animation-duration:31s;animation-delay:-14s}
+@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(5vmax,-4vmax,0)}}
+
+.glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 var(--hi),0 20px 50px rgba(0,0,0,.35)}
+
+nav{position:sticky;top:14px;z-index:100;max-width:1120px;margin:14px auto 0;padding:8px 8px 8px 26px;display:flex;align-items:center;justify-content:space-between;width:calc(100% - 32px);border-radius:999px;background:rgba(20,15,40,.55);border:1px solid var(--edge);backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);box-shadow:inset 0 1px 0 var(--hi)}
+.logo{font-weight:800;font-size:19px;letter-spacing:-0.020em}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta{background:var(--grad);color:#fff;display:inline-flex;align-items:center;gap:10px;padding:10px 10px 10px 22px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 24px rgba(139,108,255,.4);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,filter .2s}
+.cta:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 16px 36px rgba(255,95,162,.5);filter:brightness(1.08)}
+.cta:active{transform:translateY(0) scale(.97)}
+.arr{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;display:grid;place-items:center;font-size:13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cta:hover .arr{transform:translateX(5px) rotate(-45deg) scale(1.12)}
+
+.hero{max-width:1120px;margin:0 auto;padding:76px 24px 36px}
+.badge{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 15px 7px 11px;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:26px}
+.badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px rgba(183,155,255,.22)}
+.hero h1{font-weight:800;font-size:clamp(46px,8.4vw,100px);line-height:1.06;letter-spacing:-0.028em;max-width:14ch;text-wrap:balance}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin-top:28px;max-width:62ch;color:var(--ink2);font-size:17px;line-height:1.75}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.summary{border-radius:var(--r);padding:28px 32px;display:grid;grid-template-columns:auto 1fr auto;gap:20px 40px;align-items:center}
+.sum-n{font-weight:800;font-size:46px;letter-spacing:-0.025em;line-height:1}
+.sum-n small{font-size:18px;color:var(--mut);font-weight:600;letter-spacing:0}
+.sum-l{font-size:13px;color:var(--mut);margin-top:6px;font-weight:500}
+.bar{height:12px;border-radius:999px;background:rgba(0,0,0,.35);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
+.bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 18px rgba(255,95,162,.6)}
+.sum-r{text-align:right}
+.sum-r b{font-weight:800;font-size:26px;letter-spacing:-0.020em}
+.chip{font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;color:var(--ink);background:var(--glass2);border:1px solid var(--edge);white-space:nowrap}
+.chip.ok{color:var(--done);background:rgba(93,240,184,.12);border-color:rgba(93,240,184,.3)}
+.msg{display:none;margin:16px 0 0;background:rgba(255,112,117,.12);border:1px solid rgba(255,112,117,.35);border-radius:20px;padding:14px 20px;font-size:14px;color:#ff9a9e;backdrop-filter:blur(14px)}
+.msg.visible{display:block}
+.msg.info{background:var(--glass);border-color:var(--edge);color:var(--mut)}
+
+.section-title{font-weight:800;font-size:26px;letter-spacing:-0.020em;margin:48px 0 16px}
+.list{display:flex;flex-direction:column;gap:12px;padding-bottom:24px}
+.part{backface-visibility:hidden;display:grid;grid-template-columns:56px 1fr auto auto;gap:8px 24px;align-items:center;border-radius:26px;padding:16px 16px 16px 18px;transition:transform .25s,border-color .25s,opacity .3s,background .25s;animation:ProjectAppear .6s both;animation-delay:calc(var(--i)*70ms)}
+.part:hover{transform:translateY(-3px);border-color:rgba(183,155,255,.55);background:var(--glass2)}
+.ico{width:48px;height:48px;border-radius:16px;background:rgba(183,155,255,.16);color:var(--blue);display:grid;place-items:center;font-size:25px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.cat{font-size:13px;color:var(--mut);font-weight:600}
+.name{font-weight:700;font-size:17px;letter-spacing:-0.013em;line-height:1.3}
+.price{font-weight:800;font-size:23px;letter-spacing:-0.020em;font-variant-numeric:tabular-nums}
+.sale{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;color:#ffd0e4;background:rgba(255,95,162,.18);border:1px solid rgba(255,95,162,.4);vertical-align:1px}
+.btns{display:flex;gap:10px;align-items:center}
+.btn-buy{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2);transition:transform .3s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s}
+.btn-buy:not(:disabled):hover{border-color:rgba(255,255,255,.45);background:var(--glass2);transform:translateY(-2px)}
+.btn-buy:active{transform:scale(.95)}
+.btn-buy:disabled{opacity:.6}
+.part.bought{opacity:.5}
+.part.bought:hover{transform:none;border-color:var(--edge);background:var(--glass)}
+.part.bought .name,.part.bought .price{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mut)}
+.part.bought .ico{background:rgba(93,240,184,.14);color:var(--done)}
+.part.bought .cta{display:none}
+.done-tag{display:none}
+.part.bought .done-tag{display:inline-flex;align-items:center;gap:6px}
+.part.bought .btn-buy{display:none}
+
+.pot{margin:0 0 24px;border-radius:var(--r);padding:24px 28px;display:flex;align-items:center;gap:20px;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(139,108,255,.22),rgba(255,95,162,.18));border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);box-shadow:inset 0 1px 0 var(--hi),0 20px 50px rgba(0,0,0,.35)}
+.pot .ico{width:54px;height:54px;border-radius:18px;background:var(--grad);color:#fff;font-size:28px;flex:none}
+.pot-t{flex:1}
+.pot-t b{font-weight:800;font-size:20px;letter-spacing:-0.018em;display:block}
+.pot-t span{font-size:14px;color:var(--ink2)}
+.pot .cta{flex:none}
+
+footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px solid var(--edge);font-size:13px;color:var(--mut);line-height:1.8}
+.blink{animation:blink 1.2s infinite;display:inline-block}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes ProjectAppear{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+
+.dlg,.pop{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:rgba(8,6,15,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .3s}
+.dlg{z-index:99995}.pop{z-index:99996}
+.dlg.show,.pop.show{opacity:1;pointer-events:auto}
+.dlg-card,.pop-card{background:rgba(30,22,60,.7);border:1px solid rgba(255,255,255,.2);border-radius:34px;backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);box-shadow:inset 0 1px 0 var(--hi),0 30px 90px rgba(0,0,0,.6);transform:scale(.88) translateY(20px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.dlg.show .dlg-card,.pop.show .pop-card{transform:none}
+.dlg-card{padding:32px 28px 28px;width:min(420px,100%)}
+.dlg-ico{width:54px;height:54px;border-radius:18px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:28px;margin-bottom:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.dlg-card h3{font-weight:800;font-size:25px;letter-spacing:-0.022em;line-height:1.15}
+.dlg-name{margin-top:10px;font-weight:700;color:var(--ink2);overflow-wrap:anywhere}
+.dlg-card p{margin-top:8px;font-size:14px;color:var(--mut);line-height:1.55}
+.dlg-btns{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.dlg-btns .cta{justify-content:space-between;min-height:54px;padding:6px 8px 6px 24px;font-size:15px}
+.dlg-btns .arr{width:40px;height:40px;font-size:17px}
+.dlg-btns .btn-buy{justify-content:center;min-height:50px;font-size:15px}
+.pop-card{padding:14px 14px 22px;max-width:min(400px,100%);text-align:center}
+.pop-card img{display:block;width:100%;max-height:60vh;object-fit:cover;border-radius:24px}
+.pop-card b{display:block;font-weight:800;font-size:28px;letter-spacing:-0.025em;margin-top:18px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pop-card span{display:block;font-size:14px;color:var(--mut);margin-top:4px;padding:0 10px;overflow-wrap:anywhere}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99997}
+
+@media(hover:none){
+  .part:hover,.part.bought:hover{transform:none;border-color:var(--edge);background:var(--glass)}
+  .cta:hover{transform:none;filter:none}.cta:hover .arr{transform:none}
+  .btn-buy:not(:disabled):hover{transform:none;background:var(--glass);border-color:var(--edge)}
+  .cta:active{transform:scale(.97)}
+}
+@media(max-width:760px){
+  body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  .summary{grid-template-columns:1fr;padding:22px;gap:16px}.sum-r{text-align:left}
+  .part{grid-template-columns:48px 1fr;padding:16px;gap:6px 14px;border-radius:24px}
+  .part .price{grid-column:2;font-size:21px}
+  .part .btns{grid-column:1/-1;margin-top:8px}
+  .btns .cta,.btns .btn-buy{flex:1;justify-content:center;min-height:50px;font-size:15px}
+  .btns .cta{justify-content:space-between;padding:6px 8px 6px 20px}
+  .btns .arr{width:36px;height:36px;font-size:16px}
+  .done-tag{flex:1;justify-content:center;padding:14px}
+  .pot{flex-wrap:wrap;padding:22px}.pot-t{flex-basis:calc(100% - 74px)}
+  .pot .cta{flex:1 0 100%;justify-content:space-between;min-height:50px;font-size:15px;padding:6px 8px 6px 20px}
+  .pot .arr{width:36px;height:36px;font-size:16px}
+  footer{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+}
+@media(max-width:520px){
+  .hero{padding:44px 20px 24px}.hero p{font-size:16px}
+  .wrap{padding:0 16px}
+  nav{padding-left:20px;top:10px}
+  nav .cta{font-size:13px;padding:8px 8px 8px 16px}
+  .section-title{font-size:23px;margin-top:36px}
+  .btns{flex-direction:column;align-items:stretch}
+  .o1,.o2,.o3{opacity:.4}
+}
+@media print{body{background:#fff}.orb,nav,.pop,.dlg{display:none!important}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<canvas id="confetti"></canvas>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-h"><div class="dlg-card">
+  <div class="dlg-ico"><iconify-icon icon="ph:shopping-bag-duotone"></iconify-icon></div>
+  <h3 id="dlg-h">Have you bought this?</h3>
+  <div class="dlg-name" id="dlg-name"></div>
+  <p>Only say yes once the order is placed, so nobody else buys it twice. It can't be undone from here.</p>
+  <div class="dlg-btns">
+    <button class="cta" id="dlg-yes">Yes, I've bought it <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></button>
+    <button class="btn-buy" id="dlg-no">Not yet</button>
+  </div>
+</div></div>
+<div class="pop" id="pop"><div class="pop-card"><img src="/pcbuild/dance.gif" alt=""><b>Thank you!</b><span id="pop-sub"></span></div></div>
+
+<nav>
+  <div class="logo">Ilan's <span>birthday</span></div>
+  <a class="cta" href="https://uk.pcpartpicker.com/list/mdpdJw" target="_blank" rel="noopener">Full parts list <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
+</nav>
+
+<header class="hero">
+  <div class="badge glass"><iconify-icon icon="ph:cake-duotone" style="font-size:17px;color:#ff9bc8"></iconify-icon> It's my birthday</div>
+  <h1>Ilan's <span>birthday list.</span></h1>
+  <p>It's my birthday soon! I am saving up to build a PC! I made this handy website so that I can get collections! There are links to buy the parts and if you decide to get one for me, just tap the 'I've bought this' button and it will cross it out for everyone so nobody else buys the same thing. If you don't want to buy something, you can still chip in using the link at the bottom of the page.</p>
+</header>
+
+<main class="wrap">
+  <div class="summary glass">
+    <div><div class="sum-n"><span id="n">0</span> <small>of <span id="t">9</span></small></div><div class="sum-l">parts bought</div></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="sum-r"><b id="left">£0.00</b><div class="sum-l">still to buy</div></div>
+  </div>
+  <div class="msg" id="msg"></div>
+
+
+  <h2 class="section-title">The parts</h2>
+  <div class="list" id="list"></div>
+
+  <div class="pot" style="margin:0 0 24px">
+    <div class="ico"><iconify-icon icon="ph:piggy-bank-duotone"></iconify-icon></div>
+    <div class="pot-t"><b>Rather chip in some money?</b><span>Pay into the shared pot and I'll put it towards the parts that are left.</span></div>
+    <a class="cta" href="https://pay.collctiv.com/me-8414" target="_blank" rel="noopener">Pay into the pot <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
+  </div>
+</main>
+
+<footer>Prices include shipping and taxes where listed, so they may shift a little.<br>Parts list from PCPartPicker<span class="blink">_</span></footer>
+
+<script>
+const SB_URL = 'https://zbdlyuvjrpqlqscjsbhs.supabase.co';
+const SB_KEY = 'sb_publishable_DtPmnjdq9UpSsuVTCSm1jA_F3itXPbB';
+const H = {apikey: SB_KEY};
+// ADD YOUR LINKS HERE: paste the product page for each part between the quotes.
+// Anything left empty falls back to the PCPartPicker list.
+const LIST = 'https://uk.pcpartpicker.com/list/mdpdJw';
+const URLS = {
+  cpu:    'https://uk.webuy.com/product-detail?id=scpuamd5900x',
+  cooler: 'https://www.amazon.co.uk/dp/B0BR8S1QG5',
+  mobo:   'https://www.cclonline.com/90mb19u0-m0eay0-asus-tuf-gaming-b550-plus-wifi-ii-atx-motherboard-for-amd-am4-cpus/',
+  ssd1:   'https://uk.webuy.com/product-detail?id=sssdsamsm961512gb',
+  ssd2:   'https://uk.webuy.com/product-detail?id=sssdsamsm961512gb',
+  gpu:    '',
+  case:   'https://www.amazon.co.uk/dp/B0DJC85TFY',
+  kb:     'https://www.amazon.co.uk/dp/B0FSLTXBD5',
+  ram1:   'https://uk.webuy.com/product-detail?id=smem16g32002',
+  ram2:   'https://uk.webuy.com/product-detail?id=smem16g32002'
+};
+const PARTS = [
+  {id:'kb',   cat:'Keyboard',     name:'MSI Forge GK320 UK keyboard, red switches',           price:19.99,  icon:'ph:keyboard-duotone',     until:'2026-11-30', url:LIST},
+  {id:'cpu',   cat:'Processor',    name:'AMD Ryzen 9 5900X 3.7 GHz 12-core',                  price:200.00, icon:'ph:cpu-duotone',url:LIST},
+  {id:'cooler',cat:'CPU cooler',   name:'Thermalright Phantom Spirit 120 SE ARGB',          price:35.72,  icon:'ph:fan-duotone',url:LIST},
+  {id:'mobo', note:'Sale price',  cat:'Motherboard',  name:'Asus TUF Gaming B550-Plus WiFi II (ATX, AM4)',        price:109.99, icon:'ph:circuitry-duotone',url:LIST},
+  {id:'ssd1',  cat:'Storage 1 of 2',name:'Samsung SM961 512 GB M.2 NVMe SSD',                  price:50.00,  icon:'ph:hard-drive-duotone',url:LIST},
+  {id:'ssd2',  cat:'Storage 2 of 2',name:'Samsung SM961 512 GB M.2 NVMe SSD',                  price:50.00,  icon:'ph:hard-drive-duotone',url:LIST},
+  {id:'gpu',   cat:'Graphics card',name:'Sapphire NITRO+ Radeon RX 580 8 GB',            price:70.00, icon:'ph:monitor-duotone',url:LIST},
+  {id:'case',  cat:'Case',         name:'GameMax Time Bandit, tempered glass, 3 PWM ARGB fans',price:34.97,  icon:'ph:desktop-tower-duotone',url:LIST},
+  {id:'ram1',  cat:'Memory 1 of 2',name:'16 GB DDR4 RAM stick',                                price:58.00,  icon:'ph:memory-duotone',url:LIST},
+  {id:'ram2',  cat:'Memory 2 of 2',name:'16 GB DDR4 RAM stick',                                price:58.00,  icon:'ph:memory-duotone',url:LIST}
+];
+PARTS.sort((a,b)=>a.price-b.price); // cheapest first
+const dealNote=p=>{
+  if(p.until){const end=new Date(p.until+'T23:59:59');return Date.now()<=end?'Deal ends 30 Nov':'Deal may have ended';}
+  return p.note||'';
+};
+const $=s=>document.querySelector(s);
+const gbp=n=>'£'+n.toFixed(2);
+const bought=new Set();
+const msg=(t,info)=>{const m=$('#msg');m.textContent=t||'';m.className='msg'+(t?' visible':'')+(info?' info':'');};
+
+function render(){
+  const list=$('#list');
+  if(!list.children.length){
+    list.innerHTML=PARTS.map((p,i)=>`
+      <div class="part glass" id="p-${p.id}" style="--i:${i}">
+        <div class="ico"><iconify-icon icon="${p.icon}"></iconify-icon></div>
+        <div><div class="cat">${p.cat}${dealNote(p)?`<span class="sale">${dealNote(p)}</span>`:''}</div><div class="name">${p.name}</div></div>
+        <div class="price">${gbp(p.price)}</div>
+        <div class="btns">
+          <a class="cta" href="${URLS[p.id]||LIST}" target="_blank" rel="noopener">Get the part <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
+          <button class="btn-buy" data-id="${p.id}">I've bought this</button>
+          <span class="chip ok done-tag"><iconify-icon icon="ph:check-circle-bold"></iconify-icon> Purchased</span>
+        </div>
+      </div>`).join('');
+  }
+  let left=0;
+  PARTS.forEach(p=>{
+    const done=bought.has(p.id);
+    $('#p-'+p.id).classList.toggle('bought',done);
+    if(!done)left+=p.price;
+  });
+  $('#n').textContent=bought.size;$('#t').textContent=PARTS.length;
+  $('#bar').style.width=(bought.size/PARTS.length*100)+'%';
+  $('#left').textContent=gbp(left);
+}
+
+const cv=$('#confetti'),cx=cv.getContext('2d');let bits=[],raf=0;
+function fit(){const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0);}
+fit();addEventListener('resize',fit);
+function confetti(x,y){
+  const cols=['#8b6cff','#b79bff','#ff5fa2','#3de0ff','#f4f1ff','#5df0b8'];
+  for(let i=0;i<150;i++){
+    const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.1,v=7+Math.random()*10;
+    bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:6+Math.random()*7,h:4+Math.random()*6,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],life:1,round:Math.random()<.25});
+  }
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  bits=bits.filter(p=>p.life>0&&p.y<innerHeight+30);
+  bits.forEach(p=>{
+    p.vy+=.35;p.vx*=.99;p.vy*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life-=.007;
+    cx.save();cx.globalAlpha=Math.min(1,p.life*2);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;
+    if(p.round){cx.beginPath();cx.arc(0,0,p.w/2.4,0,6.28);cx.fill();}else cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+    cx.restore();
+  });
+  raf=bits.length?requestAnimationFrame(tick):0;
+  if(!raf)cx.clearRect(0,0,innerWidth,innerHeight);
+}
+function ask(name){
+  return new Promise(res=>{
+    const d=$('#dlg'),yes=$('#dlg-yes'),no=$('#dlg-no');
+    $('#dlg-name').textContent=name;d.classList.add('show');no.focus();
+    const done=v=>{d.classList.remove('show');yes.onclick=no.onclick=d.onclick=null;document.removeEventListener('keydown',key);res(v);};
+    const key=e=>{if(e.key==='Escape')done(false);};
+    document.addEventListener('keydown',key);
+    yes.onclick=()=>done(true);no.onclick=()=>done(false);
+    d.onclick=e=>{if(e.target===d)done(false);};
+  });
+}
+let popT;
+new Image().src='/pcbuild/dance.gif';
+function thank(name){
+  $('#pop-sub').textContent=name;$('#pop').classList.add('show');
+  clearTimeout(popT);popT=setTimeout(()=>$('#pop').classList.remove('show'),5000);
+}
+$('#pop').addEventListener('click',()=>{clearTimeout(popT);$('#pop').classList.remove('show');});
+
+async function load(){
+  msg("Loading what's already been bought…",true);
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/purchased?select=id',{headers:H});
+    if(!r.ok)throw 0;
+    (await r.json()).forEach(row=>bought.add(row.id));
+    msg('');
+  }catch(e){msg("Couldn't load the latest purchases. Try refreshing in a minute.");}
+  render();
+}
+
+$('#list').addEventListener('click',async e=>{
+  const b=e.target.closest('.btn-buy');if(!b)return;
+  const id=b.dataset.id,p=PARTS.find(x=>x.id===id);
+  if(!(await ask(p.name)))return;
+  const br=b.getBoundingClientRect(),cxp=br.left+br.width/2,cyp=br.top+br.height/2;
+  b.disabled=true;bought.add(id);render();
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/purchased',{method:'POST',headers:{...H,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id})});
+    if(!r.ok&&r.status!==409){const t=await r.text();throw new Error(r.status+' '+t);}msg('');confetti(cxp,cyp);thank(p.name);
+  }catch(err){bought.delete(id);b.disabled=false;render();console.error(err);msg("That didn't save, so the part is still on the list. ("+(err.message||'network error').slice(0,160)+")");}
+});
+
+render();load();
+setTimeout(()=>confetti(innerWidth/2,innerHeight*.45),500);
+
+</script>
+</body>
+</html>

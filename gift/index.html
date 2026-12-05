@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Delivery</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      overflow: hidden;
+    }
+
+    /* Initial Christmas popup */
+    .popup-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.85);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .popup-backdrop.hidden {
+      display: none;
+    }
+    .popup-box {
+      max-width: 420px;
+      width: 100%;
+      background: #14532d;
+      border: 2px solid #eab308;
+      border-radius: 14px;
+      padding: 2rem;
+      text-align: center;
+      color: #fefce8;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
+      animation: popIn 0.22s ease-out;
+    }
+    .popup-badge {
+      display: inline-block;
+      background: #b91c1c;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    .popup-message {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 0 0 1.4rem;
+      line-height: 1.35;
+    }
+    button {
+      background: #eab308;
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 0.85rem 1.4rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    button:hover:not(:disabled) {
+      background: #ca8a04;
+    }
+    button:disabled {
+      background: #64748b;
+      color: #e2e8f0;
+      cursor: not-allowed;
+      opacity: 0.8;
+    }
+
+    /* Viewport-sized video layer with no controls or click interactions */
+    #prank-video {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #000;
+      z-index: 9990;
+      pointer-events: none;
+      user-select: none;
+    }
+    #prank-video.active {
+      display: block;
+    }
+
+    /* Hide native browser video controls in WebKit/Blink just in case */
+    #prank-video::-webkit-media-controls,
+    #prank-video::-webkit-media-controls-enclosure {
+      display: none !important;
+    }
+
+    /* "Haha you got rickrolled" banner */
+    .reveal-banner {
+      display: none;
+      position: fixed;
+      top: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.82);
+      border: 2px solid #eab308;
+      color: #fefce8;
+      padding: 0.85rem 1.75rem;
+      border-radius: 999px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      z-index: 9995;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .reveal-banner.active {
+      display: block;
+      animation: bannerIn 0.25s ease-out;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    @keyframes bannerIn {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -12px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="popup-backdrop" id="christmas-popup" role="dialog" aria-modal="true" aria-labelledby="popup-text">
+    <div class="popup-box">
+      <div class="popup-badge">Season's Greetings</div>
+      <p class="popup-message" id="popup-text">This is a Christmas present for you!</p>
+      <button id="ok-btn" type="button" disabled>OK (2s)</button>
+    </div>
+  </div>
+
+  <video id="prank-video" src="video.webm" type="video/webm" preload="auto" loop playsinline disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback"></video>
+
+  <div class="reveal-banner" id="reveal-banner">Haha you got rickrolled</div>
+
+  <script>
+    const okBtn = document.getElementById("ok-btn");
+    const popup = document.getElementById("christmas-popup");
+    const video = document.getElementById("prank-video");
+    const revealBanner = document.getElementById("reveal-banner");
+
+    // Disable right-click menu on the page
+    document.addEventListener("contextmenu", (e) => e.preventDefault());
+
+    // 2-second countdown before OK becomes clickable
+    let remainingSeconds = 2;
+    const countdownTimer = setInterval(() => {
+      remainingSeconds -= 1;
+      if (remainingSeconds > 0) {
+        okBtn.textContent = `OK (${remainingSeconds}s)`;
+      } else {
+        clearInterval(countdownTimer);
+        okBtn.disabled = false;
+        okBtn.textContent = "OK";
+      }
+    }, 1000);
+
+    okBtn.addEventListener("click", async () => {
+      if (okBtn.disabled) return;
+
+      popup.classList.add("hidden");
+      video.classList.add("active");
+      revealBanner.classList.add("active");
+
+      video.controls = false;
+      video.muted = false;
+      video.volume = 1.0;
+
+      try {
+        await video.play();
+      } catch (err) {
+        video.play().catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>

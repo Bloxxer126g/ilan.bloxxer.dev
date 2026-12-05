@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countdown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0c1104;--card:#161d09;--card2:#1e2810;--ink:#f0f7e2;--ink2:#dbe9c0;--mut:#9aa882;--line:#2c3a18;
+  --blue:#a3e635;--blue-soft:#26340d;--teal:#a3e635;--amber:#f5b94a;--coral:#ff7075;--onacc:#0f1a02;--accHi:#c2f26b;
+  --disp:'Sora','Public Sans',system-ui,sans-serif;--body:'Public Sans',system-ui,sans-serif;
+  --r:28px;
+}
+html{background:var(--bg);color-scheme:dark}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);min-height:100vh;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){*{cursor:none!important}}
+
+/* cursor */
+#cursor-outer{position:fixed;pointer-events:none;z-index:99999;width:8px;height:8px;border-radius:50%;background:var(--blue);transform:translate(-50%,-50%);transition:width .2s,height .2s,border-radius .2s,background .15s}
+body.cg #cursor-outer{background:var(--onacc)}
+body.ct #cursor-outer{width:3px;height:26px;border-radius:2px}
+body.cd #cursor-outer{width:5px;height:5px}
+.ripple{position:fixed;pointer-events:none;z-index:99998;width:14px;height:14px;border:1.5px solid var(--blue);border-radius:50%;margin:-7px 0 0 -7px;animation:rip .75s ease-out forwards}
+@keyframes rip{from{transform:scale(1);opacity:.9}to{transform:scale(6);opacity:0}}
+@media(hover:none){#cursor-outer{display:none}input{font-size:16px!important}}
+
+/* nav */
+nav{position:sticky;top:14px;z-index:100;max-width:1120px;margin:14px auto 0;padding:8px 8px 8px 24px;display:flex;align-items:center;justify-content:space-between;background:rgba(22,29,9,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;width:calc(100% - 32px)}
+.logo{font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:-.3px}
+.logo span{color:var(--blue)}
+.nav-right{display:flex;align-items:center;gap:6px}
+.nav-right a{font-size:14px;font-weight:500;color:var(--mut);padding:10px 18px;border-radius:999px}
+.nav-right a.cta{background:var(--blue);color:var(--onacc);display:flex;align-items:center;gap:10px;padding:10px 10px 10px 20px}
+.nav-right a.cta:hover{background:var(--accHi);color:var(--onacc)}
+.arr{width:26px;height:26px;border-radius:50%;background:var(--onacc);color:var(--blue);display:grid;place-items:center;font-size:13px}
+
+/* hero */
+.hero{max-width:1120px;margin:0 auto;padding:72px 24px 40px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;font-size:13px;font-weight:500;color:var(--mut);margin-bottom:26px}
+.badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(163,230,53,.2);animation:blink 1.2s infinite}
+.hero h1{font-family:var(--disp);font-weight:700;font-size:clamp(44px,8vw,96px);line-height:1;letter-spacing:-.045em;max-width:12ch;text-wrap:balance}
+.hero h1 span{color:var(--blue)}
+.hero p{margin-top:24px;max-width:54ch;color:var(--mut);font-size:17px;line-height:1.6}
+
+/* form panel */
+.planner{max-width:1120px;margin:0 auto;padding:0 24px}
+.planner-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px 40px}
+.planner-card.one{grid-template-columns:1fr}
+.card-title{grid-column:1/-1;font-family:var(--disp);font-weight:600;font-size:20px;letter-spacing:-.02em}
+.form-row{position:relative}
+.form-row label{font-size:13px;font-weight:500;color:var(--mut);display:block;margin-bottom:8px}
+.form-row .hint{font-size:12px;color:var(--mut);margin-top:8px}
+input[type=text],input[type=datetime-local]{width:100%;background:var(--bg);border:1.5px solid transparent;border-radius:16px;color:var(--ink);font:500 16px var(--body);padding:15px 18px;outline:none;transition:border-color .15s,background .15s}
+input[type=text]:focus,input[type=datetime-local]:focus{border-color:var(--blue);background:#11170a}
+input::placeholder{color:#9aa6b6}
+.dt-grid{display:grid;grid-template-columns:1fr 130px;gap:12px}
+.input-wrap{position:relative}
+.date-display{cursor:pointer}
+/* calendar */
+.calendar-pop{position:absolute;top:calc(100% + 8px);left:0;z-index:300;background:#141b08;border:1px solid var(--line);border-radius:22px;width:min(300px,calc(100vw - 64px));padding:16px;display:none;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.calendar-pop.open{display:block}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-nav,.cal-today-btn{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .2s,color .2s,border-color .2s}
+.cal-nav{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card2);color:var(--ink);font-size:18px;user-select:none}
+.cal-nav:hover{background:var(--blue);color:var(--onacc);transform:translateY(-2px)}
+.cal-title{font-family:var(--disp);font-size:15px;font-weight:600}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-dow{font-size:12px;color:var(--mut);text-align:center;padding:4px 0 8px}
+.cal-day{aspect-ratio:1/1;display:grid;place-items:center;font-size:13px;color:var(--ink2);border-radius:12px;border:1.5px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.cal-day:not(.cal-day-empty):hover{background:var(--blue-soft);color:var(--blue)}
+.cal-day-dim{color:var(--mut);opacity:.5}
+.cal-day-empty{cursor:default}
+.cal-day-past{opacity:.28}
+.cal-day.cal-day-past:hover{background:transparent!important;color:var(--ink2)!important}
+.cal-day-today{border-color:var(--amber);color:var(--amber)}
+.cal-day-selected,.cal-day-selected:hover{background:var(--blue)!important;border-color:var(--blue);color:var(--onacc)!important;font-weight:600}
+.cal-foot{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);text-align:center}
+.cal-today-btn{font-size:13px;font-weight:600;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:8px 18px}
+.cal-today-btn:hover{color:var(--blue);border-color:var(--blue);transform:translateY(-2px)}
+.btn-plan{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;background:var(--blue);color:var(--onacc);font:600 16px var(--disp);border-radius:999px;padding:10px 10px 10px 30px}
+.btn-plan .arr{width:44px;height:44px;font-size:18px}
+.btn-plan:hover{background:var(--accHi)}
+.btn-plan:disabled{opacity:.6;pointer-events:none}
+.copy-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.btn-copy{display:flex;align-items:center;gap:10px;background:var(--blue);color:var(--onacc);font:600 15px var(--disp);border-radius:999px;padding:8px 8px 8px 24px}
+.btn-copy .arr{width:34px;height:34px;font-size:15px}
+.btn-copy:hover{background:var(--accHi)}
+.error-state{background:#2a1215;border:1px solid #5a2327;border-radius:20px;padding:16px 22px;margin-top:20px}
+.error-state p{font-size:14px;color:#ff8a8e;overflow-wrap:anywhere}
+
+/* result */
+.results{max-width:1120px;margin:0 auto;padding:56px 24px 40px}
+.status-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.place-name{font-family:var(--disp);font-size:clamp(30px,5vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1.05;overflow-wrap:anywhere}
+.place-name small{display:block;font:400 15px var(--body);letter-spacing:0;color:var(--mut);margin-top:8px}
+.chip{font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;color:var(--blue);background:#26340d;white-space:nowrap}
+.chip.snap{color:#f5c36b;background:#3a2a0a}
+
+.now-card{background:#2f4210;color:#fff;border-radius:36px;overflow:hidden;position:relative}
+.now-card::before{content:'';position:absolute;width:520px;height:520px;right:-160px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(163,230,53,.38),transparent 65%);pointer-events:none}
+.units{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.1);position:relative}
+.stat{background:#263609;padding:44px 12px 38px;text-align:center}
+.unit-val{font-family:var(--disp);font-size:clamp(40px,8vw,96px);font-weight:700;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.stat-label{font-size:13px;color:#a9bb86;margin-top:14px}
+.over{position:relative;padding:72px 32px;text-align:center}
+.over h2{font-family:var(--disp);font-size:clamp(40px,8vw,96px);font-weight:700;letter-spacing:-.05em;line-height:1}
+.share{margin-top:24px}
+
+.gone{max-width:1120px;margin:0 auto;padding:0 24px}
+
+footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);line-height:1.8}
+.bmc{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 18px;border-radius:999px;background:var(--blue);color:var(--onacc);font-family:var(--disp);font-weight:600;font-size:13px;line-height:1;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .2s,box-shadow .3s}
+.bmc:hover{background:var(--accHi);transform:translateY(-3px) scale(1.04);box-shadow:0 10px 24px rgba(163,230,53,.35)}
+.bmc:active{transform:scale(.97)}
+.blink{animation:blink 1.2s infinite;display:inline-block}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* hovers */
+.nav-right a.cta,.btn-plan,.btn-copy,.nav-right a{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .2s,color .2s}
+.arr{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nav-right a.cta:hover,.btn-plan:hover,.btn-copy:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(163,230,53,.4)}
+.nav-right a.cta:active,.btn-plan:active,.btn-copy:active{transform:translateY(0) scale(.97);box-shadow:none}
+.nav-right a.cta:hover .arr,.btn-plan:hover .arr,.btn-copy:hover .arr{transform:translateX(5px) rotate(-45deg) scale(1.12)}
+.nav-right a:not(.cta):hover{transform:translateY(-2px);color:var(--ink);background:var(--card2)}
+
+/* discord */
+.discord-fab{position:fixed;bottom:24px;right:24px;width:54px;height:54px;display:grid;place-items:center;background:var(--blue);color:var(--onacc);border-radius:50%;z-index:500;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .2s}
+.discord-fab:hover{background:var(--accHi);transform:translateY(-6px) scale(1.12) rotate(-8deg);box-shadow:0 14px 30px rgba(163,230,53,.45)}
+.discord-fab:active{transform:scale(.95)}
+
+@media(max-width:860px){.planner-card{grid-template-columns:1fr}}
+@media(max-width:520px){
+  .hero{padding-top:48px}
+  .nav-right a:not(.cta){display:none}
+  .planner-card{padding:22px}
+  .units{grid-template-columns:repeat(2,1fr)}
+  .stat{padding:30px 12px 26px}
+  .copy-row{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{body{background:#fff}#cursor-outer,nav,.discord-fab{display:none!important}}
+</style>
+<script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
+</head>
+<body>
+<div id="cursor-outer"></div>
+
+<nav>
+  <a class="logo" href="./">count<span>down</span></a>
+  <div class="nav-right">
+    <a class="cta" href="./">New countdown <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
+  </div>
+</nav>
+
+<!-- Create view -->
+<main id="home" hidden>
+  <section class="hero">
+    <div class="badge">Free to share</div>
+    <h1>Count it <span>down.</span></h1>
+    <p>Name your event, pick the moment, and get a link anyone can open.</p>
+  </section>
+  <section class="planner">
+    <div class="planner-card">
+      <div class="card-title">Make a countdown</div>
+      <div class="form-row">
+        <label for="name">Event name</label>
+        <input type="text" id="name" maxlength="80" placeholder="Summer holiday" autocomplete="off">
+        <div class="hint" id="count">0 / 80</div>
+      </div>
+      <div class="form-row">
+        <label for="when-date">Date and time</label>
+        <div class="dt-grid">
+          <div class="input-wrap">
+            <input type="text" id="when-date" class="date-display" placeholder="DD/MM/YY" readonly autocomplete="off">
+            <div class="calendar-pop" id="cal-pop">
+              <div class="cal-head">
+                <div class="cal-nav" id="cal-prev"><iconify-icon icon="ph:caret-left-bold"></iconify-icon></div>
+                <div class="cal-title" id="cal-title"></div>
+                <div class="cal-nav" id="cal-next"><iconify-icon icon="ph:caret-right-bold"></iconify-icon></div>
+              </div>
+              <div class="cal-grid" id="cal-grid"></div>
+              <div class="cal-foot">
+                <button type="button" class="cal-today-btn" id="cal-today-btn">Today</button>
+              </div>
+            </div>
+          </div>
+          <input type="text" id="when-time" placeholder="HH:MM" maxlength="5" inputmode="numeric" autocomplete="off" aria-label="Time">
+        </div>
+        <div class="hint">In your own time zone. Everyone who opens the link sees it in theirs.</div>
+      </div>
+      <button class="btn-plan" id="create">Create countdown <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></button>
+    </div>
+    <div class="error-state" id="home-error" hidden><p></p></div>
+  </section>
+</main>
+
+<!-- Countdown view -->
+<main id="view" hidden>
+  <section class="results">
+    <div class="status-row">
+      <h1 class="place-name"><span id="ev-name"></span><small id="ev-date"></small></h1>
+      <span class="chip" id="chip">Counting down</span>
+    </div>
+
+    <div class="now-card">
+      <div class="units" id="units">
+        <div class="stat"><div class="unit-val" id="u-d">0</div><div class="stat-label">days</div></div>
+        <div class="stat"><div class="unit-val" id="u-h">00</div><div class="stat-label">hours</div></div>
+        <div class="stat"><div class="unit-val" id="u-m">00</div><div class="stat-label">minutes</div></div>
+        <div class="stat"><div class="unit-val" id="u-s">00</div><div class="stat-label">seconds</div></div>
+      </div>
+      <div class="over" id="over" hidden>
+        <h2>It’s time.</h2>
+      </div>
+    </div>
+
+    <div class="planner-card one share">
+      <div class="card-title">Share this countdown</div>
+      <div class="copy-row">
+        <input type="text" id="link" readonly>
+        <button class="btn-copy" id="copy">Copy link <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Missing / expired view -->
+<main id="gone" hidden>
+  <section class="hero">
+    <div class="badge">Ended</div>
+    <h1>All <span>done.</span></h1>
+    <p>This countdown has ended, or the link isn’t right.</p>
+  </section>
+  <section class="gone">
+    <a class="btn-plan" href="./" style="max-width:420px">Make a new one <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
+  </section>
+</main>
+
+<div class="planner" id="fatal" hidden><div class="error-state"><p></p></div></div>
+
+<footer>Make as many as you like<span class="blink">_</span>
+  <br>
+  <a href="https://buymeacoffee.com/ilan.bloxxer.dev" target="_blank" rel="noopener" class="bmc" aria-label="Buy me a coffee">
+    <iconify-icon icon="ph:coffee-bold" width="16" height="16"></iconify-icon> Buy me a coffee
+  </a>
+</footer>
+
+<a href="https://discord.gg/vfW7kdccHK" target="_blank" rel="noopener" class="discord-fab" title="Join the Discord" aria-label="Join the Discord">
+  <iconify-icon icon="simple-icons:discord" width="24" height="24"></iconify-icon>
+</a>
+
+<script>
+/* ---- Config: paste your own from Supabase > Project Settings > API ---- */
+const SUPABASE_URL = 'https://wvnmjlvriegitqwvhgdx.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_ELwIqfnxttoGKSn8pePw7Q_506NioZI';
+/* ----------------------------------------------------------------------- */
+
+const $ = s => document.querySelector(s);
+const HOUR = 3600000;
+const NAME_MAX = 80; // the database enforces the same limit, so editing this in the browser does nothing
+
+async function rpc(fn, args) {
+  if (SUPABASE_URL.includes('YOUR-PROJECT')) throw new Error('Add your Supabase URL and key at the top of the script.');
+  const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
+    method: 'POST',
+    headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify(args)
+  });
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((j && j.message) || 'Something went wrong. Try again.');
+  return j;
+}
+
+function show(id) {
+  ['home', 'view', 'gone'].forEach(k => $('#' + k).hidden = k !== id);
+}
+function fatal(msg) {
+  ['home', 'view', 'gone'].forEach(k => $('#' + k).hidden = true);
+  $('#fatal').hidden = false;
+  $('#fatal p').textContent = msg;
+}
+const pad = n => String(n).padStart(2, '0');
+
+/* ---------- Create ---------- */
+function initHome() {
+  show('home');
+  const err = $('#home-error');
+  const nameEl = $('#name'), count = $('#count'), MAX = NAME_MAX;
+  nameEl.addEventListener('input', () => {
+    const n = nameEl.value.length;
+    count.textContent = n + ' / ' + MAX;
+    count.style.color = n >= MAX - 10 ? 'var(--amber)' : '';
+  });
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const DOWS = ['Mo','Tu','We','Th','Fr','Sa','Su'];
+  const dateInp = $('#when-date'), timeInp = $('#when-time'), pop = $('#cal-pop');
+  let selected = null; // chosen day, or null until one is picked
+  const t0 = new Date();
+  let viewY = t0.getFullYear(), viewM = t0.getMonth();
+  const same = (a, b) => !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  const fmt = d => pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + String(d.getFullYear()).slice(-2);
+
+  function cell(num, date, dim) {
+    const el = document.createElement('div');
+    el.className = 'cal-day' + (dim ? ' cal-day-dim' : '');
+    el.textContent = num;
+    if (same(date, new Date())) el.classList.add('cal-day-today');
+    if (same(date, selected)) el.classList.add('cal-day-selected');
+    const startToday = new Date(); startToday.setHours(0, 0, 0, 0);
+    if (date < startToday) { el.classList.add('cal-day-past'); return el; } // earlier days can't be picked
+    el.addEventListener('click', () => {
+      selected = date;
+      viewY = date.getFullYear(); viewM = date.getMonth();
+      dateInp.value = fmt(date);
+      render();
+      pop.classList.remove('open');
+    });
+    return el;
+  }
+  function render() {
+    $('#cal-title').textContent = MONTHS[viewM] + ' ' + viewY;
+    const grid = $('#cal-grid');
+    grid.innerHTML = '';
+    DOWS.forEach(n => { const d = document.createElement('div'); d.className = 'cal-dow'; d.textContent = n; grid.appendChild(d); });
+    const offset = (new Date(viewY, viewM, 1).getDay() + 6) % 7; // Monday first
+    const inMonth = new Date(viewY, viewM + 1, 0).getDate();
+    const inPrev = new Date(viewY, viewM, 0).getDate();
+    let used = 0;
+    for (let i = 0; i < offset; i++) {
+      const n = inPrev - offset + 1 + i;
+      grid.appendChild(cell(n, new Date(viewY, viewM - 1, n), true)); used++;
+    }
+    for (let d = 1; d <= inMonth; d++) { grid.appendChild(cell(d, new Date(viewY, viewM, d), false)); used++; }
+    const trailing = used % 7 ? 7 - used % 7 : 0;
+    for (let n = 1; n <= trailing; n++) grid.appendChild(cell(n, new Date(viewY, viewM + 1, n), true));
+  }
+  dateInp.addEventListener('click', () => {
+    if (pop.classList.contains('open')) pop.classList.remove('open');
+    else { pop.classList.add('open'); render(); }
+  });
+  $('#cal-prev').addEventListener('click', () => { viewM--; if (viewM < 0) { viewM = 11; viewY--; } render(); });
+  $('#cal-next').addEventListener('click', () => { viewM++; if (viewM > 11) { viewM = 0; viewY++; } render(); });
+  $('#cal-today-btn').addEventListener('click', () => {
+    selected = new Date();
+    viewY = selected.getFullYear(); viewM = selected.getMonth();
+    dateInp.value = fmt(selected);
+    render();
+    pop.classList.remove('open');
+  });
+  document.addEventListener('click', e => {
+    if (!pop.contains(e.target) && e.target !== dateInp) pop.classList.remove('open');
+  });
+
+  // time: auto-formats as HH:MM
+  timeInp.addEventListener('input', () => {
+    const digits = timeInp.value.replace(/\D/g, '').slice(0, 4);
+    timeInp.value = digits.length > 2 ? digits.slice(0, 2) + ':' + digits.slice(2) : digits;
+  });
+  timeInp.addEventListener('blur', () => {
+    let digits = timeInp.value.replace(/\D/g, '');
+    if (!digits.length) return;
+    digits = digits.padEnd(4, '0').slice(0, 4);
+    let hh = parseInt(digits.slice(0, 2), 10), mm = parseInt(digits.slice(2, 4), 10);
+    if (isNaN(hh) || hh > 23) hh = 0;
+    if (isNaN(mm) || mm > 59) mm = 0;
+    timeInp.value = pad(hh) + ':' + pad(mm);
+  });
+
+  $('#create').addEventListener('click', async () => {
+    err.hidden = true;
+    const name = $('#name').value.trim();
+    if (!name) return showErr('Give your event a name.');
+    if (name.length > NAME_MAX) return showErr('The name can be up to ' + NAME_MAX + ' characters.');
+    if (!selected) return showErr('Pick a date.');
+    const digits = timeInp.value.replace(/\D/g, '');
+    if (digits.length < 4) return showErr('Enter a time, like 18:30.');
+    const hh = +digits.slice(0, 2), mm = +digits.slice(2, 4);
+    if (hh > 23 || mm > 59) return showErr('Enter a valid time, like 18:30.');
+    const d = new Date(selected.getFullYear(), selected.getMonth(), selected.getDate(), hh, mm);
+    if (isNaN(d) || d.getTime() <= Date.now()) return showErr('Pick a time in the future.');
+    const btn = $('#create');
+    btn.disabled = true;
+    try {
+      const id = await rpc('create_countdown', { p_name: name, p_event_at: d.toISOString() });
+      location.href = location.pathname + '?c=' + encodeURIComponent(id);
+    } catch (e) {
+      btn.disabled = false;
+      showErr(e.message);
+    }
+  });
+  function showErr(m) { err.hidden = false; err.querySelector('p').textContent = m; }
+}
+
+/* ---------- View ---------- */
+async function initView(id) {
+  if (!/^[a-z0-9]{4,16}$/i.test(id)) return show('gone');
+  let row;
+  try {
+    const res = await rpc('get_countdown', { p_id: id });
+    row = res && res[0];
+  } catch (e) { return fatal(e.message); }
+  if (!row) return show('gone');
+
+  const ev = new Date(row.event_at).getTime();
+  const offset = new Date(row.server_now).getTime() - Date.now(); // corrects a wrong device clock
+  $('#ev-name').textContent = row.name;
+  $('#ev-date').textContent = new Date(ev).toLocaleString(undefined, {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+    hour: '2-digit', minute: '2-digit', timeZoneName: 'short'
+  });
+  $('#link').value = location.origin + location.pathname + '?c=' + encodeURIComponent(id);
+  show('view');
+
+  $('#copy').addEventListener('click', async () => {
+    const b = $('#copy');
+    try { await navigator.clipboard.writeText($('#link').value); }
+    catch { $('#link').select(); document.execCommand('copy'); }
+    b.firstChild.textContent = 'Copied ';
+    setTimeout(() => b.firstChild.textContent = 'Copy link ', 1600);
+  });
+
+  const timer = setInterval(tick, 250);
+  tick();
+
+  function tick() {
+    const now = Date.now() + offset;
+    const left = ev - now;
+    if (left > 0) {
+      const s = Math.floor(left / 1000);
+      $('#u-d').textContent = Math.floor(s / 86400);
+      $('#u-h').textContent = pad(Math.floor(s % 86400 / 3600));
+      $('#u-m').textContent = pad(Math.floor(s % 3600 / 60));
+      $('#u-s').textContent = pad(s % 60);
+      document.title = row.name + ' · ' + Math.floor(s / 86400) + 'd ' + pad(Math.floor(s % 86400 / 3600)) + ':' + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60);
+    } else if (now - ev < HOUR) {
+      $('#units').hidden = true;
+      $('#over').hidden = false;
+      const c = $('#chip');
+      c.textContent = 'Happening now';
+      c.classList.add('snap');
+      document.title = row.name + ' · It’s time';
+    } else {
+      clearInterval(timer);
+      document.title = 'Countdown';
+      show('gone');
+    }
+  }
+}
+
+/* ---------- Start ---------- */
+const id = new URLSearchParams(location.search).get('c');
+id ? initView(id) : initHome();
+
+/* ---------- Cursor ---------- */
+(function () {
+  const o = $('#cursor-outer');
+  document.addEventListener('mousemove', e => { o.style.left = e.clientX + 'px'; o.style.top = e.clientY + 'px'; });
+  const GREEN = 'a.cta,.btn-plan,.btn-copy,.discord-fab,.cal-day-selected,.cal-nav:hover';
+  document.addEventListener('mouseover', e => {
+    document.body.classList.toggle('cg', !!e.target.closest(GREEN));
+    if (e.target.closest('input')) document.body.classList.add('ct');
+  });
+  document.addEventListener('mouseout', e => { if (e.target.closest('input')) document.body.classList.remove('ct'); });
+  document.addEventListener('mouseleave', () => document.body.classList.remove('cg'));
+  document.addEventListener('mousedown', e => {
+    document.body.classList.add('cd');
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    const r = document.createElement('span');
+    r.className = 'ripple';
+    r.style.left = e.clientX + 'px';
+    r.style.top = e.clientY + 'px';
+    if (e.target.closest(GREEN)) r.style.borderColor = '#0f1a02';
+    document.body.appendChild(r);
+    setTimeout(() => r.remove(), 800);
+  });
+  document.addEventListener('mouseup', () => document.body.classList.remove('cd'));
+})();
+</script>
+</body>
+</html>
