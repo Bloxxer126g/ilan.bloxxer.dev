@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F8FAFD">
+<meta name="description" content="Byte-Lab: GB to GiB, Mbps to MB/s, download time, 4K storage, RAID capacity, power cost, monitor PPI, RAM latency and copy speeds.">
+<title>BYTE-LAB — converters and calculators for PC people</title>
+<link rel="icon" href="/bloxxer-favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  color-scheme:light;
+  /* primary is rose; Google blue, yellow and green are small accents only */
+  --pri:#ff8ab5;--pri-hi:#f56a9f;--pri-c:#ffe6f0;--pri-m:#ffcfe2;--pri-deep:#a8155a;--onpri:#2a0a18;
+  --blue:#1a73e8;--blue-c:#d3e3fd;--yellow:#fbbc04;--yellow-c:#feefc3;--yellow-on:#422b00;--green:#34a853;--green-c:#ceead6;--red:#ea4335;--red-c:#fad2cf;
+  --bg:#f8fafd;--surf:#ffffff;--surf2:#eff3fa;--ink:#1f1f1f;--ink2:#3c4043;--mut:#5f6368;--line:#dadce0;
+  --disp:'Bricolage Grotesque','Figtree',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+}
+html{background:var(--bg);scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);min-height:100vh;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit}
+button{background:none;border:none;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(hover:none){input,select{font-size:16px!important}}
+.confetti{position:fixed;pointer-events:none;z-index:99999;left:0;top:0;will-change:transform,opacity}
+
+/* nav */
+nav{position:sticky;top:14px;z-index:100;max-width:1120px;margin:14px auto 0;padding:8px 8px 8px 12px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;width:calc(100% - 32px);box-shadow:0 1px 2px rgba(60,64,67,.12),0 2px 6px 2px rgba(60,64,67,.08)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo i{display:flex;gap:3px;padding:0 4px}
+.logo i b{width:10px;height:10px;border-radius:50%;transition:transform .4s var(--spring)}
+.logo i b:nth-child(1){background:var(--blue)}.logo i b:nth-child(2){background:var(--pri)}.logo i b:nth-child(3){background:var(--yellow)}.logo i b:nth-child(4){background:var(--green)}
+.logo:hover i b:nth-child(odd){transform:translateY(-5px)}.logo:hover i b:nth-child(even){transform:translateY(5px)}
+.logo span{color:var(--pri-deep)}
+.cta{display:flex;align-items:center;gap:10px;background:var(--pri);color:var(--onpri);font:700 14px var(--body);padding:10px 10px 10px 22px;border-radius:999px;transition:transform .35s var(--spring),box-shadow .3s,background .2s}
+.cta:hover{background:var(--pri-hi);transform:translateY(-3px) rotate(-1.2deg);box-shadow:0 8px 20px rgba(245,106,159,.45)}
+.cta:active{transform:scale(.96);box-shadow:none}
+.arr{width:28px;height:28px;border-radius:50%;background:var(--onpri);color:var(--pri);display:grid;place-items:center;font-size:15px;flex:none;transition:transform .45s var(--spring)}
+.cta:hover .arr{transform:translateX(4px) rotate(-45deg) scale(1.15)}
+
+/* hero */
+.hero{max-width:1120px;margin:0 auto;padding:60px 24px 36px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--yellow-c);color:var(--yellow-on);border-radius:999px;padding:7px 16px 7px 12px;font-size:13px;font-weight:600;margin-bottom:26px;position:relative;z-index:1}
+.badge::before{content:'';width:10px;height:10px;border-radius:3px;background:var(--yellow);transform:rotate(45deg);animation:rot 6s linear infinite}
+.hero h1{font-family:var(--disp);font-weight:800;font-size:clamp(46px,8.4vw,104px);line-height:1.04;letter-spacing:-.045em;max-width:12ch;position:relative;z-index:1}
+.hero h1 .w{display:inline-block;animation:wordIn .8s var(--spring) both}
+.hero h1 .w:nth-child(2){animation-delay:.12s}
+.hero h1 .w:nth-child(3){animation-delay:.24s}
+.hero h1 .htag{display:inline-block;background:var(--pri);color:var(--onpri);padding:0 .2em .06em;border-radius:.34em .34em .34em .12em;transform:rotate(-3deg);cursor:pointer;user-select:none;min-width:3em;text-align:center;transition:transform .4s var(--spring),border-radius .4s,box-shadow .3s}
+.hero h1 .htag:hover{transform:rotate(1deg) translateY(-8px) scale(1.04);border-radius:50%/60%;box-shadow:0 16px 28px rgba(168,21,90,.28)}
+.hero h1 .htag:active{transform:scale(.94)}
+.hero p{margin-top:24px;max-width:58ch;color:var(--mut);font-size:17px;line-height:1.6;position:relative;z-index:1}
+.shape{position:absolute;pointer-events:none;z-index:0;animation:float 7s ease-in-out infinite}
+.s1{width:50px;height:50px;border-radius:50%;background:var(--blue-c);top:30px;right:22%;animation-delay:-2s}
+.s2{width:34px;height:34px;background:var(--green-c);border-radius:10px;transform:rotate(20deg);top:58%;right:10%;animation-delay:-4s}
+.s3{width:64px;height:64px;background:var(--pri-m);border-radius:50% 50% 50% 8px;top:12px;right:6%;animation-delay:-1s}
+.s4{width:22px;height:22px;background:var(--yellow);border-radius:50%;top:72%;right:28%;animation-delay:-5s}
+
+/* tabs */
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--surf2);border-radius:999px;padding:5px;margin-bottom:18px}
+.tab{padding:11px 22px;border-radius:999px;font:700 14px var(--disp);color:var(--mut);transition:transform .35s var(--spring),background .2s,color .2s}
+.tab:hover{color:var(--ink);background:#fff;transform:translateY(-2px) rotate(-1deg)}
+.tab[aria-selected=true],.tab[aria-selected=true]:hover{background:var(--pri);color:var(--onpri);transform:none}
+
+/* panels */
+.panel{display:none;background:var(--surf);border:1px solid var(--line);border-radius:44px 44px 44px 16px;padding:34px;box-shadow:0 1px 2px rgba(60,64,67,.1),0 2px 8px 2px rgba(60,64,67,.06)}
+.panel.on{display:block;animation:pop .5s var(--spring) both}
+.panel h2{font-family:var(--disp);font-size:24px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
+.panel .sub{color:var(--mut);font-size:14px;margin-bottom:24px;max-width:70ch}
+.row{display:grid;gap:16px 20px}
+.row.two{grid-template-columns:1fr 1fr}
+.row.val-unit{grid-template-columns:1.3fr 1fr}
+.field label,.lbl{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-bottom:8px;padding-left:6px}
+.pair{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+input[type=text],select{width:100%;background:var(--surf2);border:2px solid transparent;border-radius:24px;color:var(--ink);font:500 18px var(--body);padding:15px 22px;outline:none;transition:border-color .15s,background .15s,border-radius .3s}
+input[type=text]{font-variant-numeric:tabular-nums}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;font-size:16px;font-weight:600;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%235f6368' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 20px center}
+input[type=text]:focus,select:focus{border-color:var(--pri-deep);background-color:#fff;border-radius:18px}
+input[type=text].bad{border-color:var(--red);background:var(--red-c)}
+input[type=range]{width:100%;accent-color:var(--pri-hi);height:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font:700 13px var(--disp);padding:8px 16px;border-radius:999px;background:var(--surf);border:1.5px solid var(--line);color:var(--ink2);transition:transform .35s var(--spring),background .2s,color .2s,border-color .2s}
+.chip:nth-child(odd){transform:rotate(-1deg)}.chip:nth-child(even){transform:rotate(1deg)}
+.chip:hover{background:var(--pri-c);border-color:var(--pri-deep);color:var(--pri-deep);transform:translateY(-3px) rotate(2deg)}
+.chip:active{transform:scale(.94)}
+.chips-lbl{margin-top:18px;font-size:13px;font-weight:600;color:var(--mut);padding-left:6px}
+.chips-lbl+.chips{margin-top:8px}
+
+/* result tiles */
+.group-h{font-family:var(--disp);font-size:16px;font-weight:800;letter-spacing:-.02em;margin:28px 0 12px;display:flex;align-items:center;gap:10px}
+.group-h small{font:500 13px var(--body);color:var(--mut);letter-spacing:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.tile{text-align:left;background:var(--surf2);border-radius:28px;padding:18px 20px;position:relative;overflow:hidden;transition:transform .45s var(--spring),border-radius .5s var(--spring),background .2s,box-shadow .3s}
+.tile:nth-child(even){border-radius:28px 44px 28px 44px}
+.tile:hover{transform:translateY(-5px) rotate(-1deg);background:var(--pri-c);box-shadow:0 12px 24px rgba(168,21,90,.14)}
+.tile:nth-child(even):hover{transform:translateY(-5px) rotate(1deg)}
+.tile:active{transform:scale(.97)}
+.tile.sel{background:var(--pri);color:var(--onpri)}
+.tile .u{font:700 12px var(--body);color:var(--mut);display:block;margin-bottom:6px;text-transform:none}
+.tile.sel .u{color:rgba(42,10,24,.7)}
+.tile .v{font-family:var(--disp);font-size:clamp(20px,2.4vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.1;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.tile .c{position:absolute;right:14px;top:14px;font-size:11px;font-weight:700;opacity:0;transition:opacity .2s;color:var(--pri-deep)}
+.tile:hover .c{opacity:1}
+.tile.sel .c{color:var(--onpri)}
+
+/* explainer */
+.explain{margin-top:26px;background:var(--yellow-c);border-radius:36px 36px 36px 12px;padding:24px 28px;color:#5b4a1a;position:relative;overflow:hidden}
+.explain h3{font-family:var(--disp);font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--yellow-on);margin-bottom:8px}
+.explain p{font-size:15px;line-height:1.6}
+.explain b{color:var(--yellow-on)}
+.bars{margin-top:16px;display:grid;gap:10px}
+.bar{height:34px;border-radius:999px;background:rgba(255,255,255,.7);position:relative;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;width:0;transition:width .8s var(--spring);display:flex;align-items:center;padding:0 16px;font:700 13px var(--disp);white-space:nowrap}
+.bar.a i{background:var(--yellow);color:var(--yellow-on)}
+.bar.b i{background:var(--pri);color:var(--onpri)}
+
+/* hero result (time, video) */
+.result{margin-top:28px;background:var(--pri);color:var(--onpri);border-radius:56px 56px 56px 16px;padding:34px 36px;position:relative;overflow:hidden}
+.result::before{content:'';position:absolute;width:340px;height:340px;right:-90px;top:-130px;border-radius:50%;background:#fff;opacity:.3;pointer-events:none}
+.result .k{position:relative;font-size:14px;font-weight:700;color:#5b1235}
+.result .big{position:relative;font-family:var(--disp);font-weight:800;font-size:clamp(40px,7vw,84px);letter-spacing:-.05em;line-height:1.05;margin-top:6px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.result .big.bump{animation:bump .35s var(--spring)}
+.result .fun{position:relative;display:inline-block;margin-top:14px;background:rgba(255,255,255,.7);border-radius:999px;padding:8px 18px;font-weight:700;font-size:14px;transform:rotate(-1.5deg)}
+.result .more{position:relative;margin-top:14px;font-size:14px;font-weight:500;color:#5b1235;line-height:1.7}
+.result .more b{color:var(--onpri)}
+.err{display:none;background:var(--red-c);color:#8c1d18;border-radius:26px 26px 26px 10px;padding:14px 22px;font-size:14px;font-weight:500;margin-top:20px}
+.err.on{display:block;animation:pop .35s var(--spring) both}
+
+.mini{margin-top:20px}
+.mini .tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.mini .tile{padding:14px 18px}
+.mini .tile .v{font-size:18px}
+
+/* video presets */
+.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:6px}
+.pre{text-align:left;background:var(--surf);border:1.5px solid var(--line);border-radius:28px;padding:18px 20px;transition:transform .45s var(--spring),border-radius .5s var(--spring),border-color .2s,background .2s}
+.pre:nth-child(even){border-radius:28px 44px 28px 44px}
+.pre:hover{transform:translateY(-5px) rotate(-1deg);border-color:var(--pri-deep);background:var(--pri-c)}
+.pre.sel{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
+.pre .n{font-family:var(--disp);font-weight:800;font-size:15px;letter-spacing:-.02em;line-height:1.2}
+.pre .r{font-size:12px;font-weight:600;color:var(--mut);margin-top:2px}
+.pre.sel .r{color:rgba(42,10,24,.7)}
+.pre .h{font-family:var(--disp);font-weight:800;font-size:24px;letter-spacing:-.04em;margin-top:10px;font-variant-numeric:tabular-nums}
+.pre .h small{font:600 12px var(--body);letter-spacing:0;opacity:.7;margin-left:4px}
+.note{margin-top:18px;font-size:13px;color:var(--mut);line-height:1.6;padding-left:6px}
+
+
+/* tab groups */
+.tab-groups{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-bottom:18px}
+.tab-groups .tabs{margin-bottom:0}
+.tabgroup{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tg-lbl{font:800 12px var(--disp);letter-spacing:.06em;text-transform:uppercase;color:var(--pri-deep);padding-left:6px}
+.tab{white-space:nowrap}
+
+/* tool-specific bits */
+.tiles.cols2{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.kit{background:var(--surf2);border-radius:32px 32px 32px 12px;padding:22px 24px}
+.kit+.kit,.row.two>.kit:nth-child(2){border-radius:32px 32px 12px 32px}
+.kit h3{font-family:var(--disp);font-size:18px;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.kit .pair{grid-template-columns:1fr 1fr;margin-bottom:10px}
+.kit .field label{padding-left:4px}
+.kit input[type=text],.kit select{background:#fff}
+.kit .chips{margin-top:6px}
+.kit .chip{font-size:12px;padding:6px 12px}
+.pair.three{grid-template-columns:1fr auto 1fr;align-items:end}
+.times{font-family:var(--disp);font-weight:800;color:var(--mut);padding-bottom:16px;text-align:center}
+.mini-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px}
+.tbl{margin-top:22px;display:grid;gap:8px}
+.tr{display:grid;grid-template-columns:minmax(150px,1.6fr) minmax(90px,.9fr) minmax(80px,.8fr) minmax(90px,1fr) 1.4fr;gap:14px;align-items:center;background:var(--surf2);border-radius:24px;padding:12px 20px;transition:transform .4s var(--spring),background .2s}
+.tr:nth-child(even){border-radius:24px 38px 24px 38px}
+.tr:hover{transform:translateY(-3px) rotate(-.3deg);background:var(--pri-c)}
+.tr.head{background:none;padding:0 20px;font:700 12px var(--body);color:var(--mut)}
+.tr.head:hover{transform:none;background:none}
+.tr .nm{font-family:var(--disp);font-weight:800;font-size:15px;letter-spacing:-.02em;line-height:1.2}
+.tr .sp{font-size:13px;color:var(--mut)}
+.tr .tm2{font-family:var(--disp);font-weight:800;font-size:17px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tr.lim{background:var(--yellow-c)}
+.barwrap{height:12px;border-radius:99px;background:rgba(255,255,255,.8);overflow:hidden}
+.barwrap i{display:block;height:100%;border-radius:99px;background:var(--pri);width:0;transition:width .7s var(--spring)}
+@media(max-width:760px){
+  .tr{grid-template-columns:1fr 1fr;gap:6px 14px}
+  .tr.head{display:none}
+  .tr .barwrap{grid-column:1/-1}
+  .pair.three{grid-template-columns:1fr}.times{display:none}
+}
+
+
+/* icons */
+.tab{display:inline-flex;align-items:center;gap:8px}
+.tab iconify-icon{font-size:17px;flex:none}
+.discord-fab{position:fixed;bottom:24px;right:24px;width:60px;height:60px;display:grid;place-items:center;background:var(--pri);color:var(--onpri);border-radius:22px;z-index:500;box-shadow:0 4px 12px rgba(60,64,67,.3);transition:transform .4s var(--spring),border-radius .4s,box-shadow .3s}
+.discord-fab:hover{transform:translateY(-6px) rotate(-10deg) scale(1.1);border-radius:50%;box-shadow:0 12px 24px rgba(245,106,159,.55)}
+.discord-fab:active{transform:scale(.92)}
+
+/* toast + footer */
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:13px 26px;border-radius:999px;transition:transform .45s var(--spring);z-index:9999;white-space:nowrap;pointer-events:none;box-shadow:0 8px 24px rgba(60,64,67,.35)}
+#toast.show{transform:translateX(-50%) translateY(0)}
+footer{max-width:1120px;margin:40px auto 0;padding:0 24px 48px}
+.foot-card{background:var(--surf2);border-radius:40px;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.bmc{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:var(--yellow);color:var(--yellow-on);font:700 14px var(--body);line-height:1;transition:transform .35s var(--spring),box-shadow .3s}
+.bmc:hover{transform:translateY(-3px) rotate(-3deg) scale(1.05);box-shadow:0 8px 18px rgba(251,188,4,.5)}
+.bmc:active{transform:scale(.94)}
+.blink{animation:blink 1.2s infinite;display:inline-block;color:var(--pri-deep);font-weight:700}
+
+@keyframes wordIn{from{opacity:0;transform:translateY(60px) rotate(-8deg) scale(.7)}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(14px)}to{opacity:1;transform:none}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.05) rotate(-.8deg)}100%{transform:scale(1)}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -16px}}
+@keyframes rot{to{transform:rotate(405deg)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@media(max-width:760px){.row.two,.row.val-unit{grid-template-columns:1fr}}
+@media(max-width:560px){
+  .hero{padding-top:40px}.shape{display:none}
+  .panel{padding:22px;border-radius:32px 32px 32px 12px}
+  .pair{grid-template-columns:1fr}
+  .tabs{border-radius:32px;width:100%}.tab{flex:1 1 40%;text-align:center;padding:11px 10px}
+  .result{padding:26px 22px;border-radius:40px 40px 40px 14px}
+  .tiles{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+<script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="https://ilan.bloxxer.dev"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><div>BYTE<span>-LAB</span></div></a>
+  <a class="cta" href="https://ilan.bloxxer.dev">All projects <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
+</nav>
+
+<header class="hero">
+  <span class="shape s1"></span><span class="shape s2"></span><span class="shape s3"></span><span class="shape s4"></span>
+  <div class="badge">Runs in your browser, nothing is uploaded</div>
+  <h1><span class="w">Do</span> <span class="w">the</span> <span class="w"><span class="htag">maths.</span></span></h1>
+  <p>Why is my 1 TB drive only 931 GB? How fast is a 500 Mbps line really? How much usable space will a RAID give me, what does my PC cost to run, and which RAM kit is faster? Pick a tab and type.</p>
+</header>
+
+<main class="wrap">
+  <div class="tab-groups">
+    <div class="tabgroup"><span class="tg-lbl">Convert</span>
+      <div class="tabs" role="tablist" aria-label="Converters">
+        <button class="tab" role="tab" id="t-size" aria-controls="p-size" data-tab="size"><iconify-icon icon="ph:hard-drive-bold"></iconify-icon>GB vs GiB</button>
+        <button class="tab" role="tab" id="t-speed" aria-controls="p-speed" data-tab="speed"><iconify-icon icon="ph:gauge-bold"></iconify-icon>Mbps vs MB/s</button>
+        <button class="tab" role="tab" id="t-time" aria-controls="p-time" data-tab="time"><iconify-icon icon="ph:timer-bold"></iconify-icon>Download time</button>
+        <button class="tab" role="tab" id="t-video" aria-controls="p-video" data-tab="video"><iconify-icon icon="ph:film-strip-bold"></iconify-icon>4K on a drive</button>
+      </div>
+    </div>
+    <div class="tabgroup"><span class="tg-lbl">PC tools</span>
+      <div class="tabs" role="tablist" aria-label="PC tools">
+        <button class="tab" role="tab" id="t-raid" aria-controls="p-raid" data-tab="raid"><iconify-icon icon="ph:hard-drives-bold"></iconify-icon>RAID</button>
+        <button class="tab" role="tab" id="t-power" aria-controls="p-power" data-tab="power"><iconify-icon icon="ph:lightning-bold"></iconify-icon>Power cost</button>
+        <button class="tab" role="tab" id="t-display" aria-controls="p-display" data-tab="display"><iconify-icon icon="ph:monitor-bold"></iconify-icon>Monitor &amp; FPS</button>
+        <button class="tab" role="tab" id="t-ram" aria-controls="p-ram" data-tab="ram"><iconify-icon icon="ph:memory-bold"></iconify-icon>RAM speed</button>
+        <button class="tab" role="tab" id="t-copy" aria-controls="p-copy" data-tab="copy"><iconify-icon icon="ph:copy-bold"></iconify-icon>Copy speeds</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIZE -->
+  <section class="panel" id="p-size" role="tabpanel" aria-labelledby="t-size">
+    <h2>Storage sizes: GB vs GiB</h2>
+    <p class="sub">Drive makers count in thousands (GB, TB). Windows counts in 1,024s (GiB, TiB) but still calls them GB and TB. Type a size and see it every way.</p>
+    <div class="pair" style="max-width:520px">
+      <div class="field"><label for="sz-val">Size</label><input type="text" id="sz-val" inputmode="decimal" value="1" autocomplete="off"></div>
+      <div class="field"><label for="sz-unit">Unit</label><select id="sz-unit"></select></div>
+    </div>
+    <div class="chips-lbl">Common drive sizes</div>
+    <div class="chips" id="sz-chips"></div>
+    <div class="err" id="sz-err">That doesn't look like a number. Try something like 512 or 1.5.</div>
+    <div id="sz-out">
+      <div class="group-h">Decimal <small>what drive makers and macOS use (1 GB = 1,000,000,000 bytes)</small></div>
+      <div class="tiles" id="sz-dec"></div>
+      <div class="group-h">Binary <small>what Windows really shows (1 GiB = 1,073,741,824 bytes)</small></div>
+      <div class="tiles" id="sz-bin"></div>
+      <div class="explain" id="sz-explain" hidden></div>
+    </div>
+  </section>
+
+  <!-- SPEED -->
+  <section class="panel" id="p-speed" role="tabpanel" aria-labelledby="t-speed">
+    <h2>Speeds: Mbps vs MB/s</h2>
+    <p class="sub">Internet plans are sold in megabits per second (Mbps). Downloads show megabytes per second (MB/s). There are 8 bits in a byte, so the number you see is about 8 times smaller.</p>
+    <div class="pair" style="max-width:520px">
+      <div class="field"><label for="sp-val">Speed</label><input type="text" id="sp-val" inputmode="decimal" value="500" autocomplete="off"></div>
+      <div class="field"><label for="sp-unit">Unit</label><select id="sp-unit"></select></div>
+    </div>
+    <div class="chips-lbl">Common speeds</div>
+    <div class="chips" id="sp-chips"></div>
+    <div class="err" id="sp-err">That doesn't look like a number. Try something like 100 or 2.5.</div>
+    <div id="sp-out">
+      <div class="group-h">Bits per second <small>how ISPs and Wi-Fi are advertised</small></div>
+      <div class="tiles" id="sp-bits"></div>
+      <div class="group-h">Bytes per second <small>how downloads and disk speeds are shown</small></div>
+      <div class="tiles" id="sp-bytes"></div>
+      <div class="explain" id="sp-explain" hidden></div>
+    </div>
+  </section>
+
+  <!-- TIME -->
+  <section class="panel" id="p-time" role="tabpanel" aria-labelledby="t-time">
+    <h2>How long will this download take?</h2>
+    <p class="sub">Enter the file size and your connection speed. Real downloads rarely hit the full line speed, so there's a real-world slider too.</p>
+    <div class="row two">
+      <div>
+        <div class="lbl">File size</div>
+        <div class="pair">
+          <input type="text" id="tm-size" inputmode="decimal" value="50" aria-label="File size" autocomplete="off">
+          <select id="tm-size-unit" aria-label="File size unit"></select>
+        </div>
+        <div class="chips" id="tm-size-chips"></div>
+      </div>
+      <div>
+        <div class="lbl">Connection speed</div>
+        <div class="pair">
+          <input type="text" id="tm-speed" inputmode="decimal" value="500" aria-label="Connection speed" autocomplete="off">
+          <select id="tm-speed-unit" aria-label="Connection speed unit"></select>
+        </div>
+        <div class="chips" id="tm-speed-chips"></div>
+      </div>
+    </div>
+    <div style="margin-top:22px;max-width:520px">
+      <label class="lbl" for="tm-eff">Real-world efficiency: <b id="tm-eff-v">90%</b></label>
+      <input type="range" id="tm-eff" min="40" max="100" step="1" value="90">
+    </div>
+    <div class="err" id="tm-err">Check the file size and speed. Both need to be numbers above zero.</div>
+    <div class="result" id="tm-result">
+      <div class="k">Estimated download time</div>
+      <div class="big" id="tm-big">&hellip;</div>
+      <div class="fun" id="tm-fun"></div>
+      <div class="more" id="tm-more"></div>
+    </div>
+    <div class="mini">
+      <div class="group-h">The same file at other speeds <small>at your efficiency setting</small></div>
+      <div class="tiles" id="tm-others"></div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="panel" id="p-video" role="tabpanel" aria-labelledby="t-video">
+    <h2>How much 4K video fits on a drive?</h2>
+    <p class="sub">Pick a drive size and a type of 4K video. The bitrates are typical figures, so real files vary a bit.</p>
+    <div class="row two">
+      <div>
+        <div class="lbl">Drive size</div>
+        <div class="pair">
+          <input type="text" id="vd-cap" inputmode="decimal" value="1" aria-label="Drive size" autocomplete="off">
+          <select id="vd-cap-unit" aria-label="Drive size unit"></select>
+        </div>
+        <div class="chips" id="vd-chips"></div>
+      </div>
+      <div>
+        <label class="lbl" for="vd-free">Keep free: <b id="vd-free-v">0%</b></label>
+        <input type="range" id="vd-free" min="0" max="30" step="1" value="0">
+        <div class="note" style="margin-top:6px">Leave some room so the drive stays quick and tidy.</div>
+      </div>
+    </div>
+    <div class="lbl" style="margin-top:26px">Type of video <span style="font-weight:500">(tap one, or use your own bitrate)</span></div>
+    <div class="presets" id="vd-presets"></div>
+    <div class="err" id="vd-err">Check the drive size and bitrate. Both need to be numbers above zero.</div>
+    <div class="result" id="vd-result">
+      <div class="k" id="vd-k">Fits about</div>
+      <div class="big" id="vd-big">&hellip;</div>
+      <div class="fun" id="vd-fun"></div>
+      <div class="more" id="vd-more"></div>
+    </div>
+    <div class="note">Drive sizes on the box use decimal units (1 TB = 1,000,000,000,000 bytes), so pick TB, not TiB, unless you're entering the number Windows shows. Video bitrates are in megabits per second, and an hour of video at 100 Mbps is about 45 GB.</div>
+  </section>
+
+  <!-- RAID -->
+  <section class="panel" id="p-raid" role="tabpanel" aria-labelledby="t-raid">
+    <h2>RAID capacity calculator</h2>
+    <p class="sub">How much space do you actually get, and how many drives can die? Enter your drives and compare every level at once. This assumes all drives are the same size.</p>
+    <div class="row two">
+      <div class="field" style="max-width:260px"><label for="rd-n">Number of drives</label><input type="text" id="rd-n" inputmode="numeric" value="4" autocomplete="off"></div>
+      <div>
+        <div class="lbl">Size of each drive</div>
+        <div class="pair"><input type="text" id="rd-size" inputmode="decimal" value="4" aria-label="Drive size" autocomplete="off"><select id="rd-unit" aria-label="Drive size unit"></select></div>
+        <div class="chips" id="rd-chips"></div>
+      </div>
+    </div>
+    <div class="lbl" style="margin-top:26px">RAID level <span style="font-weight:500">(each card shows the usable space)</span></div>
+    <div class="presets" id="rd-levels"></div>
+    <div class="err" id="rd-err">Enter a whole number of drives (1 to 64) and a drive size above zero.</div>
+    <div class="result" id="rd-result">
+      <div class="k" id="rd-k">Usable space</div>
+      <div class="big" id="rd-big">&hellip;</div>
+      <div class="fun" id="rd-fun"></div>
+      <div class="more" id="rd-more"></div>
+    </div>
+    <div class="note">RAID keeps you running when a drive fails. It is not a backup: it won't save you from deleted files, a broken update or ransomware. Keep a copy somewhere else too.</div>
+  </section>
+
+  <!-- POWER -->
+  <section class="panel" id="p-power" role="tabpanel" aria-labelledby="t-power">
+    <h2>What does it cost to run?</h2>
+    <p class="sub">Work out the electricity cost of a PC, NAS, monitor or anything else with a wattage. Find your price per kWh on your energy bill.</p>
+    <div class="row two">
+      <div>
+        <div class="lbl">Power draw</div>
+        <div class="pair" style="grid-template-columns:1fr auto"><input type="text" id="pw-w" inputmode="decimal" value="350" aria-label="Power draw in watts" autocomplete="off"><div class="field" style="align-self:center;font-weight:700;color:var(--mut);padding:0 6px">watts</div></div>
+        <div class="chips" id="pw-chips"></div>
+      </div>
+      <div>
+        <div class="lbl">Hours per day</div>
+        <div class="pair" style="grid-template-columns:1fr auto"><input type="text" id="pw-h" inputmode="decimal" value="4" aria-label="Hours per day" autocomplete="off"><div class="field" style="align-self:center;font-weight:700;color:var(--mut);padding:0 6px">h/day</div></div>
+        <div class="chips" id="pw-hchips"></div>
+      </div>
+    </div>
+    <div style="margin-top:22px;max-width:520px">
+      <div class="lbl">Price per kWh</div>
+      <div class="pair"><input type="text" id="pw-p" inputmode="decimal" value="0.25" aria-label="Price per kWh" autocomplete="off"><select id="pw-cur" aria-label="Currency"><option value="£">&pound; pounds</option><option value="$">$ dollars</option><option value="€">&euro; euros</option></select></div>
+    </div>
+    <div class="err" id="pw-err">Check the numbers. Watts and hours need to be zero or more, and price needs to be a number.</div>
+    <div class="result" id="pw-result">
+      <div class="k">Running cost per year</div>
+      <div class="big" id="pw-big">&hellip;</div>
+      <div class="fun" id="pw-fun"></div>
+      <div class="more" id="pw-more"></div>
+    </div>
+    <div class="mini"><div class="group-h">Breakdown</div><div class="tiles" id="pw-tiles"></div></div>
+  </section>
+
+  <!-- DISPLAY -->
+  <section class="panel" id="p-display" role="tabpanel" aria-labelledby="t-display">
+    <h2>Monitor sharpness and frame time</h2>
+    <p class="sub">Work out the pixels per inch (PPI) of a screen, its real size, and how many milliseconds each frame lasts at a given refresh rate.</p>
+    <div class="pair three" style="max-width:640px">
+      <div class="field"><label for="ds-w">Width (pixels)</label><input type="text" id="ds-w" inputmode="numeric" value="2560" autocomplete="off"></div>
+      <div class="times">&times;</div>
+      <div class="field"><label for="ds-h">Height (pixels)</label><input type="text" id="ds-h" inputmode="numeric" value="1440" autocomplete="off"></div>
+    </div>
+    <div class="chips" id="ds-res"></div>
+    <div class="field" style="max-width:300px;margin-top:22px"><label for="ds-d">Screen size (diagonal, inches)</label><input type="text" id="ds-d" inputmode="decimal" value="27" autocomplete="off"></div>
+    <div class="chips" id="ds-dchips"></div>
+    <div class="err" id="ds-err">Enter the resolution in whole pixels and the diagonal in inches.</div>
+    <div class="result" id="ds-result">
+      <div class="k">Pixel density</div>
+      <div class="big" id="ds-big">&hellip;</div>
+      <div class="fun" id="ds-fun"></div>
+      <div class="more" id="ds-more"></div>
+    </div>
+    <div class="mini"><div class="group-h">The details</div><div class="tiles" id="ds-tiles"></div></div>
+
+    <div class="group-h" style="margin-top:38px">Frame time and FPS <small>type either box</small></div>
+    <div class="pair three" style="max-width:640px">
+      <div class="field"><label for="fp-fps">Frames per second (or Hz)</label><input type="text" id="fp-fps" inputmode="decimal" value="144" autocomplete="off"></div>
+      <div class="times">=</div>
+      <div class="field"><label for="fp-ms">Milliseconds per frame</label><input type="text" id="fp-ms" inputmode="decimal" value="6.944" autocomplete="off"></div>
+    </div>
+    <div class="mini"><div class="tiles" id="fp-tiles"></div></div>
+  </section>
+
+  <!-- RAM -->
+  <section class="panel" id="p-ram" role="tabpanel" aria-labelledby="t-ram">
+    <h2>Which RAM kit is faster?</h2>
+    <p class="sub">Higher MT/s is not the whole story. True latency (in nanoseconds) and bandwidth tell you more. Enter two kits and compare. The numbers are on the box or the sticker, like DDR5-6000 CL30.</p>
+    <div class="row two">
+      <div class="kit"><h3>Kit A</h3>
+        <div class="pair"><div class="field"><label for="rm-a-mt">Speed (MT/s)</label><input type="text" id="rm-a-mt" inputmode="numeric" value="6000" autocomplete="off"></div><div class="field"><label for="rm-a-cl">CAS latency (CL)</label><input type="text" id="rm-a-cl" inputmode="numeric" value="30" autocomplete="off"></div></div>
+        <div class="field"><label for="rm-a-ch">Channels</label><select id="rm-a-ch"><option value="1">Single channel</option><option value="2" selected>Dual channel</option><option value="4">Quad channel</option></select></div>
+        <div class="chips" id="rm-a-chips"></div>
+      </div>
+      <div class="kit"><h3>Kit B</h3>
+        <div class="pair"><div class="field"><label for="rm-b-mt">Speed (MT/s)</label><input type="text" id="rm-b-mt" inputmode="numeric" value="3600" autocomplete="off"></div><div class="field"><label for="rm-b-cl">CAS latency (CL)</label><input type="text" id="rm-b-cl" inputmode="numeric" value="16" autocomplete="off"></div></div>
+        <div class="field"><label for="rm-b-ch">Channels</label><select id="rm-b-ch"><option value="1">Single channel</option><option value="2" selected>Dual channel</option><option value="4">Quad channel</option></select></div>
+        <div class="chips" id="rm-b-chips"></div>
+      </div>
+    </div>
+    <div class="err" id="rm-err">Enter whole numbers above zero for the speed and CAS latency of both kits.</div>
+    <div id="rm-out">
+      <div class="group-h">Results <small>highlighted is the better one</small></div>
+      <div class="tiles cols2" id="rm-tiles"></div>
+      <div class="explain" id="rm-explain"></div>
+    </div>
+  </section>
+
+  <!-- COPY -->
+  <section class="panel" id="p-copy" role="tabpanel" aria-labelledby="t-copy">
+    <h2>How long will a copy take?</h2>
+    <p class="sub">Pick what you're copying from and to, and the slower of the two sets the pace. The table shows every port and drive for comparison. Speeds are typical real-world sequential figures, so your devices may differ.</p>
+    <div class="row two">
+      <div>
+        <div class="lbl">Amount to copy</div>
+        <div class="pair"><input type="text" id="cp-size" inputmode="decimal" value="200" aria-label="Amount to copy" autocomplete="off"><select id="cp-unit" aria-label="Unit"></select></div>
+        <div class="chips" id="cp-chips"></div>
+      </div>
+      <div>
+        <div class="lbl">From and to</div>
+        <div class="mini-pair"><select id="cp-from" aria-label="Copy from"></select><select id="cp-to" aria-label="Copy to"></select></div>
+      </div>
+    </div>
+    <div class="err" id="cp-err">Enter an amount above zero.</div>
+    <div class="result" id="cp-result">
+      <div class="k">Estimated copy time</div>
+      <div class="big" id="cp-big">&hellip;</div>
+      <div class="fun" id="cp-fun"></div>
+      <div class="more" id="cp-more"></div>
+    </div>
+    <div class="group-h" style="margin-top:30px">Every connection side by side <small>time for the amount above</small></div>
+    <div class="tbl" id="cp-tbl"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-card">
+    <div>ilan.bloxxer.dev &nbsp;|&nbsp; Created with the use of AI &nbsp;|&nbsp; <span class="blink">_</span></div>
+    <a href="https://buymeacoffee.com/ilan.bloxxer.dev" target="_blank" rel="noopener" class="bmc" aria-label="Buy me a coffee"><iconify-icon icon="ph:coffee-bold" width="16" height="16"></iconify-icon> Buy me a coffee</a>
+  </div>
+</footer>
+
+<a href="https://discord.gg/vfW7kdccHK" target="_blank" rel="noopener" class="discord-fab" title="Join the Discord" aria-label="Join the Discord">
+  <iconify-icon icon="simple-icons:discord" width="26" height="26"></iconify-icon>
+</a>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+
+/* ---------- units ---------- */
+var K=1000,KI=1024;
+var SIZE=[
+  {id:'B',  name:'bytes',f:1,kind:'byte',e:0},
+  {id:'KB', name:'KB', f:Math.pow(K,1),kind:'dec',e:1},
+  {id:'MB', name:'MB', f:Math.pow(K,2),kind:'dec',e:2},
+  {id:'GB', name:'GB', f:Math.pow(K,3),kind:'dec',e:3},
+  {id:'TB', name:'TB', f:Math.pow(K,4),kind:'dec',e:4},
+  {id:'PB', name:'PB', f:Math.pow(K,5),kind:'dec',e:5},
+  {id:'KiB',name:'KiB',f:Math.pow(KI,1),kind:'bin',e:1},
+  {id:'MiB',name:'MiB',f:Math.pow(KI,2),kind:'bin',e:2},
+  {id:'GiB',name:'GiB',f:Math.pow(KI,3),kind:'bin',e:3},
+  {id:'TiB',name:'TiB',f:Math.pow(KI,4),kind:'bin',e:4},
+  {id:'PiB',name:'PiB',f:Math.pow(KI,5),kind:'bin',e:5}
+];
+/* speeds are stored as bits per second */
+var SPEED=[
+  {id:'Kbps', name:'Kbps', f:1e3, kind:'bits'},
+  {id:'Mbps', name:'Mbps', f:1e6, kind:'bits'},
+  {id:'Gbps', name:'Gbps', f:1e9, kind:'bits'},
+  {id:'KBs',  name:'KB/s', f:8e3, kind:'bytes'},
+  {id:'MBs',  name:'MB/s', f:8e6, kind:'bytes'},
+  {id:'GBs',  name:'GB/s', f:8e9, kind:'bytes'},
+  {id:'KiBs', name:'KiB/s',f:8*KI, kind:'binbytes'},
+  {id:'MiBs', name:'MiB/s',f:8*Math.pow(KI,2), kind:'binbytes'},
+  {id:'GiBs', name:'GiB/s',f:8*Math.pow(KI,3), kind:'binbytes'}
+];
+function byId(list,id){for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];return list[0];}
+
+/* ---------- helpers ---------- */
+function parse(s){
+  if(s==null)return NaN;
+  s=String(s).trim().replace(/[,\s_]/g,'');
+  if(!s||!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s))return NaN;
+  return Number(s);
+}
+function fmt(n,unitId){
+  if(!isFinite(n))return '\u2014';
+  if(n===0)return '0';
+  var a=Math.abs(n);
+  if(unitId==='B')return Math.round(n).toLocaleString('en-GB');
+  if(a>=1e15||a<1e-6)return n.toExponential(3).replace('e+','e');
+  return n.toLocaleString('en-GB',{maximumSignificantDigits:6});
+}
+function fmtDur(sec){
+  if(!isFinite(sec))return '\u2014';
+  if(sec<1)return 'under a second';
+  if(sec<10)return sec.toFixed(1)+' seconds';
+  sec=Math.round(sec);
+  var d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),s=sec%60,out=[];
+  if(d)out.push(d+'d');
+  if(h)out.push(h+'h');
+  if(m&&d<2)out.push(m+'m');
+  if(s&&!d&&!h)out.push(s+'s');
+  if(!out.length)out.push(s+'s');
+  return out.join(' ');
+}
+function fmtClock(date){
+  var now=new Date(),sameDay=date.toDateString()===now.toDateString();
+  var t=date.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  if(sameDay)return 'today at '+t;
+  var tm=new Date(now.getTime()+864e5);
+  if(date.toDateString()===tm.toDateString())return 'tomorrow at '+t;
+  return date.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' at '+t;
+}
+function fun(sec){
+  if(sec<5)return 'Blink and you\'ll miss it';
+  if(sec<60)return 'Faster than a kettle';
+  if(sec<600)return 'Time to make a tea';
+  if(sec<3600)return 'About one episode of something';
+  if(sec<6*3600)return 'Go and touch some grass';
+  if(sec<24*3600)return 'Leave it running overnight';
+  if(sec<7*86400)return 'Maybe pack a lunch, or three';
+  return 'Is there a faster connection nearby?';
+}
+var toastT;
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show');},1800);}
+function copy(text){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast('Copied '+text);},function(){toast('Copy not allowed here');});}
+  else toast('Copy not available here');
+}
+function fillSelect(sel,list,groups,val){
+  sel.innerHTML='';
+  groups.forEach(function(g){
+    var og=document.createElement('optgroup');og.label=g.label;
+    list.filter(g.test).forEach(function(u){var o=document.createElement('option');o.value=u.id;o.textContent=u.name;og.appendChild(o);});
+    sel.appendChild(og);
+  });
+  sel.value=val;
+}
+var SIZE_GROUPS=[
+  {label:'Bytes',test:function(u){return u.kind==='byte';}},
+  {label:'Decimal (1,000s)',test:function(u){return u.kind==='dec';}},
+  {label:'Binary (1,024s)',test:function(u){return u.kind==='bin';}}
+];
+var SPEED_GROUPS=[
+  {label:'Bits per second',test:function(u){return u.kind==='bits';}},
+  {label:'Bytes per second (decimal)',test:function(u){return u.kind==='bytes';}},
+  {label:'Bytes per second (binary)',test:function(u){return u.kind==='binbytes';}}
+];
+function bump(el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');}
+function mkChips(box,items,onPick){
+  box.innerHTML='';
+  items.forEach(function(it){
+    var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=it.label;
+    b.addEventListener('click',function(){onPick(it);});box.appendChild(b);
+  });
+}
+function mkTile(unit,valueText,selected,copyText){
+  var b=document.createElement('button');b.type='button';b.className='tile'+(selected?' sel':'');
+  b.innerHTML='<span class="u"></span><span class="v"></span><span class="c">copy</span>';
+  b.firstChild.textContent=unit;b.children[1].textContent=valueText;
+  b.addEventListener('click',function(){copy(copyText||valueText);});
+  return b;
+}
+function setBad(input,bad){input.classList.toggle('bad',!!bad);}
+
+/* ---------- tab 1: sizes ---------- */
+var szVal=$('sz-val'),szUnit=$('sz-unit');
+fillSelect(szUnit,SIZE,SIZE_GROUPS,'TB');
+szVal.value='1';
+function renderSize(){
+  var v=parse(szVal.value),u=byId(SIZE,szUnit.value);
+  var bad=!(v>=0);
+  setBad(szVal,bad);$('sz-err').classList.toggle('on',bad);
+  $('sz-out').hidden=bad;
+  if(bad)return;
+  var bytes=v*u.f;
+  var dec=$('sz-dec'),bin=$('sz-bin');dec.innerHTML='';bin.innerHTML='';
+  SIZE.forEach(function(x){
+    var val=bytes/x.f,txt=fmt(val,x.id);
+    var tile=mkTile(x.name,txt,x.id===u.id,txt);
+    if(x.kind==='bin')bin.appendChild(tile);else dec.appendChild(tile);
+  });
+  var ex=$('sz-explain');
+  if(u.kind==='byte'||!(bytes>=1024)){ex.hidden=true;return;}
+  ex.hidden=false;
+  var DEC=['','KB','MB','GB','TB','PB'],BIN=['','KiB','MiB','GiB','TiB','PiB'];
+  var html,pct,wide,narrow;
+  if(u.kind==='dec'){
+    var e=1;while(e<5&&bytes/Math.pow(KI,e+1)>=1)e++;
+    var boxN=bytes/Math.pow(K,e),winN=bytes/Math.pow(KI,e);
+    pct=(1-winN/boxN)*100;
+    html='<h3>Where did my space go?</h3><p>The box says <b>'+fmt(boxN,'x')+' '+DEC[e]+'</b>. Windows counts in 1,024s, so the same space shows up as <b>'+fmt(winN,'x')+' '+DEC[e]+'</b> (it is really '+BIN[e]+'). That is '+pct.toFixed(1)+'% fewer in the number, but nothing is missing. The two sides just count differently.</p>'
+      +'<div class="bars"><div class="bar a"><i style="width:100%">On the box: '+fmt(boxN,'x')+' '+DEC[e]+'</i></div><div class="bar b"><i data-w="'+(winN/boxN*100).toFixed(2)+'">In Windows: '+fmt(winN,'x')+' '+DEC[e]+'</i></div></div>';
+  }else{
+    var e2=1;while(e2<5&&bytes/Math.pow(K,e2+1)>=1)e2++;
+    var decN=bytes/Math.pow(K,e2),binN=bytes/Math.pow(KI,e2);
+    pct=(decN/binN-1)*100;
+    html='<h3>The same space, counted both ways</h3><p>Windows shows <b>'+fmt(binN,'x')+' '+DEC[e2]+'</b> (really '+BIN[e2]+'). A drive maker would call the same space <b>'+fmt(decN,'x')+' '+DEC[e2]+'</b>, a number '+pct.toFixed(1)+'% bigger.</p>'
+      +'<div class="bars"><div class="bar a"><i style="width:100%">Drive maker: '+fmt(decN,'x')+' '+DEC[e2]+'</i></div><div class="bar b"><i data-w="'+(binN/decN*100).toFixed(2)+'">Windows: '+fmt(binN,'x')+' '+DEC[e2]+'</i></div></div>';
+  }
+  ex.innerHTML=html;
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    Array.prototype.forEach.call(ex.querySelectorAll('.bar.b i'),function(i){i.style.width=Math.min(100,Number(i.getAttribute('data-w')))+'%';});
+  });});
+}
+mkChips($('sz-chips'),[
+  {label:'256 GB',v:256,u:'GB'},{label:'500 GB',v:500,u:'GB'},{label:'512 GB',v:512,u:'GB'},
+  {label:'1 TB',v:1,u:'TB'},{label:'2 TB',v:2,u:'TB'},{label:'4 TB',v:4,u:'TB'},{label:'8 TB',v:8,u:'TB'}
+],function(it){szVal.value=it.v;szUnit.value=it.u;renderSize();});
+szVal.addEventListener('input',renderSize);szUnit.addEventListener('change',renderSize);
+
+/* ---------- tab 2: speeds ---------- */
+var spVal=$('sp-val'),spUnit=$('sp-unit');
+fillSelect(spUnit,SPEED,SPEED_GROUPS,'Mbps');
+function renderSpeed(){
+  var v=parse(spVal.value),u=byId(SPEED,spUnit.value);
+  var bad=!(v>=0);
+  setBad(spVal,bad);$('sp-err').classList.toggle('on',bad);
+  $('sp-out').hidden=bad;
+  if(bad)return;
+  var bps=v*u.f;
+  var bits=$('sp-bits'),bytes=$('sp-bytes');bits.innerHTML='';bytes.innerHTML='';
+  SPEED.forEach(function(x){
+    var txt=fmt(bps/x.f,x.id),tile=mkTile(x.name,txt,x.id===u.id,txt);
+    if(x.kind==='bits')bits.appendChild(tile);else bytes.appendChild(tile);
+  });
+  var ex=$('sp-explain');
+  if(v===0){ex.hidden=true;return;}
+  ex.hidden=false;
+  var MB=bps/8e6,MiB=bps/(8*KI*KI),Mb=bps/1e6;
+  ex.innerHTML='<h3>What you will actually see</h3><p><b>'+fmt(Mb,'Mbps')+' Mbps</b> is <b>'+fmt(MB,'MBs')+' MB/s</b> on paper (divide by 8). Windows reports it in MiB/s, so you may see about <b>'+fmt(MiB,'MiBs')+'</b>. Real downloads usually land at 85 to 95% of that, so expect roughly <b>'+fmt(MB*.85,'MBs')+' to '+fmt(MB*.95,'MBs')+' MB/s</b>.</p>';
+}
+mkChips($('sp-chips'),[
+  {label:'25 Mbps',v:25,u:'Mbps'},{label:'100 Mbps',v:100,u:'Mbps'},{label:'500 Mbps',v:500,u:'Mbps'},
+  {label:'1 Gbps',v:1,u:'Gbps'},{label:'2.5 Gbps',v:2.5,u:'Gbps'},{label:'10 Gbps',v:10,u:'Gbps'},
+  {label:'SATA SSD ~550 MB/s',v:550,u:'MBs'}
+],function(it){spVal.value=it.v;spUnit.value=it.u;renderSpeed();});
+spVal.addEventListener('input',renderSpeed);spUnit.addEventListener('change',renderSpeed);
+
+/* ---------- tab 3: download time ---------- */
+var tmSize=$('tm-size'),tmSizeU=$('tm-size-unit'),tmSpeed=$('tm-speed'),tmSpeedU=$('tm-speed-unit'),tmEff=$('tm-eff');
+fillSelect(tmSizeU,SIZE,SIZE_GROUPS,'GB');
+fillSelect(tmSpeedU,SPEED,SPEED_GROUPS,'Mbps');
+function renderTime(){
+  var s=parse(tmSize.value),sp=parse(tmSpeed.value),eff=Number(tmEff.value)/100;
+  $('tm-eff-v').textContent=tmEff.value+'%';
+  var bad1=!(s>0),bad2=!(sp>0);
+  setBad(tmSize,bad1&&tmSize.value.trim()!=='');setBad(tmSpeed,bad2&&tmSpeed.value.trim()!=='');
+  var bad=bad1||bad2;
+  $('tm-err').classList.toggle('on',bad&&(tmSize.value.trim()!==''&&tmSpeed.value.trim()!==''));
+  $('tm-result').hidden=bad;$('tm-others').parentNode.hidden=bad;
+  if(bad)return;
+  var bytes=s*byId(SIZE,tmSizeU.value).f;
+  var bytesPerSec=sp*byId(SPEED,tmSpeedU.value).f/8;
+  var ideal=bytes/bytesPerSec,real=ideal/eff;
+  var big=$('tm-big');big.textContent=fmtDur(real);bump(big);
+  $('tm-fun').textContent=fun(real);
+  var finish=new Date(Date.now()+real*1000);
+  $('tm-more').innerHTML='If you start now it should finish <b>'+fmtClock(finish)+'</b>.<br>At the full line speed (100%) it would take <b>'+fmtDur(ideal)+'</b>. You\'d see about <b>'+fmt(bytesPerSec*eff/1e6,'MBs')+' MB/s</b>.';
+  var box=$('tm-others');box.innerHTML='';
+  [{l:'25 Mbps',b:25e6},{l:'100 Mbps',b:100e6},{l:'500 Mbps',b:500e6},{l:'1 Gbps',b:1e9},{l:'2.5 Gbps',b:2.5e9}].forEach(function(o){
+    var t=bytes/(o.b/8)/eff;box.appendChild(mkTile(o.l,fmtDur(t),false,fmtDur(t)));
+  });
+}
+mkChips($('tm-size-chips'),[
+  {label:'700 MB (CD)',v:700,u:'MB'},{label:'6 GB (Windows ISO)',v:6,u:'GB'},{label:'50 GB (big game)',v:50,u:'GB'},{label:'150 GB (huge game)',v:150,u:'GB'},{label:'1 TB',v:1,u:'TB'}
+],function(it){tmSize.value=it.v;tmSizeU.value=it.u;renderTime();});
+mkChips($('tm-speed-chips'),[
+  {label:'50 Mbps',v:50,u:'Mbps'},{label:'100 Mbps',v:100,u:'Mbps'},{label:'500 Mbps',v:500,u:'Mbps'},{label:'1 Gbps',v:1,u:'Gbps'},{label:'2.5 Gbps',v:2.5,u:'Gbps'}
+],function(it){tmSpeed.value=it.v;tmSpeedU.value=it.u;renderTime();});
+[tmSize,tmSpeed,tmEff].forEach(function(e){e.addEventListener('input',renderTime);});
+[tmSizeU,tmSpeedU].forEach(function(e){e.addEventListener('change',renderTime);});
+
+/* ---------- tab 4: hours of 4K on a drive ---------- */
+var VIDEO=[
+  {id:'netflix',name:'Netflix 4K stream',mbps:15.5,note:'streaming'},
+  {id:'youtube',name:'YouTube 4K',mbps:45,note:'upload quality'},
+  {id:'phone',name:'Phone 4K 60fps (HEVC)',mbps:55,note:'phone camera'},
+  {id:'h264',name:'Camera 4K (H.264)',mbps:100,note:'typical camera'},
+  {id:'uhd',name:'4K Blu-ray disc',mbps:80,note:'average of a disc'},
+  {id:'prores',name:'ProRes 422 HQ 4K',mbps:700,note:'pro editing'}
+];
+var vdCap=$('vd-cap'),vdCapU=$('vd-cap-unit'),vdFree=$('vd-free'),selVid='h264',customMbps=null;
+fillSelect(vdCapU,SIZE.filter(function(u){return u.kind!=='byte'&&u.e>=2&&u.e<=5;}),[
+  {label:'Decimal (as on the box)',test:function(u){return u.kind==='dec';}},
+  {label:'Binary (as in Windows)',test:function(u){return u.kind==='bin';}}
+],'TB');
+function capBytes(){
+  var c=parse(vdCap.value);if(!(c>0))return NaN;
+  return c*byId(SIZE,vdCapU.value).f*(1-Number(vdFree.value)/100);
+}
+function renderVideo(){
+  $('vd-free-v').textContent=vdFree.value+'%';
+  var cap=capBytes(),box=$('vd-presets');
+  var bad=!(cap>0);
+  setBad(vdCap,bad&&vdCap.value.trim()!=='');
+  var mbps=selVid==='custom'?customMbps:byId2(VIDEO,selVid).mbps;
+  var badBit=selVid==='custom'&&!(mbps>0);
+  $('vd-err').classList.toggle('on',(bad&&vdCap.value.trim()!=='')||(badBit&&document.activeElement&&document.activeElement.id==='vd-custom'&&$('vd-custom').value.trim()!==''));
+  /* preset cards */
+  var keepFocus=document.activeElement&&document.activeElement.id==='vd-custom';
+  var customVal=$('vd-custom')?$('vd-custom').value:'';
+  box.innerHTML='';
+  VIDEO.forEach(function(p){
+    var b=document.createElement('button');b.type='button';b.className='pre'+(selVid===p.id?' sel':'');
+    var hrs=bad?NaN:cap/(p.mbps*1e6/8)/3600;
+    b.innerHTML='<div class="n"></div><div class="r"></div><div class="h"></div>';
+    b.children[0].textContent=p.name;b.children[1].textContent=p.mbps+' Mbps \u00b7 '+p.note;
+    b.children[2].innerHTML=(isFinite(hrs)?fmtHours(hrs):'\u2014')+'<small>hours</small>';
+    b.addEventListener('click',function(){selVid=p.id;renderVideo();});
+    box.appendChild(b);
+  });
+  var cb=document.createElement('div');cb.className='pre'+(selVid==='custom'?' sel':'');cb.setAttribute('role','group');
+  cb.innerHTML='<div class="n">Your own bitrate</div><div class="r">in Mbps</div><input type="text" id="vd-custom" inputmode="decimal" placeholder="e.g. 120" autocomplete="off" aria-label="Custom bitrate in Mbps" style="margin-top:10px;padding:9px 16px;font-size:16px;border-radius:18px">';
+  cb.addEventListener('click',function(e){if(selVid!=='custom'){selVid='custom';renderVideo();var i=$('vd-custom');if(i)i.focus();}});
+  box.appendChild(cb);
+  var ci=$('vd-custom');ci.value=customVal;
+  ci.addEventListener('input',function(){selVid='custom';customMbps=parse(ci.value);updateVideoResult();var p=box.querySelectorAll('.pre');Array.prototype.forEach.call(p,function(x){x.classList.remove('sel');});cb.classList.add('sel');});
+  if(keepFocus){ci.focus();var l=ci.value.length;ci.setSelectionRange(l,l);}
+  updateVideoResult();
+}
+function byId2(list,id){for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];return list[0];}
+function fmtHours(h){
+  if(h>=100)return Math.round(h).toLocaleString('en-GB');
+  if(h>=10)return h.toFixed(1);
+  return h.toFixed(2).replace(/\.?0+$/,'')||'0';
+}
+function updateVideoResult(){
+  var cap=capBytes();
+  var mbps=selVid==='custom'?customMbps:byId2(VIDEO,selVid).mbps;
+  var ok=cap>0&&mbps>0;
+  $('vd-result').hidden=!ok;
+  if(!ok)return;
+  var bytesPerSec=mbps*1e6/8,hrs=cap/bytesPerSec/3600;
+  var big=$('vd-big');
+  var h=Math.floor(hrs),m=Math.round((hrs-h)*60);if(m===60){h++;m=0;}
+  big.textContent=hrs>=100?Math.round(hrs).toLocaleString('en-GB')+' hours':(h?h+' h ':'')+m+' min';
+  bump(big);
+  $('vd-k').textContent='Fits about';
+  var days=hrs/24,movies=Math.floor(hrs/2);
+  $('vd-fun').textContent=hrs<2?'Not even one film':hrs<24?'A solid day of footage':hrs<24*7?'Roughly '+fmtHours(days)+' days of non-stop viewing':'More than a week of non-stop viewing';
+  $('vd-more').innerHTML='That is around <b>'+movies.toLocaleString('en-GB')+' two-hour film'+(movies===1?'':'s')+'</b>, or <b>'+fmtHours(days)+' days</b> back to back.<br>One hour at '+(mbps%1?mbps.toFixed(1):mbps)+' Mbps takes about <b>'+fmt(bytesPerSec*3600/1e9,'GB')+' GB</b>, or <b>'+fmt(bytesPerSec*3600/Math.pow(KI,3),'GiB')+' GiB</b> as Windows counts it.';
+}
+mkChips($('vd-chips'),[
+  {label:'256 GB',v:256,u:'GB'},{label:'512 GB',v:512,u:'GB'},{label:'1 TB',v:1,u:'TB'},{label:'2 TB',v:2,u:'TB'},{label:'4 TB',v:4,u:'TB'},{label:'8 TB',v:8,u:'TB'}
+],function(it){vdCap.value=it.v;vdCapU.value=it.u;renderVideo();});
+[vdCap,vdFree].forEach(function(e){e.addEventListener('input',renderVideo);});
+vdCapU.addEventListener('change',renderVideo);
+
+
+/* ---------- tool: RAID ---------- */
+var rdN=$('rd-n'),rdSize=$('rd-size'),rdUnit=$('rd-unit'),selRaid='r5';
+fillSelect(rdUnit,SIZE.filter(function(u){return u.kind!=='byte'&&u.e>=2&&u.e<=5;}),[
+  {label:'Decimal (as on the box)',test:function(u){return u.kind==='dec';}},
+  {label:'Binary (as in Windows)',test:function(u){return u.kind==='bin';}}
+],'TB');
+var RAID=[
+  {id:'jbod',name:'No RAID (JBOD)',min:1,use:function(n){return n;},tol:'None. Each drive is separate, and a failure loses just that drive.',desc:'Drives used separately'},
+  {id:'r0',name:'RAID 0',min:2,use:function(n){return n;},tol:'None. Any one failure loses everything.',desc:'Striped, fastest'},
+  {id:'r1',name:'RAID 1',min:2,use:function(){return 1;},tol:function(n){return (n-1)+' drive'+(n-1>1?'s':'')+' can fail.';},desc:'Mirrored copy'},
+  {id:'r5',name:'RAID 5',min:3,use:function(n){return n-1;},tol:'1 drive can fail.',desc:'Parity, one spare'},
+  {id:'r6',name:'RAID 6',min:4,use:function(n){return n-2;},tol:'2 drives can fail.',desc:'Parity, two spare'},
+  {id:'r10',name:'RAID 10',min:4,even:true,use:function(n){return n/2;},tol:function(n){return '1 drive can always fail, and up to '+(n/2)+' if they are in different mirrors.';},desc:'Mirrored pairs, striped'}
+];
+function raidOk(r,n){return n>=r.min&&(!r.even||n%2===0);}
+function raidWhy(r){return r.even?'needs an even number of drives, at least '+r.min:'needs at least '+r.min+' drive'+(r.min>1?'s':'');}
+function niceSize(bytes,binary){
+  var list=SIZE.filter(function(u){return binary?u.kind==='bin':u.kind==='dec';});
+  var pick=list[0];
+  list.forEach(function(u){if(bytes/u.f>=1)pick=u;});
+  return fmt(bytes/pick.f,'x')+' '+pick.name;
+}
+function renderRaid(){
+  var n=parse(rdN.value),sz=parse(rdSize.value),u=byId(SIZE,rdUnit.value);
+  var bad=!(n>=1&&n<=64&&Math.floor(n)===n)||!(sz>0);
+  setBad(rdN,!(n>=1&&n<=64&&Math.floor(n)===n)&&rdN.value.trim()!=='');setBad(rdSize,!(sz>0)&&rdSize.value.trim()!=='');
+  $('rd-err').classList.toggle('on',bad&&rdN.value.trim()!==''&&rdSize.value.trim()!=='');
+  var box=$('rd-levels');box.innerHTML='';
+  if(bad){$('rd-result').hidden=true;return;}
+  var each=sz*u.f,raw=n*each;
+  RAID.forEach(function(r){
+    var ok=raidOk(r,n),b=document.createElement('button');b.type='button';
+    b.className='pre'+(selRaid===r.id?' sel':'');
+    b.innerHTML='<div class="n"></div><div class="r"></div><div class="h"></div>';
+    b.children[0].textContent=r.name;b.children[1].textContent=ok?r.desc:r.name==='RAID 10'||r.name==='RAID 5'||r.name==='RAID 6'?'Not possible with '+n:'Not possible with '+n;
+    b.children[2].textContent=ok?niceSize(r.use(n)*each,false):'\u2014';
+    if(!ok)b.children[1].textContent=raidWhy(r);
+    b.addEventListener('click',function(){selRaid=r.id;renderRaid();});
+    box.appendChild(b);
+  });
+  var r=RAID.filter(function(x){return x.id===selRaid;})[0];
+  var res=$('rd-result');res.hidden=false;
+  if(!raidOk(r,n)){
+    $('rd-k').textContent=r.name;$('rd-big').textContent='Not possible';$('rd-fun').textContent=r.name+' '+raidWhy(r);$('rd-more').innerHTML='You have <b>'+n+' drive'+(n>1?'s':'')+'</b>. Add more, or pick another level.';
+    return;
+  }
+  var usable=r.use(n)*each,tol=typeof r.tol==='function'?r.tol(n):r.tol;
+  $('rd-k').textContent=r.name+' usable space';
+  var big=$('rd-big');big.textContent=niceSize(usable,false);bump(big);
+  $('rd-fun').textContent=Math.round(usable/raw*100)+'% of the raw space';
+  $('rd-more').innerHTML='Windows will show about <b>'+niceSize(usable,true)+'</b>, which it labels as plain TB or GB.<br>Raw space: <b>'+niceSize(raw,false)+'</b> across '+n+' drive'+(n>1?'s':'')+'.<br>If a drive dies: <b>'+tol+'</b>';
+}
+mkChips($('rd-chips'),[{label:'1 TB',v:1,u:'TB'},{label:'2 TB',v:2,u:'TB'},{label:'4 TB',v:4,u:'TB'},{label:'8 TB',v:8,u:'TB'},{label:'12 TB',v:12,u:'TB'},{label:'20 TB',v:20,u:'TB'}],function(it){rdSize.value=it.v;rdUnit.value=it.u;renderRaid();});
+[rdN,rdSize].forEach(function(e){e.addEventListener('input',renderRaid);});rdUnit.addEventListener('change',renderRaid);
+
+/* ---------- tool: power cost ---------- */
+var pwW=$('pw-w'),pwH=$('pw-h'),pwP=$('pw-p'),pwC=$('pw-cur');
+function money(v){
+  var c=pwC.value;
+  if(!isFinite(v))return '\u2014';
+  return c+v.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function renderPower(){
+  var w=parse(pwW.value),h=parse(pwH.value),p=parse(pwP.value);
+  var okW=w>=0,okH=h>=0&&h<=24,okP=p>=0;
+  setBad(pwW,!okW&&pwW.value.trim()!=='');setBad(pwH,!okH&&pwH.value.trim()!=='');setBad(pwP,!okP&&pwP.value.trim()!=='');
+  var bad=!(okW&&okH&&okP);
+  $('pw-err').classList.toggle('on',bad&&pwW.value.trim()!==''&&pwH.value.trim()!==''&&pwP.value.trim()!=='');
+  $('pw-result').hidden=bad;$('pw-tiles').parentNode.hidden=bad;
+  if(bad)return;
+  var kwhDay=w/1000*h,costDay=kwhDay*p,costYear=costDay*365,costMonth=costYear/12;
+  var big=$('pw-big');big.textContent=money(costYear);bump(big);
+  $('pw-fun').textContent=costYear<10?'Pocket change':costYear<50?'A few takeaways a year':costYear<150?'A nice dinner out':costYear<400?'A decent upgrade fund':'That is a weekend away';
+  $('pw-more').innerHTML='That is about <b>'+money(costMonth)+' a month</b> and <b>'+money(costDay)+' a day</b>.<br>Left on all day and night it would cost <b>'+money(w/1000*24*365*p)+' a year</b>.';
+  var t=$('pw-tiles');t.innerHTML='';
+  [['Per day',money(costDay)],['Per week',money(costDay*7)],['Per month',money(costMonth)],['Per year',money(costYear)],['Energy per day',fmt(kwhDay,'x')+' kWh'],['Energy per year',fmt(kwhDay*365,'x')+' kWh']].forEach(function(r){t.appendChild(mkTile(r[0],r[1],r[0]==='Per year',r[1]));});
+}
+mkChips($('pw-chips'),[{label:'Office PC 80 W',v:80},{label:'Gaming PC 350 W',v:350},{label:'Big GPU rig 600 W',v:600},{label:'NAS 25 W',v:25},{label:'Monitor 30 W',v:30},{label:'Router 10 W',v:10}],function(it){pwW.value=it.v;renderPower();});
+mkChips($('pw-hchips'),[{label:'1 h',v:1},{label:'4 h',v:4},{label:'8 h',v:8},{label:'24 h',v:24}],function(it){pwH.value=it.v;renderPower();});
+[pwW,pwH,pwP].forEach(function(e){e.addEventListener('input',renderPower);});pwC.addEventListener('change',renderPower);
+
+/* ---------- tool: monitor PPI and frame time ---------- */
+var dsW=$('ds-w'),dsH=$('ds-h'),dsD=$('ds-d');
+function gcd(a,b){return b?gcd(b,a%b):a;}
+var ASPECTS=[['5:4',1.25],['4:3',1.3333],['3:2',1.5],['16:10',1.6],['16:9',1.7778],['21:9',2.3704],['32:9',3.5556],['1:1',1]];
+function aspectLabel(w,h){
+  var r=w/h,best=null;
+  ASPECTS.forEach(function(a){var d=Math.abs(r/a[1]-1);if(d<.02&&(!best||d<best.d))best={n:a[0],d:d};});
+  var g=gcd(w,h);
+  return best?best.n:(w/g)+':'+(h/g);
+}
+function renderDisplay(){
+  var w=parse(dsW.value),h=parse(dsH.value),d=parse(dsD.value);
+  var ok=w>0&&h>0&&d>0&&Math.floor(w)===w&&Math.floor(h)===h;
+  setBad(dsW,!(w>0)&&dsW.value.trim()!=='');setBad(dsH,!(h>0)&&dsH.value.trim()!=='');setBad(dsD,!(d>0)&&dsD.value.trim()!=='');
+  $('ds-err').classList.toggle('on',!ok&&dsW.value.trim()!==''&&dsH.value.trim()!==''&&dsD.value.trim()!=='');
+  $('ds-result').hidden=!ok;$('ds-tiles').parentNode.hidden=!ok;
+  if(!ok)return;
+  var diagPx=Math.sqrt(w*w+h*h),ppi=diagPx/d;
+  var wIn=d*w/diagPx,hIn=d*h/diagPx;
+  var big=$('ds-big');big.textContent=Math.round(ppi*10)/10+' PPI';bump(big);
+  $('ds-fun').textContent=ppi<90?'Chunky pixels':ppi<110?'Standard desktop sharpness':ppi<140?'Nicely sharp':ppi<200?'Very sharp':'Retina-class';
+  $('ds-more').innerHTML='A '+d+'" screen at <b>'+w+' &times; '+h+'</b> is <b>'+aspectLabel(w,h)+'</b> and about <b>'+(wIn*2.54).toFixed(1)+' &times; '+(hIn*2.54).toFixed(1)+' cm</b>.';
+  var t=$('ds-tiles');t.innerHTML='';
+  [['Pixel density',ppi.toFixed(1)+' PPI'],['Pixel size',(25.4/ppi).toFixed(3)+' mm'],['Width',wIn.toFixed(1)+' in / '+(wIn*2.54).toFixed(1)+' cm'],['Height',hIn.toFixed(1)+' in / '+(hIn*2.54).toFixed(1)+' cm'],['Aspect ratio',aspectLabel(w,h)],['Megapixels',(w*h/1e6).toFixed(2)+' MP'],['Total pixels',(w*h).toLocaleString('en-GB')]].forEach(function(r,i){t.appendChild(mkTile(r[0],r[1],i===0,r[1]));});
+}
+mkChips($('ds-res'),[{label:'1080p',w:1920,h:1080},{label:'1440p',w:2560,h:1440},{label:'4K',w:3840,h:2160},{label:'Ultrawide 3440\u00d71440',w:3440,h:1440},{label:'Super ultrawide 5120\u00d71440',w:5120,h:1440},{label:'5K 5120\u00d72880',w:5120,h:2880},{label:'Laptop 1920\u00d71200',w:1920,h:1200}],function(it){dsW.value=it.w;dsH.value=it.h;renderDisplay();});
+mkChips($('ds-dchips'),[{label:'13.3"',v:13.3},{label:'15.6"',v:15.6},{label:'24"',v:24},{label:'27"',v:27},{label:'32"',v:32},{label:'34"',v:34},{label:'49"',v:49}],function(it){dsD.value=it.v;renderDisplay();});
+[dsW,dsH,dsD].forEach(function(e){e.addEventListener('input',renderDisplay);});
+
+var fpF=$('fp-fps'),fpM=$('fp-ms');
+function msText(ms){return (ms>=100?ms.toFixed(0):ms>=10?ms.toFixed(1):ms.toFixed(2))+' ms';}
+function renderFps(){
+  var t=$('fp-tiles');t.innerHTML='';
+  var f=parse(fpF.value),cur=f>0?f:null;
+  [30,60,75,120,144,165,240,360].forEach(function(r){
+    var tile=mkTile(r+' Hz / FPS',msText(1000/r),cur===r,msText(1000/r));t.appendChild(tile);
+  });
+}
+fpF.addEventListener('input',function(){var f=parse(fpF.value);setBad(fpF,!(f>0)&&fpF.value.trim()!=='');if(f>0)fpM.value=Number((1000/f).toPrecision(5));renderFps();});
+fpM.addEventListener('input',function(){var m=parse(fpM.value);setBad(fpM,!(m>0)&&fpM.value.trim()!=='');if(m>0)fpF.value=Number((1000/m).toPrecision(5));renderFps();});
+
+/* ---------- tool: RAM ---------- */
+var RAMP=[{label:'DDR4-3200 CL16',mt:3200,cl:16},{label:'DDR4-3600 CL16',mt:3600,cl:16},{label:'DDR5-5600 CL36',mt:5600,cl:36},{label:'DDR5-6000 CL30',mt:6000,cl:30},{label:'DDR5-6400 CL32',mt:6400,cl:32},{label:'DDR5-7200 CL34',mt:7200,cl:34}];
+function ramKit(k){return {mt:parse($('rm-'+k+'-mt').value),cl:parse($('rm-'+k+'-cl').value),ch:Number($('rm-'+k+'-ch').value)};}
+function renderRam(){
+  var A=ramKit('a'),B=ramKit('b');
+  var okA=A.mt>0&&A.cl>0,okB=B.mt>0&&B.cl>0;
+  ['a','b'].forEach(function(k){var kit=k==='a'?A:B;setBad($('rm-'+k+'-mt'),!(kit.mt>0)&&$('rm-'+k+'-mt').value.trim()!=='');setBad($('rm-'+k+'-cl'),!(kit.cl>0)&&$('rm-'+k+'-cl').value.trim()!=='');});
+  var all=A.mt>0&&A.cl>0&&B.mt>0&&B.cl>0;
+  $('rm-err').classList.toggle('on',!all&&$('rm-a-mt').value.trim()!==''&&$('rm-a-cl').value.trim()!==''&&$('rm-b-mt').value.trim()!==''&&$('rm-b-cl').value.trim()!=='');
+  $('rm-out').hidden=!all;
+  if(!all)return;
+  var lat=function(k){return k.cl*2000/k.mt;},bw=function(k){return k.mt*8*k.ch/1000;};
+  var la=lat(A),lb=lat(B),ba=bw(A),bb=bw(B);
+  var t=$('rm-tiles');t.innerHTML='';
+  var latWinA=la<lb-1e-9,latWinB=lb<la-1e-9,bwWinA=ba>bb+1e-9,bwWinB=bb>ba+1e-9;
+  t.appendChild(mkTile('Kit A latency',la.toFixed(2)+' ns',latWinA,la.toFixed(2)+' ns'));
+  t.appendChild(mkTile('Kit B latency',lb.toFixed(2)+' ns',latWinB,lb.toFixed(2)+' ns'));
+  t.appendChild(mkTile('Kit A bandwidth',fmt(ba,'x')+' GB/s',bwWinA,fmt(ba,'x')+' GB/s'));
+  t.appendChild(mkTile('Kit B bandwidth',fmt(bb,'x')+' GB/s',bwWinB,fmt(bb,'x')+' GB/s'));
+  var lines=[];
+  var pl=Math.abs(la-lb)/Math.max(la,lb)*100,pb=Math.abs(ba-bb)/Math.min(ba,bb)*100;
+  lines.push(Math.abs(la-lb)<1e-9?'Both kits have the same latency.':'<b>Kit '+(la<lb?'A':'B')+'</b> responds about <b>'+pl.toFixed(1)+'% faster</b> ('+Math.min(la,lb).toFixed(2)+' ns against '+Math.max(la,lb).toFixed(2)+' ns).');
+  lines.push(Math.abs(ba-bb)<1e-9?'Both kits move data at the same rate.':'<b>Kit '+(ba>bb?'A':'B')+'</b> moves about <b>'+pb.toFixed(0)+'% more data</b> per second.');
+  var verdict=(la<lb&&ba>bb)||(lb<la&&bb>ba)?'Kit '+(la<lb?'A':'B')+' wins on both counts.':(Math.abs(la-lb)<1e-9||Math.abs(ba-bb)<1e-9)?'':'It is a trade-off: one is quicker to respond, the other moves more data. Games often like low latency, and big transfers like bandwidth.';
+  $('rm-explain').innerHTML='<h3>The verdict</h3><p>'+lines.join(' ')+' '+verdict+'</p><p style="margin-top:10px;font-size:13px">Latency = CL &times; 2000 &divide; MT/s. Bandwidth = MT/s &times; 8 bytes &times; channels. Real-world gains are usually smaller than the raw numbers.</p>';
+}
+['a','b'].forEach(function(k){
+  mkChips($('rm-'+k+'-chips'),RAMP,function(it){$('rm-'+k+'-mt').value=it.mt;$('rm-'+k+'-cl').value=it.cl;renderRam();});
+  ['mt','cl'].forEach(function(f){$('rm-'+k+'-'+f).addEventListener('input',renderRam);});
+  $('rm-'+k+'-ch').addEventListener('change',renderRam);
+});
+
+/* ---------- tool: copy speeds ---------- */
+var LINKS=[
+  {id:'usb2',name:'USB 2.0',spec:'480 Mbps link',mb:35},
+  {id:'hdd',name:'Hard drive (7200 rpm)',spec:'SATA hard disk',mb:150},
+  {id:'gbe',name:'Gigabit Ethernet',spec:'1 Gbps link',mb:115},
+  {id:'gbe25',name:'2.5 Gb Ethernet',spec:'2.5 Gbps link',mb:280},
+  {id:'usb3g1',name:'USB 3.2 Gen 1',spec:'5 Gbps link',mb:400},
+  {id:'sata',name:'SATA SSD',spec:'6 Gbps link',mb:550},
+  {id:'usb3g2',name:'USB 3.2 Gen 2',spec:'10 Gbps link',mb:900},
+  {id:'gbe10',name:'10 Gb Ethernet',spec:'10 Gbps link',mb:1100},
+  {id:'usb3g2x2',name:'USB 3.2 Gen 2x2',spec:'20 Gbps link',mb:1800},
+  {id:'tb',name:'USB4 / Thunderbolt',spec:'40 Gbps link',mb:2800},
+  {id:'nvme3',name:'NVMe SSD, PCIe 3.0 x4',spec:'32 GT/s link',mb:3200},
+  {id:'nvme4',name:'NVMe SSD, PCIe 4.0 x4',spec:'64 GT/s link',mb:6500},
+  {id:'nvme5',name:'NVMe SSD, PCIe 5.0 x4',spec:'128 GT/s link',mb:12000}
+];
+var cpSize=$('cp-size'),cpUnit=$('cp-unit'),cpFrom=$('cp-from'),cpTo=$('cp-to');
+fillSelect(cpUnit,SIZE.filter(function(u){return u.kind!=='byte'&&u.e>=2&&u.e<=5;}),[
+  {label:'Decimal',test:function(u){return u.kind==='dec';}},{label:'Binary',test:function(u){return u.kind==='bin';}}
+],'GB');
+[cpFrom,cpTo].forEach(function(sel){LINKS.forEach(function(l){var o=document.createElement('option');o.value=l.id;o.textContent=l.name;sel.appendChild(o);});});
+cpFrom.value='hdd';cpTo.value='usb3g1';
+function linkById(id){for(var i=0;i<LINKS.length;i++)if(LINKS[i].id===id)return LINKS[i];return LINKS[0];}
+function renderCopy(){
+  var s=parse(cpSize.value);
+  var bad=!(s>0);setBad(cpSize,bad&&cpSize.value.trim()!=='');
+  $('cp-err').classList.toggle('on',bad&&cpSize.value.trim()!=='');
+  $('cp-result').hidden=bad;$('cp-tbl').parentNode.hidden=bad;
+  if(bad)return;
+  var bytes=s*byId(SIZE,cpUnit.value).f;
+  var from=linkById(cpFrom.value),to=linkById(cpTo.value);
+  var eff=Math.min(from.mb,to.mb),slow=from.mb<=to.mb?from:to;
+  var sec=bytes/(eff*1e6);
+  var big=$('cp-big');big.textContent=fmtDur(sec);bump(big);
+  $('cp-fun').textContent=fun(sec);
+  $('cp-more').innerHTML=from.id===to.id?'Both ends are <b>'+from.name+'</b>, so expect around <b>'+eff+' MB/s</b>.':'The slower end is <b>'+slow.name+'</b>, so the copy runs at about <b>'+eff+' MB/s</b>.'+(from.mb!==to.mb?' The faster end spends its time waiting.':'');
+  var tbl=$('cp-tbl');tbl.innerHTML='';
+  var head=document.createElement('div');head.className='tr head';head.innerHTML='<div>Connection</div><div>Link</div><div>Typical</div><div>Time</div><div></div>';tbl.appendChild(head);
+  var max=Math.max.apply(null,LINKS.map(function(l){return l.mb;})),min=10;
+  LINKS.slice().sort(function(a,b){return a.mb-b.mb;}).forEach(function(l){
+    var r=document.createElement('div');r.className='tr'+(l.id===slow.id?' lim':'');
+    r.innerHTML='<div class="nm"></div><div class="sp"></div><div class="sp"></div><div class="tm2"></div><div class="barwrap"><i></i></div>';
+    r.children[0].textContent=l.name;r.children[1].textContent=l.spec;r.children[2].textContent=l.mb.toLocaleString('en-GB')+' MB/s';r.children[3].textContent=fmtDur(bytes/(l.mb*1e6));
+    var pct=Math.max(5,Math.log(l.mb/min)/Math.log(max/min)*100);
+    r.querySelector('i').setAttribute('data-w',pct);
+    tbl.appendChild(r);
+  });
+  requestAnimationFrame(function(){requestAnimationFrame(function(){Array.prototype.forEach.call(tbl.querySelectorAll('.barwrap i'),function(i){i.style.width=i.getAttribute('data-w')+'%';});});});
+}
+mkChips($('cp-chips'),[{label:'700 MB',v:700,u:'MB'},{label:'10 GB',v:10,u:'GB'},{label:'50 GB',v:50,u:'GB'},{label:'200 GB',v:200,u:'GB'},{label:'1 TB',v:1,u:'TB'},{label:'4 TB',v:4,u:'TB'}],function(it){cpSize.value=it.v;cpUnit.value=it.u;renderCopy();});
+cpSize.addEventListener('input',renderCopy);[cpUnit,cpFrom,cpTo].forEach(function(e){e.addEventListener('change',renderCopy);});
+
+/* ---------- tabs ---------- */
+var TABS=['size','speed','time','video','raid','power','display','ram','copy'];
+function show(tab,push){
+  if(TABS.indexOf(tab)<0)tab='size';
+  TABS.forEach(function(t){
+    var on=t===tab;
+    $('p-'+t).classList.toggle('on',on);
+    var b=$('t-'+t);b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;
+  });
+  if(push&&location.hash!=='#'+tab){try{history.replaceState(null,'','#'+tab);}catch(e){}}
+}
+TABS.forEach(function(t){$('t-'+t).addEventListener('click',function(){show(t,true);});});
+document.querySelector('.tab-groups').addEventListener('keydown',function(e){
+  var i=TABS.indexOf(document.activeElement&&document.activeElement.getAttribute('data-tab'));
+  if(i<0)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault();
+    var n=TABS[(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length];
+    show(n,true);$('t-'+n).focus();
+  }
+});
+window.addEventListener('hashchange',function(){show(location.hash.replace('#',''),false);});
+
+renderSize();renderSpeed();renderTime();renderVideo();renderRaid();renderPower();renderDisplay();renderFps();renderRam();renderCopy();
+show(location.hash.replace('#',''),false);
+
+/* ---------- playful extras ---------- */
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var COLS=['#ff8ab5','#f56a9f','#1a73e8','#fbbc04','#34a853'];
+  function burst(x,y,n,power){
+    for(var i=0;i<n;i++){
+      var s=document.createElement('span');s.className='confetti';
+      var size=6+Math.random()*8,round=Math.random()<.5;
+      s.style.width=size+'px';s.style.height=(round?size:size*.45)+'px';
+      s.style.background=COLS[i%COLS.length];s.style.borderRadius=round?'50%':'3px';
+      document.body.appendChild(s);
+      var a=Math.random()*Math.PI*2,d=(40+Math.random()*90)*power;
+      var dx=Math.cos(a)*d,dy=Math.sin(a)*d-30*power;
+      s.animate([
+        {transform:'translate('+x+'px,'+y+'px) rotate(0)',opacity:1},
+        {transform:'translate('+(x+dx)+'px,'+(y+dy)+'px) rotate('+(Math.random()*540-270)+'deg)',opacity:1,offset:.6},
+        {transform:'translate('+(x+dx*1.1)+'px,'+(y+dy+60)+'px) rotate('+(Math.random()*720-360)+'deg)',opacity:0}
+      ],{duration:750+Math.random()*350,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=(function(el){return function(){el.remove();};})(s);
+    }
+  }
+  var tag=document.querySelector('.htag');
+  if(!tag)return;
+  var WORD=tag.textContent,L='abcdefghijklmnopqrstuvwxyz',timer=null;
+  function scramble(){
+    clearInterval(timer);var tick=0;
+    timer=setInterval(function(){
+      tick++;
+      tag.textContent=WORD.split('').map(function(ch,i){return /[a-z]/i.test(ch)?(tick>4+i*2?ch:L[Math.floor(Math.random()*26)]):ch;}).join('');
+      if(tick>4+WORD.length*2){clearInterval(timer);tag.textContent=WORD;}
+    },50);
+  }
+  tag.addEventListener('mouseenter',scramble);
+  tag.addEventListener('click',function(e){scramble();burst(e.clientX,e.clientY,24,1.5);});
+})();
+})();
+</script>
+</body>
+</html>
