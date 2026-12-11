@@ -12,7 +12,7 @@
 <script src="/gtag.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
 <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -153,6 +153,89 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
   .btns{flex-direction:column;align-items:stretch}
   .o1,.o2,.o3{opacity:.4}
 }
+
+/* ---------- fun layer ---------- */
+:root{--disp:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;--pop:cubic-bezier(.34,1.56,.64,1);--sun:#ffd166;--c:var(--blue)}
+html,body{overflow-x:clip}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.6px) 0 0/28px 28px}
+.logo,.hero h1,.section-title,.sum-n,.sum-r b,.price,.pot-t b,.dlg-card h3,.pop-card b{font-family:var(--disp)}
+.logo:hover span{display:inline-block;animation:wobble .6s}
+
+/* hero */
+.hero{position:relative}
+.badge{transform:rotate(-3deg);transition:transform .4s var(--pop)}
+.badge:hover{transform:rotate(2deg) scale(1.06)}
+.badge iconify-icon{animation:bob 2.4s ease-in-out infinite}
+.hero h1 span{display:inline-block;position:relative;padding-bottom:.12em}
+.hero h1 span::after{content:'';position:absolute;left:0;right:0;bottom:-.02em;height:.16em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='9' viewBox='0 0 28 9'%3E%3Cpath d='M0 4.5Q7 0 14 4.5T28 4.5' fill='none' stroke='%23ffd166' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 50%/28px 9px;animation:squiggle 1.6s linear infinite}
+@keyframes squiggle{to{background-position-x:28px}}
+.stickers{position:absolute;right:24px;top:56px;width:300px;height:340px;pointer-events:none}
+.stk{position:absolute;display:grid;place-items:center;border-radius:26px;border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 18px 40px rgba(0,0,0,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);pointer-events:auto;animation:float 5s ease-in-out infinite;transition:scale .4s var(--pop)}
+.stk:hover{scale:1.18}
+.stk iconify-icon{font-size:46px}
+.s1{width:92px;height:92px;top:0;right:120px;rotate:8deg;background:rgba(139,108,255,.28);color:#d9ccff}
+.s2{width:116px;height:116px;top:96px;right:0;rotate:-9deg;background:rgba(255,95,162,.28);color:#ffc2dc;animation-delay:-1.5s}
+.s2 iconify-icon{font-size:60px}
+.s3{width:84px;height:84px;top:214px;right:136px;rotate:-6deg;background:rgba(31,184,232,.26);color:#a5ecff;animation-delay:-3s}
+.s4{width:56px;height:56px;top:206px;right:24px;rotate:12deg;background:rgba(255,209,102,.24);color:var(--sun);border-radius:20px;animation-delay:-2s}
+.s4 iconify-icon{font-size:30px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-12deg)}}
+@keyframes wobble{0%{transform:rotate(0)}25%{transform:rotate(-14deg) scale(1.15)}50%{transform:rotate(10deg) scale(1.15)}75%{transform:rotate(-5deg)}100%{transform:none}}
+
+/* ribbon */
+.ribbon{overflow:hidden;margin:14px -4vw 40px;padding:13px 0;transform:rotate(-1.6deg);background:var(--grad);box-shadow:0 10px 36px rgba(139,108,255,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+.ribbon-track{display:flex;width:max-content;animation:slide 30s linear infinite}
+.ribbon-track span{font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:-.01em;white-space:nowrap;color:#fff;padding:0 22px}
+.ribbon-track span:nth-child(even){color:var(--sun)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* summary + progress */
+.bar{height:16px;overflow:visible;position:relative}
+.bar i{position:relative;min-width:0;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.22) 0 8px,transparent 8px 16px) 0 0/22px 22px,var(--grad);animation:stripes 1s linear infinite;transition:width .8s var(--pop)}
+.bar i::after{content:'🚀';position:absolute;right:-12px;top:50%;font-size:22px;line-height:1;transform:translateY(-52%) rotate(45deg);filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+@keyframes stripes{to{background-position:22px 0,0 0}}
+#mood{text-align:center;margin-top:12px;font-weight:700;color:var(--ink2)}
+
+/* cards */
+.section-title{display:flex;align-items:center;gap:12px}
+.section-title::after{content:'';flex:1;height:0;border-top:3px dotted rgba(255,255,255,.18)}
+.part{--tilt:0deg;transform:rotate(var(--tilt));transition:transform .5s var(--pop),border-color .25s,opacity .3s,background .25s;animation:ProjectAppear .7s var(--pop) both;animation-delay:calc(var(--i)*70ms)}
+.part:nth-child(odd){--tilt:-.35deg}
+.part:nth-child(even){--tilt:.35deg}
+.part:nth-child(5n+1){--c:#b79bff}
+.part:nth-child(5n+2){--c:#ff8fc0}
+.part:nth-child(5n+3){--c:#6fdcff}
+.part:nth-child(5n+4){--c:#ffd166}
+.part:nth-child(5n+5){--c:#8ff0c4}
+.part:hover{transform:translateY(-5px) rotate(0) scale(1.012);border-color:var(--c)}
+.part:not(.bought):hover .ico{animation:wobble .6s}
+.ico{background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c)}
+.pot .ico{background:var(--grad);color:#fff;animation:bob 3s ease-in-out infinite}
+.price{padding:4px 14px 5px;border-radius:14px;background:rgba(255,209,102,.1);border:1.5px dashed rgba(255,209,102,.5);color:#ffe6a6;rotate:-2deg;white-space:nowrap}
+.part.bought .price{background:none;border-color:var(--edge)}
+.cta{transition:transform .45s var(--pop),box-shadow .3s,filter .2s}
+.cta:hover{transform:translateY(-4px) rotate(-1.5deg) scale(1.04)}
+.btn-buy{transition:transform .45s var(--pop),background .2s,border-color .2s}
+.btn-buy:not(:disabled):hover{transform:translateY(-3px) rotate(1.5deg) scale(1.04)}
+.part.bought .done-tag{animation:pop-in .6s var(--pop)}
+@keyframes pop-in{from{transform:scale(.3) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes ProjectAppear{from{opacity:0;translate:0 44px;scale:.94}to{opacity:1;translate:0 0;scale:1}}
+
+/* dialogs */
+.dlg-card,.pop-card{transform:scale(.8) rotate(-4deg) translateY(24px);transition:transform .55s var(--pop)}
+.dlg-ico{animation:bob 2.4s ease-in-out infinite}
+
+@media(hover:none){
+  .part:hover,.part.bought:hover{transform:rotate(var(--tilt));border-color:var(--edge)}
+  .cta:hover,.btn-buy:not(:disabled):hover{transform:none}
+  .stk:hover{scale:1}
+}
+@media(max-width:980px){.stickers{display:none}}
+@media(max-width:520px){.ribbon-track span{font-size:16px}.price{rotate:0deg}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 @media print{body{background:#fff}.orb,nav,.pop,.dlg{display:none!important}}
 </style>
 </head>
@@ -178,14 +261,22 @@ footer{max-width:1120px;margin:24px auto 0;padding:28px 24px 40px;border-top:1px
 
 <header class="hero">
   <div class="badge glass"><iconify-icon icon="ph:cake-duotone" style="font-size:17px;color:#ff9bc8"></iconify-icon> It's my birthday</div>
+  <div class="stickers" aria-hidden="true">
+    <span class="stk s1"><iconify-icon icon="ph:cpu-duotone"></iconify-icon></span>
+    <span class="stk s2"><iconify-icon icon="ph:cake-duotone"></iconify-icon></span>
+    <span class="stk s3"><iconify-icon icon="ph:game-controller-duotone"></iconify-icon></span>
+    <span class="stk s4"><iconify-icon icon="ph:sparkle-duotone"></iconify-icon></span>
+  </div>
   <h1>Ilan's <span>birthday list.</span></h1>
   <p>It's my birthday soon! I am saving up to build a PC! I made this handy website so that I can get collections! There are links to buy the parts and if you decide to get one for me, just tap the 'I've bought this' button and it will cross it out for everyone so nobody else buys the same thing. If you don't want to buy something, you can still chip in using the link at the bottom of the page.</p>
 </header>
 
+<div class="ribbon" aria-hidden="true"><div class="ribbon-track"><span>Happy birthday to me</span><span>✦</span><span>Help build the PC</span><span>✦</span><span>Tap a part to claim it</span><span>✦</span><span>Cross it off the list</span><span>✦</span><span>Happy birthday to me</span><span>✦</span><span>Help build the PC</span><span>✦</span><span>Tap a part to claim it</span><span>✦</span><span>Cross it off the list</span><span>✦</span></div></div>
+
 <main class="wrap">
   <div class="summary glass">
     <div><div class="sum-n"><span id="n">0</span> <small>of <span id="t">9</span></small></div><div class="sum-l">parts bought</div></div>
-    <div class="bar"><i id="bar"></i></div>
+    <div><div class="bar"><i id="bar"></i></div><div class="sum-l" id="mood"></div></div>
     <div class="sum-r"><b id="left">£0.00</b><div class="sum-l">still to buy</div></div>
   </div>
   <div class="msg" id="msg"></div>
@@ -267,6 +358,8 @@ function render(){
   });
   $('#n').textContent=bought.size;$('#t').textContent=PARTS.length;
   $('#bar').style.width=(bought.size/PARTS.length*100)+'%';
+  const n=bought.size,t=PARTS.length;
+  $('#mood').textContent=n===0?"Nothing yet. Be the first to tick one off!":n===t?"Every part is bought. Build time!":n/t>=.5?`Over halfway! ${t-n} to go`:`${n} down, ${t-n} to go`;
   $('#left').textContent=gbp(left);
 }
 
