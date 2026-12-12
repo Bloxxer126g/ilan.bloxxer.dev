@@ -242,15 +242,13 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .dlg-form input:focus,.dlg-form textarea:focus{outline:none;border-color:var(--blue);background:rgba(0,0,0,.4)}
 .dlg-form input.bad{border-color:var(--coral)}
 .dlg-count{font-size:12px;color:var(--mut);font-weight:600;font-weight:600;text-align:right;margin-top:-6px}
-.board-sub{color:var(--ink2);font-size:14px;margin:-6px 0 18px}
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:24px}
-.note{border-radius:24px;padding:18px 20px;background:var(--glass);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi);animation:pop-in .6s var(--pop) both;overflow-wrap:anywhere;display:flex;flex-direction:column}
-.note:nth-child(odd){rotate:-.8deg}.note:nth-child(even){rotate:.8deg}
-.note p{font-size:15px;line-height:1.55;color:var(--ink);white-space:pre-wrap;flex:1}
-.note b{display:block;margin-top:12px;font-size:14px;font-weight:800;color:var(--c,var(--blue))}
-.note small{display:block;margin-top:2px;font-size:12px;color:var(--mut);font-weight:600}
-.note:nth-child(5n+1){--c:#b79bff}.note:nth-child(5n+2){--c:#ff8fc0}.note:nth-child(5n+3){--c:#6fdcff}.note:nth-child(5n+4){--c:#ffd166}.note:nth-child(5n+5){--c:#8ff0c4}
-.wall-empty{grid-column:1/-1;text-align:center;color:var(--mut);font-size:14px;padding:18px;border:1px dashed var(--edge);border-radius:24px}
+.btns{flex-wrap:wrap;justify-content:flex-end}
+.pnote{width:100%;flex:none;max-width:280px;margin-left:auto;text-align:right;font-size:13px;line-height:1.45;color:var(--ink2);overflow-wrap:anywhere;white-space:pre-wrap}
+.pnote[hidden]{display:none}
+.pnote b{display:block;margin-top:2px;font-weight:800;color:var(--done);white-space:normal}
+.part.bought{opacity:1}
+.part.bought .ico,.part.bought .price,.part.bought .btns~*,.part.bought>div:nth-child(2){opacity:.5}
+@media(max-width:760px){.pnote{max-width:none;text-align:left;margin-left:0}}
 @media(max-width:980px){.stickers{display:none}}
 @media(max-width:520px){.ribbon-track span{font-size:16px}.price{rotate:0deg}}
 @media(prefers-reduced-motion:reduce){
@@ -319,9 +317,6 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div class="pot-t"><b>Rather chip in some money?</b><span>Pay into the shared pot and I'll put it towards the parts that are left.</span></div>
     <a class="cta" href="https://pay.collctiv.com/me-8414" target="_blank" rel="noopener">Pay into the pot <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
   </div>
-  <h2 class="section-title">Message board</h2>
-  <p class="board-sub">Everyone who buys a part can leave a birthday message. They show up here.</p>
-  <div class="wall" id="wall"></div>
 </main>
 
 <footer>Prices include shipping and taxes where listed, so they may shift a little.<br>Parts list from PCPartPicker<span class="blink">_</span></footer>
@@ -365,6 +360,7 @@ const dealNote=p=>{
 const $=s=>document.querySelector(s);
 const gbp=n=>'£'+n.toFixed(2);
 const bought=new Set();
+const notes={};
 const msg=(t,info)=>{const m=$('#msg');m.textContent=t||'';m.className='msg'+(t?' visible':'')+(info?' info':'');};
 
 function render(){
@@ -379,13 +375,16 @@ function render(){
           <a class="cta" href="${URLS[p.id]||LIST}" target="_blank" rel="noopener">Get the part <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
           <button class="btn-buy" data-id="${p.id}">I've bought this</button>
           <span class="chip ok done-tag"><iconify-icon icon="ph:check-circle-bold"></iconify-icon> Purchased</span>
+          <div class="pnote" hidden></div>
         </div>
       </div>`).join('');
   }
   let left=0;
   PARTS.forEach(p=>{
     const done=bought.has(p.id);
-    $('#p-'+p.id).classList.toggle('bought',done);
+    const el=$('#p-'+p.id);el.classList.toggle('bought',done);
+    const nt=notes[p.id],pn=el.querySelector('.pnote');
+    if(done&&nt&&nt.name){pn.innerHTML=(nt.note?'“'+esc(nt.note)+'”':'')+'<b>'+(nt.note?'– ':'From ')+esc(nt.name)+'</b>';pn.hidden=false;}else pn.hidden=true;
     if(!done)left+=p.price;
   });
   $('#n').textContent=bought.size;$('#t').textContent=PARTS.length;
@@ -455,10 +454,10 @@ async function load(){
     if(!r.ok)throw 0;
     const rows=await r.json();
     rows.forEach(row=>bought.add(row.id));
-    notes=rows.filter(x=>x.note&&x.note.trim());
+    rows.forEach(x=>{if(x.name||x.note)notes[x.id]={name:x.name,note:x.note};});
     msg('');
   }catch(e){msg("Couldn't load the latest purchases. Try refreshing in a minute.");}
-  render();renderBoard();
+  render();
 }
 
 $('#list').addEventListener('click',async e=>{
@@ -469,20 +468,11 @@ $('#list').addEventListener('click',async e=>{
   b.disabled=true;bought.add(id);render();
   try{
     const r=await fetch(SB_URL+'/rest/v1/purchased',{method:'POST',headers:{...H,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id,name:who.name,note:who.note||null})});
-    if(!r.ok&&r.status!==409){const t=await r.text();throw new Error(r.status+' '+t);}msg('');confetti(cxp,cyp);thank(p.name);if(r.ok&&who.note){notes.unshift({id,name:who.name,note:who.note});renderBoard();}
+    if(!r.ok&&r.status!==409){const t=await r.text();throw new Error(r.status+' '+t);}msg('');confetti(cxp,cyp);thank(p.name);if(r.ok){notes[id]={name:who.name,note:who.note};render();}
   }catch(err){bought.delete(id);b.disabled=false;render();console.error(err);msg("That didn't save, so the part is still on the list. ("+(err.message||'network error').slice(0,160)+")");}
 });
 
-/* ---------- message board ---------- */
-let notes=[];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function renderBoard(){
-  const w=$('#wall');
-  w.innerHTML=notes.length?notes.map(n=>{
-    const part=PARTS.find(x=>x.id===n.id);
-    return `<div class="note"><p>${esc(n.note)}</p><b>${esc(n.name||'Anonymous')}</b>${part?`<small>bought the ${esc(part.cat.toLowerCase())}</small>`:''}</div>`;
-  }).join(''):'<div class="wall-empty">No messages yet. Buy a part and be the first!</div>';
-}
 
 render();load();
 setTimeout(()=>confetti(innerWidth/2,innerHeight*.45),500);
