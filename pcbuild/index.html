@@ -231,6 +231,26 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   .cta:hover,.btn-buy:not(:disabled):hover{transform:none}
   .stk:hover{scale:1}
 }
+
+/* ---------- message board ---------- */
+.dlg-card{max-height:calc(100vh - 40px);overflow-y:auto}
+.dlg-form{display:grid;gap:12px;margin-top:18px}
+.dlg-form label{font-size:13px;font-weight:700;color:var(--ink2);display:grid;gap:6px}
+.dlg-form input,.dlg-form textarea{font:inherit;font-size:15px;color:var(--ink);background:rgba(0,0,0,.28);border:1px solid var(--edge);border-radius:18px;padding:12px 16px;width:100%;resize:vertical;transition:border-color .2s,background .2s}
+.dlg-form textarea{min-height:84px;line-height:1.5}
+.dlg-form input::placeholder,.dlg-form textarea::placeholder{color:var(--mut)}
+.dlg-form input:focus,.dlg-form textarea:focus{outline:none;border-color:var(--blue);background:rgba(0,0,0,.4)}
+.dlg-form input.bad{border-color:var(--coral)}
+.dlg-count{font-size:12px;color:var(--mut);font-weight:600;font-weight:600;text-align:right;margin-top:-6px}
+.board-sub{color:var(--ink2);font-size:14px;margin:-6px 0 18px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:24px}
+.note{border-radius:24px;padding:18px 20px;background:var(--glass);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi);animation:pop-in .6s var(--pop) both;overflow-wrap:anywhere;display:flex;flex-direction:column}
+.note:nth-child(odd){rotate:-.8deg}.note:nth-child(even){rotate:.8deg}
+.note p{font-size:15px;line-height:1.55;color:var(--ink);white-space:pre-wrap;flex:1}
+.note b{display:block;margin-top:12px;font-size:14px;font-weight:800;color:var(--c,var(--blue))}
+.note small{display:block;margin-top:2px;font-size:12px;color:var(--mut);font-weight:600}
+.note:nth-child(5n+1){--c:#b79bff}.note:nth-child(5n+2){--c:#ff8fc0}.note:nth-child(5n+3){--c:#6fdcff}.note:nth-child(5n+4){--c:#ffd166}.note:nth-child(5n+5){--c:#8ff0c4}
+.wall-empty{grid-column:1/-1;text-align:center;color:var(--mut);font-size:14px;padding:18px;border:1px dashed var(--edge);border-radius:24px}
 @media(max-width:980px){.stickers{display:none}}
 @media(max-width:520px){.ribbon-track span{font-size:16px}.price{rotate:0deg}}
 @media(prefers-reduced-motion:reduce){
@@ -247,6 +267,15 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <h3 id="dlg-h">Have you bought this?</h3>
   <div class="dlg-name" id="dlg-name"></div>
   <p>Only say yes once the order is placed, so nobody else buys it twice. It can't be undone from here.</p>
+  <div class="dlg-form">
+    <label>Your name
+      <input id="d-name" maxlength="40" placeholder="e.g. Aunty Sam" autocomplete="given-name">
+    </label>
+    <label>Birthday message <span style="font-weight:600;color:var(--mut)">(optional)</span>
+      <textarea id="d-note" maxlength="300" placeholder="Happy birthday Ilan!"></textarea>
+    </label>
+    <div class="dlg-count"><span id="d-left">300</span> characters left</div>
+  </div>
   <div class="dlg-btns">
     <button class="cta" id="dlg-yes">Yes, I've bought it <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></button>
     <button class="btn-buy" id="dlg-no">Not yet</button>
@@ -290,6 +319,9 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div class="pot-t"><b>Rather chip in some money?</b><span>Pay into the shared pot and I'll put it towards the parts that are left.</span></div>
     <a class="cta" href="https://pay.collctiv.com/me-8414" target="_blank" rel="noopener">Pay into the pot <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
   </div>
+  <h2 class="section-title">Message board</h2>
+  <p class="board-sub">Everyone who buys a part can leave a birthday message. They show up here.</p>
+  <div class="wall" id="wall"></div>
 </main>
 
 <footer>Prices include shipping and taxes where listed, so they may shift a little.<br>Parts list from PCPartPicker<span class="blink">_</span></footer>
@@ -388,12 +420,22 @@ function tick(){
 }
 function ask(name){
   return new Promise(res=>{
-    const d=$('#dlg'),yes=$('#dlg-yes'),no=$('#dlg-no');
-    $('#dlg-name').textContent=name;d.classList.add('show');no.focus();
-    const done=v=>{d.classList.remove('show');yes.onclick=no.onclick=d.onclick=null;document.removeEventListener('keydown',key);res(v);};
+    const d=$('#dlg'),yes=$('#dlg-yes'),no=$('#dlg-no'),nm=$('#d-name'),nt=$('#d-note');
+    let saved='';try{saved=localStorage.getItem('wishName')||'';}catch(_){}
+    $('#dlg-name').textContent=name;nm.value=saved;nt.value='';nm.classList.remove('bad');$('#d-left').textContent=300;
+    d.classList.add('show');(saved?nt:nm).focus();
+    const upd=()=>{$('#d-left').textContent=300-nt.value.length;};
+    nt.addEventListener('input',upd);nm.addEventListener('input',()=>nm.classList.remove('bad'));
+    const done=v=>{d.classList.remove('show');yes.onclick=no.onclick=d.onclick=null;document.removeEventListener('keydown',key);nt.removeEventListener('input',upd);res(v);};
     const key=e=>{if(e.key==='Escape')done(false);};
     document.addEventListener('keydown',key);
-    yes.onclick=()=>done(true);no.onclick=()=>done(false);
+    yes.onclick=()=>{
+      const who=nm.value.trim();
+      if(!who){nm.classList.add('bad');nm.focus();return;}
+      try{localStorage.setItem('wishName',who);}catch(_){}
+      done({name:who,note:nt.value.trim()});
+    };
+    no.onclick=()=>done(false);
     d.onclick=e=>{if(e.target===d)done(false);};
   });
 }
@@ -408,25 +450,39 @@ $('#pop').addEventListener('click',()=>{clearTimeout(popT);$('#pop').classList.r
 async function load(){
   msg("Loading what's already been bought…",true);
   try{
-    const r=await fetch(SB_URL+'/rest/v1/purchased?select=id',{headers:H});
+    let r=await fetch(SB_URL+'/rest/v1/purchased?select=id,name,note,bought_at&order=bought_at.desc',{headers:H});
+    if(!r.ok)r=await fetch(SB_URL+'/rest/v1/purchased?select=id',{headers:H});
     if(!r.ok)throw 0;
-    (await r.json()).forEach(row=>bought.add(row.id));
+    const rows=await r.json();
+    rows.forEach(row=>bought.add(row.id));
+    notes=rows.filter(x=>x.note&&x.note.trim());
     msg('');
   }catch(e){msg("Couldn't load the latest purchases. Try refreshing in a minute.");}
-  render();
+  render();renderBoard();
 }
 
 $('#list').addEventListener('click',async e=>{
   const b=e.target.closest('.btn-buy');if(!b)return;
   const id=b.dataset.id,p=PARTS.find(x=>x.id===id);
-  if(!(await ask(p.name)))return;
+  const who=await ask(p.name);if(!who)return;
   const br=b.getBoundingClientRect(),cxp=br.left+br.width/2,cyp=br.top+br.height/2;
   b.disabled=true;bought.add(id);render();
   try{
-    const r=await fetch(SB_URL+'/rest/v1/purchased',{method:'POST',headers:{...H,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id})});
-    if(!r.ok&&r.status!==409){const t=await r.text();throw new Error(r.status+' '+t);}msg('');confetti(cxp,cyp);thank(p.name);
+    const r=await fetch(SB_URL+'/rest/v1/purchased',{method:'POST',headers:{...H,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id,name:who.name,note:who.note||null})});
+    if(!r.ok&&r.status!==409){const t=await r.text();throw new Error(r.status+' '+t);}msg('');confetti(cxp,cyp);thank(p.name);if(r.ok&&who.note){notes.unshift({id,name:who.name,note:who.note});renderBoard();}
   }catch(err){bought.delete(id);b.disabled=false;render();console.error(err);msg("That didn't save, so the part is still on the list. ("+(err.message||'network error').slice(0,160)+")");}
 });
+
+/* ---------- message board ---------- */
+let notes=[];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderBoard(){
+  const w=$('#wall');
+  w.innerHTML=notes.length?notes.map(n=>{
+    const part=PARTS.find(x=>x.id===n.id);
+    return `<div class="note"><p>${esc(n.note)}</p><b>${esc(n.name||'Anonymous')}</b>${part?`<small>bought the ${esc(part.cat.toLowerCase())}</small>`:''}</div>`;
+  }).join(''):'<div class="wall-empty">No messages yet. Buy a part and be the first!</div>';
+}
 
 render();load();
 setTimeout(()=>confetti(innerWidth/2,innerHeight*.45),500);
