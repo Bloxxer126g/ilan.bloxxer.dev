@@ -8,4 +8,4 @@ some body text
 <br>
 some more body text
 <br>
-check out my friend’s website at [https://bloxxer.dev] (bloxxer.dev)
+check out my friend’s website at [bloxxer.dev](https://bloxxer.dev)
