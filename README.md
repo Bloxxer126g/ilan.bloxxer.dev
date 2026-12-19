@@ -1,11 +1,11 @@
 # ilan.bloxxer.dev
-<br>
-this is a website
-<br>
-it is hosted on a pc with a cloudflare tunnel
-<br>
-some body text
-<br>
-some more body text
-<br>
-check out my friend’s website at [bloxxer.dev] (https://bloxxer.dev)
+
+This is a website.
+
+It is hosted on a PC with a Cloudflare Tunnel.
+
+Some body text.
+
+Some more body text.
+
+Check out my friend’s website at [bloxxer.dev](https://bloxxer.dev).
