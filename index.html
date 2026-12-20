@@ -71,6 +71,8 @@ nav{position:sticky;top:14px;z-index:100;max-width:1120px;margin:14px auto 0;pad
 .beta-btn .arr{background:var(--blue);color:#fff}
 .beta-btn:hover{background:#c2d7fb;transform:translateY(-3px) rotate(1.5deg);box-shadow:0 8px 18px rgba(26,115,232,.25)}
 .beta-btn:hover .arr{transform:translateX(4px) rotate(-45deg) scale(1.15)}
+.beta-btns{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:20px}
+.beta-btns .beta-btn{margin-top:0}
 
 /* floating shapes */
 .shape{position:absolute;pointer-events:none;z-index:0;animation:float 7s ease-in-out infinite}
@@ -150,7 +152,7 @@ footer{max-width:1120px;margin:32px auto 0;padding:0 24px 48px}
       </h1>
       <div class="hero-side">
         <p>Select a project below to launch it.</p>
-        <a class="beta-btn" href="https://beta-ilan.bloxxer.dev">Try the new version <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
+        <div class="beta-btns"><a class="beta-btn" href="https://beta-ilan.bloxxer.dev">Try the new version <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a><a class="beta-btn" href="https://ilan-uptime.vercel.app">Check the uptime <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a></div>
       </div>
     </div>
   </header>
@@ -185,6 +187,14 @@ footer{max-width:1120px;margin:32px auto 0;padding:0 24px 48px}
       <div class="project-icon"><iconify-icon icon="ph:lock-key-duotone"></iconify-icon></div>
       <div class="project-foot">
         <div><div class="project-name">Cipher</div><div class="project-desc">Encode and decode ciphers</div></div>
+        <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
+      </div>
+    </a>
+
+    <a class="project" style="--c:#e8845a;--c-on:#1a0b05" href="/vocab" title="Latin vocabulary quizzes for Suburani Book 1">
+      <div class="project-icon"><iconify-icon icon="ph:bank-duotone"></iconify-icon></div>
+      <div class="project-foot">
+        <div><div class="project-name">Suburani vocab</div><div class="project-desc">Latin vocabulary tester</div></div>
         <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
       </div>
     </a>
