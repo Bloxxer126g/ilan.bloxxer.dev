@@ -70,12 +70,25 @@ nav{position:sticky;top:14px;z-index:100;max-width:1120px;margin:14px auto 0;pad
 .form-row{position:relative}
 .form-row label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-bottom:8px;padding-left:6px}
 .form-row .hint{font-size:12px;color:var(--mut);margin-top:8px;padding-left:6px}
-input[type=text],input[type=datetime-local]{width:100%;background:var(--surf2);border:2px solid transparent;border-radius:24px;color:var(--ink);font:500 16px var(--body);padding:16px 20px;outline:none;transition:border-color .15s,background .15s,border-radius .3s}
-input[type=text]:focus,input[type=datetime-local]:focus{border-color:var(--lime-deep);background:#fff;border-radius:18px}
+input[type=text],input[type=password],input[type=datetime-local]{width:100%;background:var(--surf2);border:2px solid transparent;border-radius:24px;color:var(--ink);font:500 16px var(--body);padding:16px 20px;outline:none;transition:border-color .15s,background .15s,border-radius .3s}
+input[type=text]:focus,input[type=password]:focus,input[type=datetime-local]:focus{border-color:var(--lime-deep);background:#fff;border-radius:18px}
 input::placeholder{color:#80868b}
 .dt-grid{display:grid;grid-template-columns:1fr 130px;gap:12px}
 .input-wrap{position:relative}
 .date-display{cursor:pointer}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0;grid-column:1/-1}
+.choices legend{font-size:13px;font-weight:600;color:var(--mut);margin-bottom:8px;padding-left:6px}
+.choice{display:flex;gap:12px;align-items:flex-start;background:var(--surf2);border:2px solid transparent;border-radius:24px;padding:14px 18px;cursor:pointer}
+.choice:has(:checked){border-color:var(--lime-deep);background:var(--lime-c)}
+.choice input{accent-color:var(--lime-deep);margin-top:4px}
+.choice small{display:block;color:var(--mut)}
+#pw-row{grid-column:1/-1}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.tile{display:block;background:var(--surf);border:1px solid var(--line);border-radius:28px 28px 28px 10px;padding:22px;overflow-wrap:anywhere}
+.tile:hover{border-color:var(--lime-deep);background:var(--lime-c)}
+.tile b{display:block;font:800 22px/1.15 var(--disp)}
+.tile strong{display:block;margin-top:14px;color:var(--lime-deep);font-variant-numeric:tabular-nums}
+.tile small{color:var(--mut)}
 /* calendar */
 .calendar-pop{position:absolute;top:calc(100% + 10px);left:0;z-index:300;background:var(--surf);border:1px solid var(--line);border-radius:32px;width:min(310px,calc(100vw - 64px));padding:18px;display:none;box-shadow:0 18px 40px rgba(60,64,67,.28)}
 .calendar-pop.open{display:block;animation:pop .4s var(--spring) both;transform-origin:top left}
@@ -160,6 +173,8 @@ footer{max-width:1120px;margin:32px auto 0;padding:0 24px 48px}
 
 @media(max-width:860px){.planner-card{grid-template-columns:1fr}}
 @media(max-width:520px){
+  .choices{grid-template-columns:1fr}
+  nav .logo div{display:none}
   .hero{padding-top:40px}
   .shape{display:none}
   .planner-card{padding:22px;border-radius:32px}
@@ -176,6 +191,7 @@ footer{max-width:1120px;margin:32px auto 0;padding:0 24px 48px}
 <nav>
   <a class="logo" href="./"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><div>count<span>down</span></div></a>
   <div class="nav-right">
+    <a href="?board" style="padding:10px 14px;font-weight:700">Board</a>
     <a class="cta" href="./">New countdown <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></a>
   </div>
 </nav>
@@ -217,6 +233,16 @@ footer{max-width:1120px;margin:32px auto 0;padding:0 24px 48px}
         </div>
         <div class="hint">In your own time zone. Everyone who opens the link sees it in theirs.</div>
       </div>
+      <fieldset class="choices">
+        <legend>Who can see it?</legend>
+        <label class="choice"><input type="radio" name="vis" value="public"><span><b>Public</b><small>Shown on the board for everyone</small></span></label>
+        <label class="choice"><input type="radio" name="vis" value="private"><span><b>Password</b><small>Not on the board. Needs the link and password</small></span></label>
+      </fieldset>
+      <div class="form-row" id="pw-row" hidden>
+        <label for="pw">Password</label>
+        <input type="password" id="pw" maxlength="64" autocomplete="new-password">
+        <div class="hint">Don’t reuse a password from another account.</div>
+      </div>
       <button class="btn-plan" id="create">Create countdown <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></button>
     </div>
     <div class="error-state" id="home-error" hidden><p></p></div>
@@ -250,6 +276,30 @@ footer{max-width:1120px;margin:32px auto 0;padding:0 24px 48px}
         <button class="btn-copy" id="copy">Copy link <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></button>
       </div>
     </div>
+  </section>
+</main>
+
+<!-- Board view -->
+<main id="board" hidden>
+  <section class="results">
+    <div class="status-row"><h1 class="place-name">Public countdowns</h1></div>
+    <p id="board-empty" hidden>Nothing on the board yet. <a href="./"><u>Make the first one.</u></a></p>
+    <div class="board" id="board-list"></div>
+  </section>
+</main>
+
+<!-- Password view -->
+<main id="lock" hidden>
+  <section class="results">
+    <form class="planner-card one" id="lock-form">
+      <div class="card-title">This countdown has a password</div>
+      <div class="form-row">
+        <label for="lock-pw">Password</label>
+        <input type="password" id="lock-pw" maxlength="64" required>
+      </div>
+      <button class="btn-plan">Open countdown <span class="arr"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span></button>
+      <div class="error-state" id="lock-error" hidden><p>Wrong password. Try again.</p></div>
+    </form>
   </section>
 </main>
 
@@ -304,10 +354,10 @@ async function rpc(fn, args) {
 }
 
 function show(id) {
-  ['home', 'view', 'gone'].forEach(k => $('#' + k).hidden = k !== id);
+  ['home', 'view', 'gone', 'board', 'lock'].forEach(k => $('#' + k).hidden = k !== id);
 }
 function fatal(msg) {
-  ['home', 'view', 'gone'].forEach(k => $('#' + k).hidden = true);
+  ['home', 'view', 'gone', 'board', 'lock'].forEach(k => $('#' + k).hidden = true);
   $('#fatal').hidden = false;
   $('#fatal p').textContent = msg;
 }
@@ -398,6 +448,8 @@ function initHome() {
     timeInp.value = pad(hh) + ':' + pad(mm);
   });
 
+  document.querySelectorAll('[name=vis]').forEach(r => r.addEventListener('change', () => $('#pw-row').hidden = r.value !== 'private'));
+
   $('#create').addEventListener('click', async () => {
     err.hidden = true;
     const name = $('#name').value.trim();
@@ -410,10 +462,16 @@ function initHome() {
     if (hh > 23 || mm > 59) return showErr('Enter a valid time, like 18:30.');
     const d = new Date(selected.getFullYear(), selected.getMonth(), selected.getDate(), hh, mm);
     if (isNaN(d) || d.getTime() <= Date.now()) return showErr('Pick a time in the future.');
+    const vis = $('[name=vis]:checked');
+    if (!vis) return showErr('Choose Public or Password.');
+    const isPublic = vis.value === 'public';
+    const pw = isPublic ? null : $('#pw').value;
+    if (!isPublic && (pw.length < 4 || pw.length > 64)) return showErr('Use a password of 4 to 64 characters.');
     const btn = $('#create');
     btn.disabled = true;
     try {
-      const id = await rpc('create_countdown', { p_name: name, p_event_at: d.toISOString() });
+      const id = await rpc('create_countdown_v2', { p_name: name, p_event_at: d.toISOString(), p_public: isPublic, p_password: pw });
+      if (pw) remember(id, pw); // so the creator isn't asked straight away
       location.href = location.pathname + '?c=' + encodeURIComponent(id);
     } catch (e) {
       btn.disabled = false;
@@ -424,14 +482,37 @@ function initHome() {
 }
 
 /* ---------- View ---------- */
+// per-tab memory of passwords; fine if storage is blocked
+function remember(id, pw) { try { sessionStorage.setItem('pw:' + id, pw); } catch {} }
+function recall(id) { try { return sessionStorage.getItem('pw:' + id); } catch { return null; } }
+
 async function initView(id) {
   if (!/^[a-z0-9]{4,16}$/i.test(id)) return show('gone');
+  const load = async pw => {
+    const res = await rpc('get_countdown_v2', { p_id: id, p_password: pw });
+    return res && res[0];
+  };
   let row;
-  try {
-    const res = await rpc('get_countdown', { p_id: id });
-    row = res && res[0];
-  } catch (e) { return fatal(e.message); }
+  try { row = await load(recall(id)); }
+  catch (e) { return fatal(e.message); }
   if (!row) return show('gone');
+  if (!row.locked) return render(id, row);
+
+  show('lock');
+  $('#lock-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    $('#lock-error').hidden = true;
+    const pw = $('#lock-pw').value;
+    let res;
+    try { res = await load(pw); } catch (x) { return fatal(x.message); }
+    if (!res) return show('gone');
+    if (res.locked) return $('#lock-error').hidden = false;
+    remember(id, pw);
+    render(id, res);
+  });
+}
+
+function render(id, row) {
 
   const ev = new Date(row.event_at).getTime();
   const offset = new Date(row.server_now).getTime() - Date.now(); // corrects a wrong device clock
@@ -480,9 +561,38 @@ async function initView(id) {
   }
 }
 
+/* ---------- Board ---------- */
+async function initBoard() {
+  show('board');
+  let rows;
+  try { rows = await rpc('list_public_countdowns', {}); }
+  catch (e) { return fatal(e.message); }
+  if (!rows.length) return $('#board-empty').hidden = false;
+  const tiles = rows.map(row => {
+    const a = document.createElement('a'), name = document.createElement('b'),
+          left = document.createElement('strong'), date = document.createElement('small');
+    a.className = 'tile';
+    a.href = '?c=' + encodeURIComponent(row.id);
+    name.textContent = row.name;
+    date.textContent = new Date(row.event_at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+    a.append(name, left, date);
+    $('#board-list').append(a);
+    return { left, ev: new Date(row.event_at).getTime() };
+  });
+  const offset = new Date(rows[0].server_now).getTime() - Date.now();
+  const tick = () => tiles.forEach(t => {
+    const s = Math.floor((t.ev - Date.now() - offset) / 1000);
+    t.left.textContent = s <= 0 ? 'It’s time' :
+      Math.floor(s / 86400) + 'd ' + pad(Math.floor(s % 86400 / 3600)) + 'h ' + pad(Math.floor(s % 3600 / 60)) + 'm ' + pad(s % 60) + 's';
+  });
+  tick();
+  setInterval(tick, 1000);
+}
+
 /* ---------- Start ---------- */
-const id = new URLSearchParams(location.search).get('c');
-id ? initView(id) : initHome();
+const params = new URLSearchParams(location.search);
+const id = params.get('c');
+id ? initView(id) : params.has('board') ? initBoard() : initHome();
 
 /* ---------- Playful extras ---------- */
 (function () {
