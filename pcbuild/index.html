@@ -255,6 +255,9 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 @media print{body{background:#fff}.orb,nav,.pop,.dlg{display:none!important}}
+.part.crossed .name,.part.crossed .price{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mut)}
+.part.crossed .btns{display:none}
+.part.crossed{opacity:.5}
 </style>
 </head>
 <body>
@@ -336,12 +339,10 @@ const URLS = {
   ssd2:   'https://uk.webuy.com/product-detail?id=sssdsamsm961512gb',
   gpu:    'https://uk.webuy.com/product-detail?id=SGRAAMDRADRX5808GB',
   case:   'https://www.amazon.co.uk/dp/B0DJC85TFY',
-  kb:     'https://www.amazon.co.uk/dp/B0FSLTXBD5',
   ram1:   'https://uk.webuy.com/product-detail?id=smem16g32002',
   ram2:   'https://uk.webuy.com/product-detail?id=smem16g32002'
 };
 const PARTS = [
-  {id:'kb',   cat:'Keyboard',     name:'MSI Forge GK320 UK keyboard, red switches',           price:39.99,  icon:'ph:keyboard-duotone',     until:'2026-11-30', url:LIST},
   {id:'cpu',   cat:'Processor',    name:'AMD Ryzen 9 5900X 3.7 GHz 12-core',                  price:200.00, icon:'ph:cpu-duotone',url:LIST},
   {id:'cooler',cat:'CPU cooler',   name:'Cooler Master MasterLiquid Core Nex Digital',          price:49.99,  icon:'ph:fan-duotone',url:LIST},
   {id:'mobo', note:'Sale price',  cat:'Motherboard',  name:'Asus TUF Gaming B550-Plus WiFi II (ATX, AM4)',        price:104.99, icon:'ph:circuitry-duotone',url:LIST},
@@ -359,6 +360,8 @@ const dealNote=p=>{
 };
 const $=s=>document.querySelector(s);
 const gbp=n=>'£'+n.toFixed(2);
+// Temporarily crossed out and left out of the totals. Use [] to bring them back.
+const CROSSED=['case','cooler'];
 const bought=new Set();
 const notes={};
 const msg=(t,info)=>{const m=$('#msg');m.textContent=t||'';m.className='msg'+(t?' visible':'')+(info?' info':'');};
@@ -380,16 +383,19 @@ function render(){
       </div>`).join('');
   }
   let left=0;
-  PARTS.forEach(p=>{
+  const active=PARTS.filter(p=>!CROSSED.includes(p.id));
+  CROSSED.forEach(id=>{const el=$('#p-'+id);if(el)el.classList.add('crossed');});
+  active.forEach(p=>{
     const done=bought.has(p.id);
     const el=$('#p-'+p.id);el.classList.toggle('bought',done);
     const nt=notes[p.id],pn=el.querySelector('.pnote');
     if(done&&nt&&nt.name){pn.innerHTML=(nt.note?'“'+esc(nt.note)+'”':'')+'<b>'+(nt.note?'– ':'From ')+esc(nt.name)+'</b>';pn.hidden=false;}else pn.hidden=true;
     if(!done)left+=p.price;
   });
-  $('#n').textContent=bought.size;$('#t').textContent=PARTS.length;
-  $('#bar').style.width=(bought.size/PARTS.length*100)+'%';
-  const n=bought.size,t=PARTS.length;
+  const count=active.filter(p=>bought.has(p.id)).length;
+  $('#n').textContent=count;$('#t').textContent=active.length;
+  $('#bar').style.width=(count/active.length*100)+'%';
+  const n=count,t=active.length;
   $('#mood').textContent=n===0?"Nothing yet. Be the first to tick one off!":n===t?"Every part is bought. Build time!":n/t>=.5?`Over halfway! ${t-n} to go`:`${n} down, ${t-n} to go`;
   $('#left').textContent=gbp(left);
 }
