@@ -184,6 +184,9 @@ footer{max-width:1120px;margin:32px auto 0;padding:0 24px 48px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 @media print{nav,.discord-fab{display:none!important}}
+.units{display:flex;flex-wrap:wrap}
+.units .stat{flex:1}
+@media(max-width:520px){.units .stat{flex:1 1 40%}}
 </style>
 <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
 </head>
@@ -363,7 +366,8 @@ function fatal(msg) {
   $('#fatal p').textContent = msg;
 }
 const pad = n => String(n).padStart(2, '0');
-
+const parts = s => [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
+const short = s => parts(s).map((n, i) => n ? n + 'dhms'[i] : '').filter(Boolean).join(' ');
 /* ---------- Create ---------- */
 function initHome() {
   show('home');
@@ -541,12 +545,13 @@ function render(id, row) {
     const now = Date.now() + offset;
     const left = ev - now;
     if (left > 0) {
-      const s = Math.floor(left / 1000);
-      $('#u-d').textContent = Math.floor(s / 86400);
-      $('#u-h').textContent = pad(Math.floor(s % 86400 / 3600));
-      $('#u-m').textContent = pad(Math.floor(s % 3600 / 60));
-      $('#u-s').textContent = pad(s % 60);
-      document.title = row.name + ' · ' + Math.floor(s / 86400) + 'd ' + pad(Math.floor(s % 86400 / 3600)) + ':' + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60);
+      const s = Math.ceil(left / 1000);
+parts(s).forEach((n, i) => {
+  const el = $('#u-' + 'dhms'[i]);
+  el.textContent = i ? pad(n) : n;
+  el.parentElement.hidden = !n;
+});
+document.title = row.name + ' · ' + short(s);
     } else if (now - ev < HOUR) {
       $('#units').hidden = true;
       $('#over').hidden = false;
