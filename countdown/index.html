@@ -128,8 +128,9 @@ input::placeholder{color:#80868b}
 .chip.snap{color:var(--yellow-on);background:var(--yellow-c)}
 
 .now-card{position:relative}
-.units{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.stat{background:var(--lime-c);color:#1f3305;border-radius:44px;padding:44px 12px 38px;text-align:center;position:relative;overflow:hidden;animation:projectIn .7s var(--spring) both;transition:transform .45s var(--spring),border-radius .5s var(--spring)}
+/* one row, every visible card the same width */
+.units{display:flex;gap:16px}
+.stat{flex:1 1 0;min-width:0;background:var(--lime-c);color:#1f3305;border-radius:44px;padding:44px 12px 38px;text-align:center;position:relative;overflow:hidden;animation:projectIn .7s var(--spring) both;transition:transform .45s var(--spring),border-radius .5s var(--spring)}
 .stat::before{content:'';position:absolute;width:150px;height:150px;right:-50px;top:-60px;border-radius:50%;background:var(--lime);opacity:.4;transition:transform .6s var(--spring)}
 .stat:nth-child(1){border-radius:44px 44px 44px 14px;animation-delay:0s}
 .stat:nth-child(2){border-radius:30px 62px 30px 62px;animation-delay:.08s}
@@ -178,20 +179,14 @@ footer{max-width:1120px;margin:32px auto 0;padding:0 24px 48px}
   .hero{padding-top:40px}
   .shape{display:none}
   .planner-card{padding:22px;border-radius:32px}
-  .units{grid-template-columns:repeat(2,1fr);gap:12px}
-  .stat{padding:30px 12px 26px}
+  .units{gap:8px}
+  .units .stat{padding:22px 2px 18px;border-radius:22px}
+  .unit-val{font-size:clamp(26px,8vw,40px)}
+  .stat-label{font-size:11px;margin-top:8px}
   .copy-row{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 @media print{nav,.discord-fab{display:none!important}}
-.units{display:flex;flex-wrap:nowrap;justify-content:center;gap:16px}
-.units .stat{flex:0 0 calc(25% - 12px);min-width:0}
-@media(max-width:520px){
-  .units{gap:8px}
-  .units .stat{flex-basis:calc(25% - 6px);padding:22px 2px 18px;border-radius:22px}
-  .units .unit-val{font-size:clamp(26px,8vw,40px)}
-  .units .stat-label{font-size:11px;margin-top:8px}
-}
 </style>
 <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
 </head>
@@ -371,8 +366,10 @@ function fatal(msg) {
   $('#fatal p').textContent = msg;
 }
 const pad = n => String(n).padStart(2, '0');
+// [days, hours, minutes, seconds], and a short label that skips the zeros
 const parts = s => [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
 const short = s => parts(s).map((n, i) => n ? n + 'dhms'[i] : '').filter(Boolean).join(' ');
+
 /* ---------- Create ---------- */
 function initHome() {
   show('home');
@@ -551,12 +548,12 @@ function render(id, row) {
     const left = ev - now;
     if (left > 0) {
       const s = Math.ceil(left / 1000);
-parts(s).forEach((n, i) => {
-  const el = $('#u-' + 'dhms'[i]);
-  el.textContent = i ? pad(n) : n;
-  el.parentElement.hidden = !n;
-});
-document.title = row.name + ' · ' + short(s);
+      parts(s).forEach((n, i) => {
+        const el = $('#u-' + 'dhms'[i]);
+        el.textContent = i ? pad(n) : n;
+        el.parentElement.hidden = !n && i < 3; // hide cards at 0, but always keep seconds
+      });
+      document.title = row.name + ' · ' + short(s);
     } else if (now - ev < HOUR) {
       $('#units').hidden = true;
       $('#over').hidden = false;
@@ -593,9 +590,8 @@ async function initBoard() {
   });
   const offset = new Date(rows[0].server_now).getTime() - Date.now();
   const tick = () => tiles.forEach(t => {
-    const s = Math.floor((t.ev - Date.now() - offset) / 1000);
-    t.left.textContent = s <= 0 ? 'It’s time' :
-      Math.floor(s / 86400) + 'd ' + pad(Math.floor(s % 86400 / 3600)) + 'h ' + pad(Math.floor(s % 3600 / 60)) + 'm ' + pad(s % 60) + 's';
+    const s = Math.ceil((t.ev - Date.now() - offset) / 1000);
+    t.left.textContent = s <= 0 ? 'It’s time' : short(s);
   });
   tick();
   setInterval(tick, 1000);
