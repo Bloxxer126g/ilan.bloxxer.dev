@@ -184,9 +184,14 @@ footer{max-width:1120px;margin:32px auto 0;padding:0 24px 48px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 @media print{nav,.discord-fab{display:none!important}}
-.units{display:flex;flex-wrap:wrap}
-.units .stat{flex:1}
-@media(max-width:520px){.units .stat{flex:1 1 40%}}
+.units{display:flex;flex-wrap:nowrap;justify-content:center;gap:16px}
+.units .stat{flex:0 0 calc(25% - 12px);min-width:0}
+@media(max-width:520px){
+  .units{gap:8px}
+  .units .stat{flex-basis:calc(25% - 6px);padding:22px 2px 18px;border-radius:22px}
+  .units .unit-val{font-size:clamp(26px,8vw,40px)}
+  .units .stat-label{font-size:11px;margin-top:8px}
+}
 </style>
 <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
 </head>
